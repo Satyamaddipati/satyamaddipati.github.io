@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Projects — ML, LLM and Software Engineering Work | Satya Maddipati</title>
+  <meta name="description" content="All projects by Satya Maddipati: research on steering LLM search agents, production RAG and agentic services, a self-hosted RAG pipeline with evaluation, CLIP-based geolocation and a real-time quiz platform, each with status and code availability.">
+  <meta name="author" content="Satya Bhargav Maddipati">
+  <meta name="theme-color" content="#F2E8D8">
+  <link rel="canonical" href="https://satyamaddipati.github.io/projects/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Satya Maddipati">
+  <meta property="og:title" content="Projects — ML, LLM and Software Engineering Work | Satya Maddipati">
+  <meta property="og:description" content="All projects by Satya Maddipati: research on steering LLM search agents, production RAG and agentic services, a self-hosted RAG pipeline with evaluation, CLIP-based geolocation and a real-time quiz platform, each with status and code availability.">
+  <meta property="og:url" content="https://satyamaddipati.github.io/projects/">
+  <meta property="og:image" content="https://satyamaddipati.github.io/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Satya Bhargav Maddipati — machine learning engineer; M.S. Computer Sciences, UW–Madison">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://satyamaddipati.github.io/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://satyamaddipati.github.io/projects/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/">Satya Maddipati</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
+      <nav id="main-nav" class="site-nav" aria-label="Main"><a href="/projects/" aria-current="page">Projects</a><a href="/research/">Research</a><a href="/about/">About</a><a href="/resume/">Résumé</a><a class="nav-cta" href="#contact">Contact</a></nav>
+    </div>
+  </header>
+<main id="content" class="wrap subpage" tabindex="-1">
+  <header class="page-intro">
+    <p class="eyebrow">Projects</p>
+    <h1>Projects, with status and availability</h1>
+    <p class="lede">Case studies first, then shorter entries. Each one says who built it, what evidence exists, and whether the code can be shared.</p>
+  </header>
+
+  <section class="case-section" aria-labelledby="cs-title">
+    <h2 id="cs-title">Case studies</h2>
+    <div class="card-grid">
+      <article class="card">
+        <p class="card-kicker">Research project · in progress</p>
+        <h3><a href="/research/">Teacher steering for LLM search agents</a></h3>
+        <p class="card-summary">A 32B teacher repairs an 8B web-search agent at the turn where it drifts, located with a single-pass reverse-KL rule.</p>
+        <ul class="card-metrics"><li>Designed Drift-Onset; built the pipeline</li><li>Training in progress; results not yet published</li></ul>
+        <ul class="tags"><li>PyTorch</li><li>vLLM</li><li>verl</li><li>Qwen3</li></ul>
+        <div class="card-foot"><a class="link" href="/research/">Research notes →</a><span class="card-note">Two authors · private repository</span></div>
+      </article>
+      <article class="card">
+        <p class="card-kicker">Professional · 2023–2025</p>
+        <h3><a href="/projects/production-ai/">Production LLM services at Tata AIA</a></h3>
+        <p class="card-summary">RAG support assistant, agentic claims workflows, QLoRA fine-tuning pipelines, and a recommender, served with FastAPI on Kubernetes.</p>
+        <ul class="card-metrics"><li>50K+ users · 0.8 s p95 · 99.5% uptime</li><li>35% less manual claims review</li></ul>
+        <ul class="tags"><li>FastAPI</li><li>Azure OpenAI</li><li>LangGraph</li><li>Kubernetes</li></ul>
+        <div class="card-foot"><a class="link" href="/projects/production-ai/">Case study →</a><span class="card-note">Proprietary · architecture only</span></div>
+      </article>
+      <article class="card">
+        <p class="card-kicker">Software + RAG · Fall 2026</p>
+        <h3><a href="/projects/course-qa-rag/">RAG auto-responder for a course Q&amp;A platform</a></h3>
+        <p class="card-summary">Self-hosted retrieval and generation added to a multi-user board, with a calibrated threshold, a seven-configuration evaluation, and documented failures.</p>
+        <ul class="card-metrics"><li>Threshold 0.45 chosen from a recall sweep</li><li>114 integration tests on the real stack</li></ul>
+        <ul class="tags"><li>FastAPI</li><li>ChromaDB</li><li>Ollama</li><li>Redis</li></ul>
+        <div class="card-foot"><a class="link" href="/projects/course-qa-rag/">Case study →</a><span class="card-note">Two-person team · course repository</span></div>
+      </article>
+      <article class="card">
+        <p class="card-kicker">Computer vision · Spring 2026</p>
+        <h3><a href="/projects/reason-guessr/">Reason-Guessr: interpretable image geolocation</a></h3>
+        <p class="card-summary">CLIP ViT-B/32 embeddings fused with zero-shot geographic cues for coordinate regression on self-collected Street View data.</p>
+        <ul class="card-metrics"><li>32,000 images · 8,000 locations in Croatia</li><li>88.9 km median error with cue fusion</li></ul>
+        <ul class="tags"><li>CLIP</li><li>PyTorch</li><li>Zero-shot</li></ul>
+        <div class="card-foot"><a class="link" href="/projects/reason-guessr/">Case study →</a><a class="link" href="https://reason-guessr.vercel.app" rel="noopener">Report ↗</a><span class="card-note">Three-person team</span></div>
+      </article>
+      <article class="card">
+        <p class="card-kicker">Software engineering · Fall 2026</p>
+        <h3><a href="/projects/buzzer/">Buzzer: real-time classroom quiz platform</a></h3>
+        <p class="card-summary">Two new question types and image support across a FastAPI + Socket.IO backend, MySQL, Redis, and three React apps.</p>
+        <ul class="card-metrics"><li>Aspect-corrected distance scoring</li><li>Integration tests through a socket client</li></ul>
+        <ul class="tags"><li>FastAPI</li><li>Socket.IO</li><li>React</li><li>TypeScript</li></ul>
+        <div class="card-foot"><a class="link" href="/projects/buzzer/">Case study →</a><span class="card-note">Two-person team · course repository</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="other-title">
+    <h2 id="other-title">Other work</h2>
+    <div class="row-list">
+      <article><h3>Multi-agent LLM evaluation platform</h3><p>A Dockerized Streamlit service that runs 1,000+ prompts across GPT-4, Claude, and Gemini and scores them with LLM-as-judge evaluators checked against human ratings. LangGraph, OpenAI API.</p><p class="row-meta">No public artifacts</p></article>
+      <article><h3>Grounded vision-language agent</h3><p>An Observe–Reason–Act agent built on LLaVA-1.6 (7B) with LoRA / PEFT, tested on VisualWebBench and ScienceQA against a text-only Mistral-7B ReAct baseline.</p><p class="row-meta">No public artifacts</p></article>
+      <article><h3>Air-quality forecasting and interpretability</h3><p>Graduate research at IIT Bombay: KZ filtering to separate weather from trend in multiyear Sion CAAQMS data, SARIMA vs. tuned Random Forest across horizons, SHAP for weather effects.</p><p class="row-meta">Apr 2022 – Jun 2023 · thesis work</p></article>
+      <article><h3>Retail people-tracking</h3><p>Internship at Cognibot AI: an EfficientDet-based tracking system tuned to run under tight compute budgets.</p><p class="row-meta">Dec 2021 – Feb 2022</p></article>
+      <article><h3>Forecasting pipeline on AWS Batch</h3><p>Internship at Eureka Infotech: runtime cut from 2.5 days to 2.4 hours, plus a Dockerized AutoML framework.</p><p class="row-meta">May – Jun 2021</p></article>
+      <article><h3>2D side-scrolling game</h3><p>TypeScript and p5.js: restored a failing CI pipeline by fixing a parallax rendering bug, then shipped features through reviewed merge requests.</p><p class="row-meta">Fall 2026 · course project</p></article>
+      <article><h3><a href="/projects/ai-life-logger/">AI Life Logger</a></h3><p>Personal pipeline from wearable audio to an hourly digest: Whisper, Claude, SQLite, Telegram.</p><p class="row-meta">Personal · code not public</p></article>
+    </div>
+  </section>
+</main>
+  <footer id="contact" class="site-footer" tabindex="-1">
+    <div class="wrap">
+      <section class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Hiring for ML, AI, or backend engineering?</h2>
+        <p>I’m looking for machine learning, applied AI, and software engineering roles. Email is the fastest way to reach me; I’m glad to walk through any system on this site in detail.</p>
+        <div class="contact-actions">
+          <a class="button button-solid" href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a>
+          <a class="button" href="/resume/resume.pdf">Résumé (PDF)</a>
+        </div>
+        <ul class="contact-links">
+          <li><a href="https://github.com/Satyamaddipati" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/" rel="noopener">LinkedIn</a></li>
+          <li><a href="/resume/">Web résumé</a></li>
+        </ul>
+      </section>
+      <details class="credits"><summary>Image credits</summary>
+        <p>Bascom Hall by <a href="https://commons.wikimedia.org/wiki/File:Bascom_Hall_on_the_UW_Madison_campus_in_Madison,_WI_(6351014921).jpg">Richard Hurd</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. IIT Bombay main building by <a href="https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg">Shishirdasika</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; both resized and cropped, and the IIT Bombay adaptation remains CC BY-SA 4.0. Portrait: my own. <a href="/assets/IMAGE_CREDITS.md">Full image credits</a>.</p>
+      </details>
+      <div class="footer-bottom"><span>© <span id="year">2026</span> Satya Bhargav Maddipati</span><span>Static HTML and CSS, no trackers. <a href="https://github.com/Satyamaddipati/satyamaddipati.github.io" rel="noopener">Site source</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

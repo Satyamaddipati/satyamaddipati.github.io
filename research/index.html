@@ -3,73 +3,182 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Satya Maddipati's research: cost-aware retrieval learning for LLM agents, training a small student model to decide when to search.">
-  <meta name="theme-color" content="#F3F1EA">
-  <title>Research | Satya Maddipati</title>
+  <title>Teacher Steering for LLM Search Agents — Research Project | Satya Maddipati</title>
+  <meta name="description" content="A two-person graduate research project at UW–Madison: a Qwen3-32B teacher repairs a Qwen3-8B web-search agent at the turn where it drifts, located with a single-pass reverse-KL rule. Method, pipeline, evaluation design and status.">
+  <meta name="author" content="Satya Bhargav Maddipati">
+  <meta name="theme-color" content="#F2E8D8">
   <link rel="canonical" href="https://satyamaddipati.github.io/research/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Research | Satya Maddipati">
-  <meta property="og:description" content="Cost-aware retrieval learning for LLM agents: training a small student model to decide when to search.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Satya Maddipati">
+  <meta property="og:title" content="Teacher Steering for LLM Search Agents — Research Project | Satya Maddipati">
+  <meta property="og:description" content="A two-person graduate research project at UW–Madison: a Qwen3-32B teacher repairs a Qwen3-8B web-search agent at the turn where it drifts, located with a single-pass reverse-KL rule. Method, pipeline, evaluation design and status.">
   <meta property="og:url" content="https://satyamaddipati.github.io/research/">
-  <meta property="og:image" content="https://satyamaddipati.github.io/profile.jpg">
-  <meta property="og:image:alt" content="Satya Bhargav Maddipati">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://satyamaddipati.github.io/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Satya Bhargav Maddipati — machine learning engineer; M.S. Computer Sciences, UW–Madison">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/site.css">
-  <link rel="stylesheet" href="/assets/css/research.css">
   <script src="/assets/js/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://satyamaddipati.github.io/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://satyamaddipati.github.io/research/"}]}</script>
+  <script type="application/ld+json">{"@type":"TechArticle","headline":"Training deep search agents through teacher steering","about":["Knowledge distillation","LLM agents","Web search","Model evaluation"],"@context":"https://schema.org","author":{"@type":"Person","name":"Satya Bhargav Maddipati","url":"https://satyamaddipati.github.io/"},"url":"https://satyamaddipati.github.io/research/"}</script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
       <a class="wordmark" href="/">Satya Maddipati</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu <span aria-hidden="true">+</span></button>
-      <nav id="main-nav" aria-label="Main navigation">
-        <a href="/#work">Work</a>
-        <a href="/research/" aria-current="page">Research</a>
-        <a href="/about/">About</a>
-        <a href="/resume/resume.pdf" data-resume-link target="_blank" rel="noopener">Resume ↗</a>
-      </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
+      <nav id="main-nav" class="site-nav" aria-label="Main"><a href="/projects/">Projects</a><a href="/research/" aria-current="page">Research</a><a href="/about/">About</a><a href="/resume/">Résumé</a><a class="nav-cta" href="#contact">Contact</a></nav>
     </div>
   </header>
-  <main id="content" class="wrap subpage research-page" tabindex="-1">
-    <header class="page-intro"><p class="eyebrow">Research</p><h1>Open questions<span class="accent">.</span></h1><p>Notes from an ongoing research notebook — methods, baselines, and status, not polished results.</p></header>
+<main id="content" class="wrap subpage" tabindex="-1">
+  <header class="page-intro">
+    <p class="eyebrow">Research project · in progress · Fall 2026</p>
+    <h1>Teacher steering for LLM search agents</h1>
+    <p class="lede">A small web-search agent usually fails at one identifiable turn: a bad query, a skipped verification, a premature answer. This project finds that turn cheaply, has a larger teacher rewrite only that turn, and keeps the repair as training data when it changes the outcome.</p>
+    <dl class="facts">
+      <div><dt>Context</dt><dd>Graduate NLP course research project at UW–Madison (CS 769), written up in ACL format as “Training Deep Search Agents through Teacher Steering.”</dd></div>
+      <div><dt>Team</dt><dd>Two authors. I am the second author; my collaborator is first author and maintains the private code repository.</dd></div>
+      <div><dt>My part</dt><dd>Designed Drift-Onset, built the distillation pipeline, and found and fixed the judge’s schema-ordering bug. Details below.</dd></div>
+      <div><dt>Models</dt><dd>Student Qwen3-8B, teacher and judge Qwen3-32B, served with vLLM.</dd></div>
+      <div><dt>Status</dt><dd>Data-collection pipeline implemented; training experiments in progress. No results are published yet.</dd></div>
+    </dl>
+  </header>
 
-    <article class="research-entry" aria-labelledby="entry-01-title">
-      <div class="entry-number" aria-hidden="true">01</div>
-      <div class="entry-body">
-        <p class="entry-status">In progress · Fall 2026</p>
-        <h2 id="entry-01-title">Learning to Search From a Teacher Who Already Knows</h2>
-        <p class="entry-lede">Cost-aware retrieval learning for LLM agents.</p>
+  <div class="case">
+    <nav class="case-toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#contribution">My contributions</a></li>
+        <li><a href="#pipeline">Pipeline</a></li>
+        <li><a href="#drift-onset">Drift-Onset</a></li>
+        <li><a href="#training">Training objective</a></li>
+        <li><a href="#evaluation">Evaluation design</a></li>
+        <li><a href="#judge">The judge</a></li>
+        <li><a href="#status">Status and results</a></li>
+        <li><a href="#open">Open questions</a></li>
+      </ol>
+    </nav>
+    <div class="case-body">
 
-        <section aria-labelledby="rq-01"><h3 id="rq-01">Research question</h3><p>Can a smaller language model learn <em>when</em> to search and <em>what</em> to retrieve from a teacher that already has access to the evidence, rather than simply imitating the teacher's final answers?</p></section>
+      <section id="problem" class="case-section" aria-labelledby="problem-h" tabindex="-1">
+        <h2 id="problem-h">Problem</h2>
+        <p>Multi-hop web questions take a search agent tens of turns: think, search, browse, verify, repeat. A capable 32B model completes many of these; an 8B model with the same tools often does not. The usual remedy is distillation, where the student imitates complete teacher trajectories.</p>
+        <p>Whole-trajectory imitation has two costs. Most of a failed student trajectory is fine, so most of the teacher’s tokens teach nothing new. And the teacher’s trajectory starts from the teacher’s own earlier decisions, so the student learns from states it would never have reached. The question here is narrower: <strong>can the teacher intervene only at the turn where the student goes wrong, from the student’s own history, and is that enough to change the outcome?</strong></p>
+        <p>That requires locating the failing turn without a human reading every trace and without rerunning the agent from every possible turn, which would multiply the cost of each example by the trajectory length.</p>
+      </section>
 
-        <section aria-labelledby="setup-01"><h3 id="setup-01">Setup</h3><ul><li>Student: Qwen3-1.7B</li><li>Teacher: a frozen 4B model with access to supporting evidence</li><li>Explicit tool-call cost included in the training signal, so the student must trade off answer quality against how much it searches</li></ul></section>
+      <section id="contribution" class="case-section" aria-labelledby="contribution-h" tabindex="-1">
+        <h2 id="contribution-h">My contributions</h2>
+        <p>This is joint work by two authors. Within it, my contributions are:</p>
+        <ul>
+          <li><strong>Designing Drift-Onset.</strong> Working out how to pick the turn to hand to the teacher from one forward pass: why reverse KL, why the onset of divergence instead of its maximum, and how to keep a constant student–teacher gap and already-contaminated history from misleading the choice.</li>
+          <li><strong>Building the distillation pipeline.</strong> The path from a question to a validated training pair: student rollouts against live search and browse tools, vLLM serving for both models, per-turn scoring, the teacher’s one-turn intervention, student continuation, and outcome-based filtering.</li>
+          <li><strong>The judge schema-ordering bug.</strong> I found and fixed a bug in the order of fields in the judge’s JSON output. The section on the judge explains why that order matters.</li>
+        </ul>
+        <p>We developed the code together, and it is committed under my collaborator’s account, so the repository history does not separate our work. The rest of this page describes the project as a whole unless it says otherwise.</p>
+      </section>
 
-        <section aria-labelledby="eval-01"><h3 id="eval-01">Evaluation</h3><ul><li>Controlled fact-finding tasks</li><li>MuSiQue multi-hop QA</li><li>Metrics: answer accuracy, retrieval cost, and abstention</li></ul></section>
+      <section id="pipeline" class="case-section" aria-labelledby="pipeline-h" tabindex="-1">
+        <h2 id="pipeline-h">Pipeline</h2>
+        <figure class="diagram">
+          <ol class="flow flow-vertical" aria-label="Teacher-steering pipeline stages">
+            <li><b>Student rollout</b><span>Qwen3-8B answers a multi-hop question with live <code>search</code> and <code>browse</code> tools (Serper search, Jina reader), up to 40 tool calls.</span></li>
+            <li><b>Judge</b><span>A structured-output LLM judge grades the final answer against the reference. Failed trajectories continue.</span></li>
+            <li><b>Score every turn</b><span>One teacher forward pass over the student’s trajectory gives a per-turn reverse-KL divergence between student and teacher.</span></li>
+            <li><b>Pick the turn</b><span>Drift-Onset selects the turn where divergence first jumps, discounting turns that follow earlier drift.</span></li>
+            <li><b>Teacher rewrites one turn</b><span>Qwen3-32B replaces only that turn, conditioned on the student’s clean prefix, and its tool call is executed.</span></li>
+            <li><b>Student continues</b><span>The student resumes from the repaired turn with live tools and finishes the task itself.</span></li>
+            <li><b>Validate by outcome</b><span>The judge grades the continuations. A steering point is accepted only if its rescue rate clears a threshold.</span></li>
+            <li><b>Train</b><span>Accepted pairs feed supervised fine-tuning, then on-policy RL that restarts the student from the clean prefix, using verl.</span></li>
+          </ol>
+          <figcaption>Data flow for one failed question. Stages run as separate, resumable phases because one GPU holds one large model at a time.</figcaption>
+        </figure>
+      </section>
 
-        <section aria-labelledby="baselines-01"><h3 id="baselines-01">Baselines</h3><ul><li>Standard knowledge distillation (imitate the teacher's answer, not its search behavior)</li><li>Information-gain search (retrieve greedily by expected information gain, no learned cost model)</li></ul></section>
+      <section id="drift-onset" class="case-section" aria-labelledby="drift-h" tabindex="-1">
+        <h2 id="drift-h">Drift-Onset: locating the failing turn in one pass</h2>
+        <p>For each assistant turn <em>s</em>, compute the mean token-level reverse KL divergence between the student’s and the teacher’s next-token distributions, given the student’s own history: <code>d_s = mean KL(student ‖ teacher)</code>. This needs one teacher forward pass over a trajectory the student already produced, and no extra rollouts.</p>
+        <p>The obvious rule picks the turn with the largest divergence. It tends to pick too late: once the student has gone wrong, every later turn is conditioned on a bad history and diverges for that reason alone. Drift-Onset scores the <em>onset</em> instead:</p>
+        <ul>
+          <li><strong>Turn drift:</strong> the upward jump at turn <em>s</em>, <code>max(0, d_s − d_(s−1))</code>, measured from a per-trajectory floor so the constant capacity gap between an 8B and a 32B model is not mistaken for an error.</li>
+          <li><strong>Prefix trust:</strong> a weight <code>1 / (1 + accumulated earlier excess divergence)</code> that discounts turns whose history is already contaminated.</li>
+          <li><strong>Score:</strong> the product of the two. The highest-scoring turn is handed to the teacher.</li>
+        </ul>
+        <p>The rule has no tuned hyperparameters, which matters when every candidate threshold would otherwise need its own set of teacher interventions to validate.</p>
+        <div class="callout"><strong>Alternatives</strong>Counterfactual search (let the teacher intervene at every turn and keep what works) gives the best labels but costs one teacher intervention and one student continuation per turn. Max-divergence costs the same single pass as Drift-Onset but tends to select downstream symptoms. Drift-Onset keeps the single-pass cost and targets the cause.</div>
+      </section>
 
-        <section aria-labelledby="status-01"><h3 id="status-01">Status</h3><p>Training and evaluation are underway. Results are not yet available — this entry will be updated as experiments complete.</p></section>
-      </div>
-    </article>
+      <section id="training" class="case-section" aria-labelledby="training-h" tabindex="-1">
+        <h2 id="training-h">Training objective: GRPO in the proposal, RLOO in the code</h2>
+        <p>The proposal combines an outcome-based RL term with distillation and steering terms, <code>L = L_GRPO + β·L_KD + α·L_steer</code>, with reward <code>R = R_correct + 0.2·R_format</code>.</p>
+        <p>The current implementation is not GRPO. For each steering point it samples a group of complete student trajectories from the clean prefix and uses leave-one-out advantages, <code>A_i = r_i − mean(r_j, j ≠ i)</code>, without the standard-deviation normalization GRPO applies. That is RLOO. Both are group-baseline policy-gradient methods; I use “RLOO” for what is implemented and “GRPO” only for the proposal’s objective.</p>
+      </section>
 
-    <p class="research-aside">Also forming a question about <strong>KV-cache eviction during long-context reasoning</strong> — which parts of an LLM's key-value cache are safe to drop during long, multi-step reasoning without losing answer quality. Too early for a full entry: no method or baselines defined yet.</p>
+      <section id="evaluation" class="case-section" aria-labelledby="eval-h" tabindex="-1">
+        <h2 id="eval-h">Evaluation design</h2>
+        <ul>
+          <li><strong>Benchmarks:</strong> FRAMES for the current experiments, with BrowseComp and GAIA configured; questions are answered against the live web, not a fixed corpus.</li>
+          <li><strong>Primary metric:</strong> answer accuracy, judged for semantic equivalence with the reference answer.</li>
+          <li><strong>Steering metric:</strong> rescue rate, the share of continuations from a teacher-rewritten turn that end correct.</li>
+          <li><strong>Baseline for turn selection:</strong> max-divergence, the turn with the largest reverse KL.</li>
+          <li><strong>Validation of training data:</strong> a steering pair is kept only if the judged outcome changes, so the dataset is filtered by effect, not by teacher confidence.</li>
+        </ul>
+      </section>
 
-    <p class="section-end"><a class="underlined-link" href="/about/">More about my background →</a></p>
-  </main>
-  <footer id="contact" class="site-footer wrap">
-    <div class="footer-top">
-      <h2>Let’s grab coffee<span class="accent">.</span></h2>
-      <div class="text-links" aria-label="Contact links">
-        <a href="mailto:sbmaddipati@wisc.edu">Email ↗</a>
-        <a href="https://github.com/Satyamaddipati">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/sbmaddipati">LinkedIn ↗</a>
-        <a href="https://x.com/bhargavsatya1">Twitter ↗</a>
-      </div>
+      <section id="judge" class="case-section" aria-labelledby="judge-h" tabindex="-1">
+        <h2 id="judge-h">The judge: why field order matters</h2>
+        <p>Every measurement depends on the judge, a Qwen3-32B call that returns strict JSON with three fields: <code>extracted_answer</code>, <code>reason</code>, and a boolean <code>correct</code>. I found and fixed a schema-ordering bug in this output.</p>
+        <p>The order of fields is not cosmetic. Structured decoding emits fields in schema order, and an autoregressive model cannot revise a token it has already produced. If the boolean comes before the reasoning, and thinking is disabled as it is for this judge, the model commits to a verdict before it has compared the two answers, and whatever it writes afterwards is a justification of that verdict.</p>
+        <p>The schema orders <code>extracted_answer</code> and <code>reason</code> first and <code>correct</code> last, so the verdict is conditional on the comparison. The grader also rejects its own output when a “correct” verdict arrives without an extracted answer, or when a field is missing or mistyped.</p>
+        <div class="callout"><strong>Why it matters</strong>The judge decides both the reported accuracy and which steering pairs enter the training set, so an unreliable verdict affects everything downstream. The ordering costs nothing at inference time.</div>
+      </section>
+
+      <section id="status" class="case-section" aria-labelledby="status-h" tabindex="-1">
+        <h2 id="status-h">Status and results</h2>
+        <p>What exists and can be inspected in the repository: the rollout and tool layer, vLLM serving for both models, the judge, reverse-KL scoring and Drift-Onset selection, teacher intervention with student continuation, the fine-tuning data builder, and the RLOO training loop.</p>
+        <p>No results are published here yet. The experiment that matters, whether a student trained on one-turn repairs beats one distilled from full teacher trajectories, has not finished.</p>
+      </section>
+
+      <section id="open" class="case-section" aria-labelledby="open-h" tabindex="-1">
+        <h2 id="open-h">Limitations and open questions</h2>
+        <ul>
+          <li>Does training on one-turn repairs transfer, or does the student only learn to recover when a teacher is present?</li>
+          <li>Outcomes are measured with live search, so they move with the web and with search-API ranking. Reruns are needed for error bars.</li>
+          <li>Drift-Onset assumes a single dominant failure point. Trajectories that fail gradually, or twice, are not handled well by rewriting one turn.</li>
+          <li>Everything so far uses one model family (Qwen3). Whether reverse KL between unrelated model families localizes errors as well is untested.</li>
+          <li>The teacher is also the judge. A separate judge model would remove one source of correlated error.</li>
+        </ul>
+        <p>The project began with a much smaller student model; the 8B student replaced it in October 2026.</p>
+      </section>
+
+      <p class="next-links"><a class="link" href="/projects/reason-guessr/">Next: Reason-Guessr case study →</a><a class="link" href="/projects/">All projects</a></p>
     </div>
-    <div class="footer-bottom"><span>© <span id="year">2026</span> Satya Maddipati</span><a href="#content">Back to top ↑</a></div>
+  </div>
+</main>
+  <footer id="contact" class="site-footer" tabindex="-1">
+    <div class="wrap">
+      <section class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Hiring for ML, AI, or backend engineering?</h2>
+        <p>I’m looking for machine learning, applied AI, and software engineering roles. Email is the fastest way to reach me; I’m glad to walk through any system on this site in detail.</p>
+        <div class="contact-actions">
+          <a class="button button-solid" href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a>
+          <a class="button" href="/resume/resume.pdf">Résumé (PDF)</a>
+        </div>
+        <ul class="contact-links">
+          <li><a href="https://github.com/Satyamaddipati" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/" rel="noopener">LinkedIn</a></li>
+          <li><a href="/resume/">Web résumé</a></li>
+        </ul>
+      </section>
+      <details class="credits"><summary>Image credits</summary>
+        <p>Bascom Hall by <a href="https://commons.wikimedia.org/wiki/File:Bascom_Hall_on_the_UW_Madison_campus_in_Madison,_WI_(6351014921).jpg">Richard Hurd</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. IIT Bombay main building by <a href="https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg">Shishirdasika</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; both resized and cropped, and the IIT Bombay adaptation remains CC BY-SA 4.0. Portrait: my own. <a href="/assets/IMAGE_CREDITS.md">Full image credits</a>.</p>
+      </details>
+      <div class="footer-bottom"><span>© <span id="year">2026</span> Satya Bhargav Maddipati</span><span>Static HTML and CSS, no trackers. <a href="https://github.com/Satyamaddipati/satyamaddipati.github.io" rel="noopener">Site source</a></span></div>
+    </div>
   </footer>
 </body>
 </html>

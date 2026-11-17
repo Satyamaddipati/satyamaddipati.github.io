@@ -29,7 +29,7 @@ empty. Populate them only with real, explicitly approved public data.
 
 | File | Responsibility |
 | --- | --- |
-| root script.js | Existing site interactions; dynamic imports only when the subsection exists |
+| assets/js/site.js | Shared site interactions; dynamic imports only when the subsection exists |
 | assets/js/live/life-lately.js | Subsection initialization and injectable providers |
 | assets/js/live/providers/workout-provider.js | load() interface and normalizeWorkouts() allowlist |
 | assets/js/live/providers/music-provider.js | load() interface and normalizeMusic() allowlist |
@@ -42,9 +42,9 @@ empty. Populate them only with real, explicitly approved public data.
 | assets/data/music.json | Real public music snapshot |
 | assets/data/*.example.json | Clearly fictional local visual fixtures |
 | assets/images/music-demo.svg | Original fictional album artwork, used only by demo fixtures |
-| journal.css | Subsection styling, scoped to its component classes |
+| assets/css/journal.css | Homepage and subsection styling, scoped to component classes |
 
-The root entry remains a classic deferred script. Dynamic import() loads the
+The shared entry remains a classic deferred script. Dynamic import() loads the
 browser ES modules correctly without changing the existing menu or supporting
 routes. scripts/ remains reserved for build and validation tooling.
 
@@ -323,7 +323,7 @@ Run the existing checks:
 ```sh
 python3 scripts/check_site.py
 node --test scripts/check_behavior.cjs
-node --check script.js
+node --check assets/js/site.js
 git diff --check
 ```
 

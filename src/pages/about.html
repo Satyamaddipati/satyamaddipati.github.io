@@ -1,0 +1,49 @@
+<!--meta {
+  "path": "/about/",
+  "nav": "about",
+  "og_type": "profile",
+  "title": "About Satya Maddipati — ML Engineer, UW–Madison M.S. Computer Sciences",
+  "short_title": "About",
+  "description": "Background of Satya Bhargav Maddipati: IIT Bombay dual degree, two years of production ML at Tata AIA Life Insurance, and graduate a graduate research project on LLM post-training at UW–Madison."
+} -->
+<main id="content" class="wrap subpage" tabindex="-1">
+  <header class="page-intro">
+    <p class="eyebrow">About</p>
+    <h1>From forecasting research to production LLM systems, and back to research</h1>
+  </header>
+  <div class="about-layout">
+    <figure class="about-photo"><img src="/assets/images/satya-maddipati-480.jpg" width="320" height="480" alt="Portrait of Satya Maddipati"><figcaption>Satya Bhargav Maddipati</figcaption></figure>
+    <div class="about-prose">
+      <p>I’m a machine learning engineer and an M.S. Computer Sciences student at UW–Madison. The thread through my work is the same question asked at different scales: does this model actually do what we think it does, and can it be put somewhere people rely on it?</p>
+
+      <section aria-labelledby="path-title">
+        <h2 id="path-title">The path here</h2>
+        <p><strong>IIT Bombay, 2018–2023.</strong> I earned a B.Tech–M.Tech dual degree with Honors. My graduate research modeled multiyear air-quality data from a Mumbai monitoring station: Kolmogorov–Zurbenko filtering to separate weather from long-term trend, SARIMA against tuned Random Forests across forecast horizons, and SHAP to quantify what humidity, wind, and rain contribute. It was my first sustained exposure to a habit I still rely on, which is to compare a model with a strong simple baseline before believing it.</p>
+        <p><strong>Tata AIA Life Insurance, 2023–2025.</strong> I joined the data science team and spent two years as an ML and software engineer. I built the FastAPI services behind a GPT-4 retrieval assistant used by 50K+ people, agent workflows for claims processing, QLoRA fine-tuning pipelines for open-source LLMs, and a recommender over 2M+ customer records, and I deployed them as containers on Kubernetes. That is where I learned that a model is a small part of a system: latency budgets, availability, and what happens when a dependency is slow decide whether it is useful.</p>
+        <p><strong>UW–Madison, 2025–present.</strong> Graduate school is for the foundations I wanted more of: machine learning, NLP, computer vision, foundation models, databases, and big-data systems. My current research project, with a collaborator, is on LLM post-training: <a href="/research/">how a large teacher can repair a small search agent at the turn where it fails</a>.</p>
+        <div class="photo-pair">
+          <figure><img src="/assets/images/iit-bombay-main-building.jpg" width="1280" height="960" alt="Main building and gardens at IIT Bombay" loading="lazy"><figcaption>IIT Bombay</figcaption></figure>
+          <figure><img src="/assets/images/bascom-hall.jpg" width="1280" height="848" alt="Bascom Hall framed by autumn leaves at UW–Madison" loading="lazy"><figcaption>UW–Madison</figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="how-title">
+        <h2 id="how-title">How I work</h2>
+        <p>I measure before I choose. In the <a href="/projects/course-qa-rag/">course Q&amp;A project</a>, the suggested retrieval threshold would have retrieved almost nothing; a calibration script found the right one. In the search-agent project, I found and fixed a bug in the order of fields in the judge’s JSON schema: a grader that emits its verdict before its reasoning decides first and justifies afterwards.</p>
+        <p>I write down what failed. The case studies on this site include the wrong answers, the baseline that beat the headline model on one metric, and the comparisons that turned out not to be comparable. I would rather a reader trust the numbers that remain.</p>
+        <p>I work across the stack because the problems do. Most of what I have shipped needed a model, an API, a data store, a deployment path, and a test suite to be right at the same time.</p>
+      </section>
+
+      <section aria-labelledby="looking-title">
+        <h2 id="looking-title">What I’m looking for</h2>
+        <p>Machine learning engineering, applied AI, and backend or AI-infrastructure roles where evaluation and reliability are part of the job, and research engineering roles on language models. I expect to finish my M.S. in May 2027.</p>
+        <p><a class="link" href="/projects/">See the projects →</a> <a class="link" href="/resume/">Résumé →</a></p>
+      </section>
+
+      <section aria-labelledby="outside-title">
+        <h2 id="outside-title">Outside work</h2>
+        <p>Lifting, travel, photography, and coffee. At IIT Bombay I was a teaching assistant for two data science courses, mentored projects in Seasons of Code, and was part of Rakshak, the institute’s computer-vision team, which earned the highest possible score at the Inter-IIT Tech Engineers’ Conclave.</p>
+      </section>
+    </div>
+  </div>
+</main>

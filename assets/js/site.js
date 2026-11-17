@@ -35,11 +35,12 @@
     document.addEventListener('click', event => {
       if (!header.contains(event.target)) closeMenu();
     });
-    window.matchMedia('(min-width: 601px)').addEventListener('change', () => closeMenu());
+    window.matchMedia('(min-width: 721px)').addEventListener('change', () => closeMenu());
   }
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
-  // Keep the classic site-wide entry; the subsection is an isolated ES module.
+  // Dormant: /about/ no longer renders #life-lately (see docs/snippets/life-lately.html).
+  // The module loads only if that section is restored.
   const lately = document.getElementById('life-lately');
   if (lately) {
     import('/assets/js/live/life-lately.js')

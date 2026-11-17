@@ -1,0 +1,73 @@
+<!--meta {
+  "path": "/projects/",
+  "nav": "projects",
+  "title": "Projects — ML, LLM and Software Engineering Work | Satya Maddipati",
+  "short_title": "Projects",
+  "description": "All projects by Satya Maddipati: research on steering LLM search agents, production RAG and agentic services, a self-hosted RAG pipeline with evaluation, CLIP-based geolocation and a real-time quiz platform, each with status and code availability."
+} -->
+<main id="content" class="wrap subpage" tabindex="-1">
+  <header class="page-intro">
+    <p class="eyebrow">Projects</p>
+    <h1>Projects, with status and availability</h1>
+    <p class="lede">Case studies first, then shorter entries. Each one says who built it, what evidence exists, and whether the code can be shared.</p>
+  </header>
+
+  <section class="case-section" aria-labelledby="cs-title">
+    <h2 id="cs-title">Case studies</h2>
+    <div class="card-grid">
+      <article class="card">
+        <p class="card-kicker">Research project · in progress</p>
+        <h3><a href="/research/">Teacher steering for LLM search agents</a></h3>
+        <p class="card-summary">A 32B teacher repairs an 8B web-search agent at the turn where it drifts, located with a single-pass reverse-KL rule.</p>
+        <ul class="card-metrics"><li>Designed Drift-Onset; built the pipeline</li><li>Training in progress; results not yet published</li></ul>
+        <ul class="tags"><li>PyTorch</li><li>vLLM</li><li>verl</li><li>Qwen3</li></ul>
+        <div class="card-foot"><a class="link" href="/research/">Research notes →</a><span class="card-note">Two authors · private repository</span></div>
+      </article>
+      <article class="card">
+        <p class="card-kicker">Professional · 2023–2025</p>
+        <h3><a href="/projects/production-ai/">Production LLM services at Tata AIA</a></h3>
+        <p class="card-summary">RAG support assistant, agentic claims workflows, QLoRA fine-tuning pipelines, and a recommender, served with FastAPI on Kubernetes.</p>
+        <ul class="card-metrics"><li>50K+ users · 0.8 s p95 · 99.5% uptime</li><li>35% less manual claims review</li></ul>
+        <ul class="tags"><li>FastAPI</li><li>Azure OpenAI</li><li>LangGraph</li><li>Kubernetes</li></ul>
+        <div class="card-foot"><a class="link" href="/projects/production-ai/">Case study →</a><span class="card-note">Proprietary · architecture only</span></div>
+      </article>
+      <article class="card">
+        <p class="card-kicker">Software + RAG · Fall 2026</p>
+        <h3><a href="/projects/course-qa-rag/">RAG auto-responder for a course Q&amp;A platform</a></h3>
+        <p class="card-summary">Self-hosted retrieval and generation added to a multi-user board, with a calibrated threshold, a seven-configuration evaluation, and documented failures.</p>
+        <ul class="card-metrics"><li>Threshold 0.45 chosen from a recall sweep</li><li>114 integration tests on the real stack</li></ul>
+        <ul class="tags"><li>FastAPI</li><li>ChromaDB</li><li>Ollama</li><li>Redis</li></ul>
+        <div class="card-foot"><a class="link" href="/projects/course-qa-rag/">Case study →</a><span class="card-note">Two-person team · course repository</span></div>
+      </article>
+      <article class="card">
+        <p class="card-kicker">Computer vision · Spring 2026</p>
+        <h3><a href="/projects/reason-guessr/">Reason-Guessr: interpretable image geolocation</a></h3>
+        <p class="card-summary">CLIP ViT-B/32 embeddings fused with zero-shot geographic cues for coordinate regression on self-collected Street View data.</p>
+        <ul class="card-metrics"><li>32,000 images · 8,000 locations in Croatia</li><li>88.9 km median error with cue fusion</li></ul>
+        <ul class="tags"><li>CLIP</li><li>PyTorch</li><li>Zero-shot</li></ul>
+        <div class="card-foot"><a class="link" href="/projects/reason-guessr/">Case study →</a><a class="link" href="https://reason-guessr.vercel.app" rel="noopener">Report ↗</a><span class="card-note">Three-person team</span></div>
+      </article>
+      <article class="card">
+        <p class="card-kicker">Software engineering · Fall 2026</p>
+        <h3><a href="/projects/buzzer/">Buzzer: real-time classroom quiz platform</a></h3>
+        <p class="card-summary">Two new question types and image support across a FastAPI + Socket.IO backend, MySQL, Redis, and three React apps.</p>
+        <ul class="card-metrics"><li>Aspect-corrected distance scoring</li><li>Integration tests through a socket client</li></ul>
+        <ul class="tags"><li>FastAPI</li><li>Socket.IO</li><li>React</li><li>TypeScript</li></ul>
+        <div class="card-foot"><a class="link" href="/projects/buzzer/">Case study →</a><span class="card-note">Two-person team · course repository</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="other-title">
+    <h2 id="other-title">Other work</h2>
+    <div class="row-list">
+      <article><h3>Multi-agent LLM evaluation platform</h3><p>A Dockerized Streamlit service that runs 1,000+ prompts across GPT-4, Claude, and Gemini and scores them with LLM-as-judge evaluators checked against human ratings. LangGraph, OpenAI API.</p><p class="row-meta">No public artifacts</p></article>
+      <article><h3>Grounded vision-language agent</h3><p>An Observe–Reason–Act agent built on LLaVA-1.6 (7B) with LoRA / PEFT, tested on VisualWebBench and ScienceQA against a text-only Mistral-7B ReAct baseline.</p><p class="row-meta">No public artifacts</p></article>
+      <article><h3>Air-quality forecasting and interpretability</h3><p>Graduate research at IIT Bombay: KZ filtering to separate weather from trend in multiyear Sion CAAQMS data, SARIMA vs. tuned Random Forest across horizons, SHAP for weather effects.</p><p class="row-meta">Apr 2022 – Jun 2023 · thesis work</p></article>
+      <article><h3>Retail people-tracking</h3><p>Internship at Cognibot AI: an EfficientDet-based tracking system tuned to run under tight compute budgets.</p><p class="row-meta">Dec 2021 – Feb 2022</p></article>
+      <article><h3>Forecasting pipeline on AWS Batch</h3><p>Internship at Eureka Infotech: runtime cut from 2.5 days to 2.4 hours, plus a Dockerized AutoML framework.</p><p class="row-meta">May – Jun 2021</p></article>
+      <article><h3>2D side-scrolling game</h3><p>TypeScript and p5.js: restored a failing CI pipeline by fixing a parallax rendering bug, then shipped features through reviewed merge requests.</p><p class="row-meta">Fall 2026 · course project</p></article>
+      <article><h3><a href="/projects/ai-life-logger/">AI Life Logger</a></h3><p>Personal pipeline from wearable audio to an hourly digest: Whisper, Claude, SQLite, Telegram.</p><p class="row-meta">Personal · code not public</p></article>
+    </div>
+  </section>
+</main>

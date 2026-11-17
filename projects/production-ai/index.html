@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Production LLM Services at Tata AIA | Satya Maddipati</title>
+  <meta name="description" content="Generalized case study of production ML work at Tata AIA Life Insurance: a GPT-4 RAG support assistant serving 50K+ users, agentic claims workflows, QLoRA fine-tuning pipelines and a recommender, deployed with FastAPI, Docker and Kubernetes on Azure.">
+  <meta name="author" content="Satya Bhargav Maddipati">
+  <meta name="theme-color" content="#F2E8D8">
+  <link rel="canonical" href="https://satyamaddipati.github.io/projects/production-ai/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Satya Maddipati">
+  <meta property="og:title" content="Production LLM Services at Tata AIA | Satya Maddipati">
+  <meta property="og:description" content="Generalized case study of production ML work at Tata AIA Life Insurance: a GPT-4 RAG support assistant serving 50K+ users, agentic claims workflows, QLoRA fine-tuning pipelines and a recommender, deployed with FastAPI, Docker and Kubernetes on Azure.">
+  <meta property="og:url" content="https://satyamaddipati.github.io/projects/production-ai/">
+  <meta property="og:image" content="https://satyamaddipati.github.io/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Satya Bhargav Maddipati — machine learning engineer; M.S. Computer Sciences, UW–Madison">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://satyamaddipati.github.io/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://satyamaddipati.github.io/projects/"},{"@type":"ListItem","position":3,"name":"Production LLM services at Tata AIA","item":"https://satyamaddipati.github.io/projects/production-ai/"}]}</script>
+  <script type="application/ld+json">{"@type":"TechArticle","headline":"Production LLM services for insurance operations","about":["Retrieval-augmented generation","LLM agents","QLoRA fine-tuning","MLOps"],"@context":"https://schema.org","author":{"@type":"Person","name":"Satya Bhargav Maddipati","url":"https://satyamaddipati.github.io/"},"url":"https://satyamaddipati.github.io/projects/production-ai/"}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/">Satya Maddipati</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
+      <nav id="main-nav" class="site-nav" aria-label="Main"><a href="/projects/" aria-current="page">Projects</a><a href="/research/">Research</a><a href="/about/">About</a><a href="/resume/">Résumé</a><a class="nav-cta" href="#contact">Contact</a></nav>
+    </div>
+  </header>
+<main id="content" class="wrap subpage" tabindex="-1">
+  <p class="breadcrumb"><a href="/projects/">Projects</a> / Professional work</p>
+  <header class="page-intro">
+    <p class="eyebrow">Case study · professional work · Jul 2023 – Aug 2025</p>
+    <h1>Production LLM services for insurance operations</h1>
+    <p class="lede">Two years as an ML and software engineer on the data science team at Tata AIA Life Insurance, building language-model features and the services that put them in front of customers and operations staff.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Assistant Manager, Data Science (Software Engineering &amp; ML).</dd></div>
+      <div><dt>Scope</dt><dd>Model development, backend services, and deployment.</dd></div>
+      <div><dt>Stack</dt><dd>Python, FastAPI, Azure OpenAI (GPT-4), LangGraph, CrewAI, QLoRA / PEFT, Docker, Kubernetes.</dd></div>
+      <div><dt>Availability</dt><dd>Proprietary. No code, data, or screenshots; architecture is generalized.</dd></div>
+    </dl>
+  </header>
+
+  <div class="case">
+    <nav class="case-toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#disclosure">What this page can show</a></li>
+        <li><a href="#assistant">RAG support assistant</a></li>
+        <li><a href="#agents">Agentic claims workflows</a></li>
+        <li><a href="#finetuning">Fine-tuning pipelines</a></li>
+        <li><a href="#recommender">Recommender</a></li>
+        <li><a href="#serving">Serving and deployment</a></li>
+        <li><a href="#numbers">Reading the numbers</a></li>
+      </ol>
+    </nav>
+    <div class="case-body">
+
+      <section id="disclosure" class="case-section" aria-labelledby="disclosure-h" tabindex="-1">
+        <h2 id="disclosure-h">What this page can and cannot show</h2>
+        <p>This was employer work on regulated customer data. I describe each system at the level of its components and my responsibilities, and I report the outcome figures from my résumé. I do not reproduce prompts, schemas, datasets, vendor configuration, or internal diagrams, and the diagrams below are standard patterns drawn for this page, not copies of internal designs.</p>
+        <p>Specific design decisions, failure modes, and how each figure was measured are things I can discuss in an interview within the limits of confidentiality.</p>
+      </section>
+
+      <section id="assistant" class="case-section" aria-labelledby="assistant-h" tabindex="-1">
+        <h2 id="assistant-h">Retrieval-augmented support assistant</h2>
+        <ul class="stat-row">
+          <li><b>50K+</b><span>users served</span></li>
+          <li><b>0.8 s</b><span>p95 latency</span></li>
+          <li><b>99.5%</b><span>uptime</span></li>
+        </ul>
+        <p>A customer-support assistant that answers questions from company knowledge using GPT-4 on Azure OpenAI. I built the FastAPI microservices behind it: the request path that retrieves relevant material, assembles the prompt, calls the model, and returns the answer.</p>
+        <figure class="diagram">
+          <ol class="flow" aria-label="Request path of the support assistant">
+            <li><b>Client</b><span>Support channel sends a question</span></li>
+            <li><b>FastAPI service</b><span>Validation, auth, request handling</span></li>
+            <li><b>Retrieval</b><span>Relevant knowledge passages</span></li>
+            <li><b>GPT-4</b><span>Azure OpenAI, grounded prompt</span></li>
+            <li><b>Response</b><span>Answer returned to the user</span></li>
+          </ol>
+          <figcaption>Generalized request path of a retrieval-augmented assistant.</figcaption>
+        </figure>
+        <p>The engineering problem in a system like this is less the model call than everything around it: a p95 target with a remote LLM in the path, availability when a dependency is slow, and answers that stay within what the retrieved material supports.</p>
+      </section>
+
+      <section id="agents" class="case-section" aria-labelledby="agents-h" tabindex="-1">
+        <h2 id="agents-h">Agentic workflows for claims processing</h2>
+        <ul class="stat-row">
+          <li><b>35%</b><span>reduction in manual review effort</span></li>
+        </ul>
+        <p>Claims processing typically involves reading submitted documents, checking them against policy terms, and routing the case. I engineered LangGraph and CrewAI workflows that automate parts of that sequence and integrated them into the existing claims systems, so reviewers spend their time on the cases that need judgment.</p>
+        <p>LangGraph models the process as an explicit graph of steps with state passed between them, which suits a workflow where the order of checks matters and a person must be able to see which step produced which conclusion.</p>
+      </section>
+
+      <section id="finetuning" class="case-section" aria-labelledby="finetuning-h" tabindex="-1">
+        <h2 id="finetuning-h">Fine-tuning pipelines for open-source LLMs</h2>
+        <ul class="stat-row">
+          <li><b>5+</b><span>open-source LLMs fine-tuned, including Llama 3.2 and Qwen 2.5</span></li>
+          <li><b>+15%</b><span>classification accuracy on internal benchmarks</span></li>
+        </ul>
+        <p>For document-classification tasks, I built reusable fine-tuning pipelines using QLoRA and PEFT: quantized base weights with low-rank adapters, which keeps training several candidate models affordable.</p>
+        <p>Running more than one model through the same pipeline is what makes the comparison meaningful: the result is a choice between models under identical preprocessing and evaluation, not a single tuned number.</p>
+      </section>
+
+      <section id="recommender" class="case-section" aria-labelledby="recommender-h" tabindex="-1">
+        <h2 id="recommender-h">Embedding-based recommender</h2>
+        <ul class="stat-row">
+          <li><b>2M+</b><span>customer records</span></li>
+        </ul>
+        <p>An embedding-based collaborative-filtering recommender over customer records, exposed through REST APIs so internal teams could consume recommendations without touching the model.</p>
+      </section>
+
+      <section id="serving" class="case-section" aria-labelledby="serving-h" tabindex="-1">
+        <h2 id="serving-h">Serving and deployment</h2>
+        <figure class="diagram">
+          <ol class="flow" aria-label="Deployment path">
+            <li><b>Service code</b><span>FastAPI application per capability</span></li>
+            <li><b>Container</b><span>Docker image</span></li>
+            <li><b>CI/CD</b><span>Azure pipelines build and release</span></li>
+            <li><b>Kubernetes</b><span>Deployed and scaled as services</span></li>
+          </ol>
+          <figcaption>Each model capability shipped as its own containerized service through the same release path.</figcaption>
+        </figure>
+        <p>I containerized the model services with Docker and deployed them on Kubernetes through Azure CI/CD pipelines. Keeping every capability behind an HTTP API with the same packaging and release path meant a new model was a new service, not a new deployment process.</p>
+      </section>
+
+      <section id="numbers" class="case-section" aria-labelledby="numbers-h" tabindex="-1">
+        <h2 id="numbers-h">Reading the numbers</h2>
+        <p>The figures on this page are internal measurements that I report as they appear on my résumé. They are not independently verifiable from outside the company, and I have not attached measurement windows or benchmark definitions here because those details belong to the employer. Each figure describes one system and should not be read as a general claim about my work.</p>
+        <p>For work whose evidence is fully inspectable, see the <a href="/projects/course-qa-rag/">course Q&amp;A RAG case study</a>, which includes the evaluation table and the failures.</p>
+      </section>
+
+      <p class="next-links"><a class="link" href="/projects/course-qa-rag/">Next: RAG auto-responder case study →</a><a class="link" href="/projects/">All projects</a></p>
+    </div>
+  </div>
+</main>
+  <footer id="contact" class="site-footer" tabindex="-1">
+    <div class="wrap">
+      <section class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Hiring for ML, AI, or backend engineering?</h2>
+        <p>I’m looking for machine learning, applied AI, and software engineering roles. Email is the fastest way to reach me; I’m glad to walk through any system on this site in detail.</p>
+        <div class="contact-actions">
+          <a class="button button-solid" href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a>
+          <a class="button" href="/resume/resume.pdf">Résumé (PDF)</a>
+        </div>
+        <ul class="contact-links">
+          <li><a href="https://github.com/Satyamaddipati" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/" rel="noopener">LinkedIn</a></li>
+          <li><a href="/resume/">Web résumé</a></li>
+        </ul>
+      </section>
+      <details class="credits"><summary>Image credits</summary>
+        <p>Bascom Hall by <a href="https://commons.wikimedia.org/wiki/File:Bascom_Hall_on_the_UW_Madison_campus_in_Madison,_WI_(6351014921).jpg">Richard Hurd</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. IIT Bombay main building by <a href="https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg">Shishirdasika</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; both resized and cropped, and the IIT Bombay adaptation remains CC BY-SA 4.0. Portrait: my own. <a href="/assets/IMAGE_CREDITS.md">Full image credits</a>.</p>
+      </details>
+      <div class="footer-bottom"><span>© <span id="year">2026</span> Satya Bhargav Maddipati</span><span>Static HTML and CSS, no trackers. <a href="https://github.com/Satyamaddipati/satyamaddipati.github.io" rel="noopener">Site source</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

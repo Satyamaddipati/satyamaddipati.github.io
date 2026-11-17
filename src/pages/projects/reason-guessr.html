@@ -1,0 +1,164 @@
+<!--meta {
+  "path": "/projects/reason-guessr/",
+  "nav": "projects",
+  "og_type": "article",
+  "title": "Reason-Guessr: Interpretable Image Geolocation with CLIP | Satya Maddipati",
+  "short_title": "Reason-Guessr",
+  "description": "Case study: street-level image geolocation in Croatia using CLIP ViT-B/32 embeddings fused with zero-shot geographic cues. 32,000 self-collected images, baseline comparison, per-cue accuracy, failure analysis and limitations.",
+  "jsonld": {"@type": "TechArticle", "headline": "Reason-Guessr: interpretable image geolocation", "about": ["Computer vision", "CLIP", "Image geolocation", "Zero-shot classification"]}
+} -->
+<main id="content" class="wrap subpage" tabindex="-1">
+  <p class="breadcrumb"><a href="/projects/">Projects</a> / Computer vision</p>
+  <header class="page-intro">
+    <p class="eyebrow">Case study · UW–Madison CS 766 · Spring 2026</p>
+    <h1>Reason-Guessr: interpretable image geolocation</h1>
+    <p class="lede">Given four street-level views of a location in Croatia, predict its coordinates and show the geographic cues behind the prediction: climate, license plates, vegetation, architecture.</p>
+    <div class="page-actions">
+      <a class="button button-solid" href="https://reason-guessr.vercel.app" rel="noopener">Project report ↗</a>
+      <a class="button" href="https://github.com/khyathi-vag/geoguessr-bot" rel="noopener">Team repository ↗</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Team</dt><dd>Three co-authors, for the graduate computer vision course. Everything reported here is the team’s joint work.</dd></div>
+      <div><dt>Data</dt><dd>32,000 Street View images at 8,000 self-collected locations in Croatia.</dd></div>
+      <div><dt>Stack</dt><dd>PyTorch, PyTorch Lightning, Hugging Face Transformers (CLIP ViT-B/32), Google Colab (A100, T4).</dd></div>
+      <div><dt>Result</dt><dd>88.9 km median error with cue fusion; 90.6 km for CLIP alone.</dd></div>
+    </dl>
+  </header>
+
+  <div class="case">
+    <nav class="case-toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#dataset">Dataset</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#metric">Metric</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#cues">Which cues work</a></li>
+        <li><a href="#collapse">Prompt collapse</a></li>
+        <li><a href="#limits">Limitations</a></li>
+        <li><a href="#next">Next steps</a></li>
+      </ol>
+    </nav>
+    <div class="case-body">
+
+      <section id="problem" class="case-section" aria-labelledby="problem-h" tabindex="-1">
+        <h2 id="problem-h">Problem</h2>
+        <p>Image geolocation is usually framed as classification: divide the map into grid cells and train a CNN to pick one. That works coarsely and explains nothing. When the model is wrong there is no reasoning to inspect, and it tends to memorize textures instead of learning geography.</p>
+        <p>People who are good at this task reason from evidence: plate colors, vegetation, building style, the script on signs. The project asks whether a model can be made to expose the same kind of evidence, and whether using it improves the prediction.</p>
+        <p>Scope was set by constraints. State-of-the-art systems train on millions of geotagged images with multi-GPU budgets; we had a Colab GPU and whatever data we could collect. A single country gives a coherent benchmark at that scale, and an open-source competition pipeline for Croatia gave us a baseline to reproduce.</p>
+      </section>
+
+      <section id="dataset" class="case-section" aria-labelledby="dataset-h" tabindex="-1">
+        <h2 id="dataset-h">Dataset</h2>
+        <p>We sampled 8,000 random coordinates inside Croatia’s bounding box, checked Street View coverage through the metadata API, and downloaded four cardinal-direction images (0°, 90°, 180°, 270°) at 640×640 for each valid location: 32,000 images in total.</p>
+        <p>Four views matter because one direction may show a license plate, another a road sign, another only a wall. Locations were assigned to 31 geographic classes by Voronoi tessellation for the classification models, and split 90/5/5. After removing 104 locations with a missing view, the held-out classification test set has 257 locations. The regression models use a separate 80/20 split with 1,600 held-out locations.</p>
+      </section>
+
+      <section id="approach" class="case-section" aria-labelledby="approach-h" tabindex="-1">
+        <h2 id="approach-h">Approach: three models, each adding context</h2>
+        <h3>1. CNN baseline</h3>
+        <p>A reproduction of the competition pipeline: ResNeXt-101 pretrained on ImageNet, four view features concatenated, classifying into 31 cells. The predicted cell’s centroid is the coordinate estimate.</p>
+        <h3>2. CLIP classification</h3>
+        <p>The same setup with a CLIP ViT-B/32 vision encoder in place of the CNN. The backbone is frozen for the first epochs while a linear head trains, then the last four transformer layers are unfrozen.</p>
+        <h3>3. Reason-Guessr: zero-shot cues fused with the embedding</h3>
+        <figure class="diagram">
+          <ol class="flow" aria-label="Reason-Guessr inference pipeline">
+            <li><b>Four views</b><span>N, E, S, W images of one location</span></li>
+            <li><b>CLIP ViT-B/32</b><span>Encode each view; mean-pool to one 512-d embedding</span></li>
+            <li><b>Zero-shot cues</b><span>Cosine similarity to text prompts for 6 cue categories → 22-d one-hot vector</span></li>
+            <li><b>Fusion MLP</b><span>534-d input, two layers, ReLU</span></li>
+            <li><b>Coordinates</b><span>Latitude and longitude, MSE loss</span></li>
+          </ol>
+          <figcaption>The cue vector is both a model input and the explanation shown with the prediction. Regressing coordinates directly avoids the grid entirely.</figcaption>
+        </figure>
+        <p>The six cue categories are license plate, climate zone, language script, road infrastructure, architecture style, and vegetation type, each with three or four classes. Every class is represented by the averaged embedding of two to four hand-written prompts. No cue classifier is trained: the cues come from CLIP’s image–text alignment alone, and extraction over all 8,000 locations ran at about 22 locations per second on a T4.</p>
+      </section>
+
+      <section id="metric" class="case-section" aria-labelledby="metric-h" tabindex="-1">
+        <h2 id="metric-h">Metric</h2>
+        <p>The headline number is <strong>median haversine error</strong>: the great-circle distance in kilometers between predicted and true coordinates, with the median taken over test locations so a few very wrong predictions do not dominate. For scale, Croatia spans roughly 450 km north to south. The classification models also report accuracy over the 31 cells and the gap between training and test accuracy, which measures memorization.</p>
+      </section>
+
+      <section id="results" class="case-section" aria-labelledby="results-h" tabindex="-1">
+        <h2 id="results-h">Results</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="results-caption">
+          <table>
+            <caption id="results-caption">Team results as published in the project report. Classification rows use the 257-location test set; regression rows use the 1,600-location split, so the two groups are not directly comparable.</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col" class="num">Train acc.</th><th scope="col" class="num">Test acc.</th><th scope="col" class="num">Median error</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ResNeXt-101 CNN (classification)</th><td class="num">99.4%</td><td class="num">33.2%</td><td class="num">82.8 km</td></tr>
+              <tr><th scope="row">CLIP ViT-B/32 (classification)</th><td class="num">63.1%</td><td class="num">37.5%</td><td class="num">91.1 km</td></tr>
+              <tr><th scope="row">CLIP embedding only (MLP regression)</th><td class="num">–</td><td class="num">–</td><td class="num">90.6 km</td></tr>
+              <tr class="highlight"><th scope="row">Reason-Guessr: CLIP + cue fusion</th><td class="num">–</td><td class="num">–</td><td class="num">88.9 km</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Cue fusion helps, modestly.</strong> Adding the 22-d cue vector to the same regression model lowers median error from 90.6 km to 88.9 km. That is the one controlled comparison in the table.</p>
+        <p><strong>The CNN baseline has the lowest median error in the table, and it is probably not the best model.</strong> It reaches 99.4% training accuracy and 33.2% test accuracy: it memorized the training set. Inspecting its errors, it often predicted the training location that looked most like the test image. CLIP’s train–test gap is 25.6 points, its test accuracy is higher, and its test loss is lower. On a small, single-country test set, a memorizing model can still land near the right place. An honest reading is that this dataset is too small to rank these models by distance alone.</p>
+        <p><strong>Data mattered more than tuning.</strong> For the CNN, going from about 2,500 to 5,000 locations took test accuracy from 10.9% to 21.4%, and 8,000 locations reached 33.2%. No hyperparameter change came close.</p>
+      </section>
+
+      <section id="cues" class="case-section" aria-labelledby="cues-h" tabindex="-1">
+        <h2 id="cues-h">Which cues work</h2>
+        <p>Zero-shot cue accuracy over all 8,000 locations, with no training:</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="cues-caption">
+          <table>
+            <caption id="cues-caption">Scene-level cues transfer zero-shot; cues that depend on small symbols do not.</caption>
+            <thead><tr><th scope="col">Cue</th><th scope="col" class="num">Zero-shot accuracy</th><th scope="col">Reading</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Climate zone</th><td class="num">96.8%</td><td>Holistic scene appearance</td></tr>
+              <tr><th scope="row">License plates</th><td class="num">91.8%</td><td>Color and shape, not characters</td></tr>
+              <tr><th scope="row">Vegetation</th><td class="num">85.0%</td><td>Texture CLIP handles well</td></tr>
+              <tr><th scope="row">Architecture</th><td class="num">78.0%</td><td>Usable</td></tr>
+              <tr><th scope="row">Road infrastructure</th><td class="num">18.9%</td><td>Failed</td></tr>
+              <tr><th scope="row">Language script</th><td class="num">2.3%</td><td>Failed: 96% of locations predicted Cyrillic</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The language cue failed for two reasons. CLIP is weak at reading small, rotated text on signs, and mean-pooling four views averages the one view with a legible sign together with three that have none.</p>
+      </section>
+
+      <section id="collapse" class="case-section" aria-labelledby="collapse-h" tabindex="-1">
+        <h2 id="collapse-h">A finding beyond geolocation: symmetric prompt collapse</h2>
+        <p>Debugging the two failed cues turned up a failure in the text encoder, not the vision side. Prompts for opposing classes that differ by one word produce nearly identical embeddings:</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="collapse-caption">
+          <table>
+            <caption id="collapse-caption">Cosine similarity between text embeddings of opposing classes.</caption>
+            <thead><tr><th scope="col">Prompt pair</th><th scope="col" class="num">Cosine similarity</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">“driving on the left” vs. “driving on the right”</th><td class="num">0.99</td></tr>
+              <tr><th scope="row">“latin script” vs. “cyrillic script”</th><td class="num">0.94</td></tr>
+              <tr><th scope="row">“european road” vs. “north-american road”</th><td class="num">0.91</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>With class embeddings that close, the zero-shot decision is determined by embedding geometry, not by the image. The fix is to describe visually distinct features instead of symmetric labels: replacing “cars driving on the left side of the road” with “a car with the steering wheel on the right, driving in the left lane” reduced the pair’s similarity from 0.99 to 0.75. The same check applies to any CLIP zero-shot classifier whose class names are directional or symmetric.</p>
+      </section>
+
+      <section id="limits" class="case-section" aria-labelledby="limits-h" tabindex="-1">
+        <h2 id="limits-h">Limitations</h2>
+        <ul>
+          <li><strong>Single country.</strong> Within Croatia, climate and plate color are nearly constant, so the most accurate cues carry little information about <em>where</em> in the country a photo was taken. That is the likely reason fusion helps by only 1.7 km. The design should matter more across borders, which we did not test.</li>
+          <li><strong>Small data.</strong> About 160 training locations per class. The original competition used twice as many locations; leading systems use millions of images.</li>
+          <li><strong>Mismatched test sets.</strong> Classification and regression models were evaluated on different splits, so the table cannot rank them against each other.</li>
+          <li><strong>Hard cue encoding.</strong> One-hot cue predictions discard CLIP’s confidence, so a weak guess counts as much as a strong one.</li>
+          <li><strong>No interactive demo.</strong> The public site is a project report with figures and results, not an application that accepts new images.</li>
+        </ul>
+      </section>
+
+      <section id="next" class="case-section" aria-labelledby="next-h" tabindex="-1">
+        <h2 id="next-h">Next steps</h2>
+        <ul>
+          <li>Evaluate across neighboring countries, where plates, script, and architecture actually vary.</li>
+          <li>Replace mean-pooling with attention over the four views so one informative view is not averaged away.</li>
+          <li>Feed cue similarity scores to the fusion model instead of one-hot predictions.</li>
+          <li>Use a dedicated OCR model for the language cue.</li>
+          <li>Evaluate every model on one shared test split.</li>
+        </ul>
+      </section>
+
+      <p class="next-links"><a class="link" href="/projects/buzzer/">Next: Buzzer case study →</a><a class="link" href="/projects/">All projects</a></p>
+    </div>
+  </div>
+</main>

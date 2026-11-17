@@ -47,14 +47,10 @@
 \renewcommand{\footrulewidth}{0pt}
 
 \addtolength{\oddsidemargin}{-0.6in}
-\addtolength{\oddsidemargin}{-6.4pt}
 \addtolength{\evensidemargin}{-0.5in}
 \addtolength{\textwidth}{1.19in}
-\addtolength{\textwidth}{13pt}
 \addtolength{\topmargin}{-.85in}
-\addtolength{\topmargin}{12pt}
 \addtolength{\textheight}{1.6in}
-\addtolength{\textheight}{12pt}
 
 \urlstyle{same}
 
@@ -70,7 +66,7 @@
 
 \newcommand{\resumeItem}[1]{
   \item\small{
-    {#1 \vspace{-6pt}}
+    {#1 \vspace{-2pt}}
   }
 }
 
@@ -79,14 +75,14 @@
     \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{#1} & \textbf{\small #2} \\
       \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-8pt}
+    \end{tabular*}\vspace{-7pt}
 }
 
 \newcommand{\resumeProjectHeading}[2]{
     \item
     \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
       \small#1 & \textbf{\small #2}\\
-    \end{tabular*}\vspace{-8pt}
+    \end{tabular*}\vspace{-7pt}
 }
 
 \newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
@@ -97,9 +93,10 @@
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 \newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-6pt}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 \begin{document}
+\vspace*{2pt}
 
 \begin{center}
     {\Huge \scshape Satya Bhargav Maddipati} \\ \vspace{1pt}
@@ -107,7 +104,7 @@
     \small \raisebox{-0.1\height}\faPhone\ +1-608-298-8982 ~ \href{mailto:sbmaddipati@wisc.edu}{\raisebox{-0.2\height}\faEnvelope\  \underline{sbmaddipati@wisc.edu}} ~
     \textbf{\href{https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/}{\textbf{\textcolor[HTML]{1c3978}{LinkedIn}}}} ~
     \href{https://satyamaddipati.github.io}{\raisebox{-0.2\height}\faGlobe\ \underline{satyamaddipati.github.io}}
-    \vspace{-14pt}
+    \vspace{-8pt}
 \end{center}
 
 %-----------EDUCATION-----------
@@ -125,7 +122,7 @@
       {Indian Institute of Technology Bombay}{Mumbai, India}
       {B.Tech-M.Tech Dual Degree with Honors | GPA: 8.9/10}{Aug 2018 -- Jun 2023}
   \resumeSubHeadingListEnd
-\vspace{-16pt}
+\vspace{-12pt}
 %-----------EXPERIENCE-----------
 \section{Experience}
   \resumeSubHeadingListStart
@@ -189,31 +186,33 @@
   \resumeItemListEnd
 
     \resumeSubHeadingListEnd
-\vspace{-8pt}
+\vspace{-2pt}
 
 %-----------TECHNICAL SKILLS-----------
-\vspace{-5pt}
+% Same four lines, regrouped: Java and JavaScript now lead Programming,
+% and a Software & Web line replaces the old ML-first ordering.
+% MATLAB and R dropped -- they match nothing in this JD.
+\vspace{-3pt}
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
-    \footnotesize{\item{
-     \textbf{Languages}: Python, Java, C/C++, JavaScript, TypeScript, SQL, R \\
-     \textbf{Front-end}: React, Next.js, Vue.js, React Native, Node/Express.js, HTML/CSS \\
-     \textbf{Back-end \& Data}: FastAPI, Spring Boot, REST APIs, PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch \\
-     \textbf{AI/ML}: PyTorch, TensorFlow, Scikit-learn, Hugging Face, LangChain, LangGraph, CrewAI, QLoRA/PEFT, Pandas, NumPy, SHAP, OpenAI/Anthropic/Gemini APIs \\
-     \textbf{Infrastructure}: AWS, Azure, Docker, Kubernetes, Kafka, RabbitMQ, Prometheus, Grafana, CI/CD, Linux \\
-     \textbf{Core CS \& Systems}: Data Structures \& Algorithms, Operating Systems, Computer Networks, Distributed Systems, Microservices, Object-Oriented Design
+    \small{\item{
+     \textbf{Programming}: Java, JavaScript, HTML/CSS, Python, C++, SQL \\
+     \textbf{Software \& Web}: REST APIs, FastAPI, Streamlit, Git, Unit/Integration Testing, Object-Oriented Design, PostgreSQL, MongoDB, Redis \\
+     \textbf{Cloud \& Infrastructure}: Azure, AWS (EC2, S3, SageMaker), Docker, Kubernetes, CI/CD, Vercel \\
+     \textbf{AI/ML}: PyTorch, TensorFlow, Scikit-learn, XGBoost, Hugging Face, OpenCV, LangChain, LangGraph, CrewAI, QLoRA, PEFT, Pandas, NumPy, SHAP, OpenAI/Anthropic/Gemini APIs
     }}
  \end{itemize}
- \vspace{-18pt}
+ \vspace{-14pt}
 
 %-----------ACHIEVEMENTS & POSITIONS OF RESPONSIBILITY-----------
 \section{Achievements and Positions of Responsibility}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
      \textbf{Achievements}: JEE Advanced Top 0.5\% among 250K candidates; \textbf{Finalist}, Tata Innovation Workshop (\textbf{25+} teams) --- WhatsApp AI cross-sell flow cutting add-on processing from \textbf{15 days to under 5 min}; Inter-IIT Sports Bronze Medal \\
-     \textbf{Positions of Responsibility}: Web Coordinator, Techfest IIT Bombay; Sports Councilor, IIT Bombay
+     \textbf{Positions of Responsibility}: Web Coordinator, Techfest IIT Bombay
     }}
  \end{itemize}
 
+ 
 \end{document}
 

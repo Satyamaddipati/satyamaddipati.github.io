@@ -1,0 +1,57 @@
+<!--meta {
+  "path": "/projects/ai-life-logger/",
+  "nav": "projects",
+  "og_type": "article",
+  "title": "AI Life Logger: Audio-to-Memory Pipeline | Satya Maddipati",
+  "short_title": "AI Life Logger",
+  "description": "A personal pipeline that turns audio captured on Ray-Ban glasses into structured notes: Whisper transcription, Claude summarization, SQLite storage and an hourly Telegram digest. Architecture and design constraints.",
+  "jsonld": {"@type": "TechArticle", "headline": "AI Life Logger: audio-to-memory pipeline", "about": ["Automation", "Speech recognition", "Data pipelines"]}
+} -->
+<main id="content" class="wrap subpage" tabindex="-1">
+  <p class="breadcrumb"><a href="/projects/">Projects</a> / Personal</p>
+  <header class="page-intro">
+    <p class="eyebrow">Project note · personal · ongoing</p>
+    <h1>AI Life Logger</h1>
+    <p class="lede">A personal automation project: audio captured on Ray-Ban glasses is transcribed, filtered, summarized into structured notes, stored locally, and delivered as an hourly digest.</p>
+    <dl class="facts">
+      <div><dt>Status</dt><dd>Working personal pipeline, still changing. Not a finished product.</dd></div>
+      <div><dt>Stack</dt><dd>Python, Whisper, Claude, SQLite, Telegram bot.</dd></div>
+      <div><dt>Code</dt><dd>Not public. It processes personal recordings, and none are shown here.</dd></div>
+    </dl>
+  </header>
+
+  <section class="case-section" aria-labelledby="ll-arch">
+    <h2 id="ll-arch">Architecture</h2>
+    <figure class="diagram">
+      <ol class="flow flow-vertical" aria-label="AI Life Logger pipeline">
+        <li><b>Capture</b><span>Ray-Ban glasses record audio.</span></li>
+        <li><b>Watch</b><span>A filesystem watcher picks up new recordings as they land.</span></li>
+        <li><b>Transcribe</b><span>Whisper converts audio to text.</span></li>
+        <li><b>Filter</b><span>Noise and repeated captures are discarded.</span></li>
+        <li><b>Summarize</b><span>Claude turns what remains into structured notes.</span></li>
+        <li><b>Store</b><span>SQLite persists transcripts and notes locally.</span></li>
+        <li><b>Deliver</b><span>A Telegram bot sends an hourly digest.</span></li>
+      </ol>
+      <figcaption>Storage is a local SQLite file; there is no cloud dashboard.</figcaption>
+    </figure>
+  </section>
+
+  <section class="case-section" aria-labelledby="ll-constraints">
+    <h2 id="ll-constraints">Design constraints</h2>
+    <p>Calling a model on a transcript is the easy part. The engineering is in running unattended against a stream of files that arrive unpredictably. These are the constraints the design is built around. They are goals for the pipeline, not a list of verified guarantees, and I have not published tests or measurements for them.</p>
+    <ul>
+      <li><strong>Partial writes.</strong> A recording interrupted mid-capture should not become a half-transcribed entry.</li>
+      <li><strong>Idempotency.</strong> Seeing the same file twice, after a retry or a sync hiccup, should not produce two summaries.</li>
+      <li><strong>Failure isolation.</strong> A transcription or summarization failure on one clip should not stop the rest.</li>
+      <li><strong>Quiet hours.</strong> Not every captured moment should become a notification at 2 a.m.</li>
+      <li><strong>Privacy by default.</strong> Transcripts and notes are stored locally, and nothing is published.</li>
+    </ul>
+  </section>
+
+  <section class="case-section" aria-labelledby="ll-status">
+    <h2 id="ll-status">Why it is listed as a note, not a case study</h2>
+    <p>There is no public code, no evaluation, and no demo, so this page describes a design and a working personal tool, nothing more. For projects with inspectable evidence, see the <a href="/projects/course-qa-rag/">RAG auto-responder</a> and <a href="/projects/reason-guessr/">Reason-Guessr</a>.</p>
+  </section>
+
+  <p class="next-links"><a class="link" href="/projects/">All projects →</a></p>
+</main>

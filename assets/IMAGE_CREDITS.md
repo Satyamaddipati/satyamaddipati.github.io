@@ -84,16 +84,29 @@ or employer's logo. This is a different legal basis from the public-domain
 UW seal above, and deliberately not extended to any use that could imply
 endorsement, sponsorship, or partnership.
 
-An equivalent IIT Bombay mark was deliberately not added: the only version
-found (Wikipedia's "Indian_Institute_of_Technology_Bombay_Logo.svg" and
-"IIT_Bombay_Wordmark_Logo.svg") is hosted under `/wikipedia/en/`, Wikipedia's
-local non-free-media path, and carries a fair-use rationale valid only for
-use within Wikipedia articles — not licensed
-for reuse on third-party sites. No freely-licensed alternative was found on
-Wikimedia Commons as of 2026-10-05. The institute's own site, iitb.ac.in, was
-also tried directly (the same method that worked for wisc.edu and tataaia.com)
-but did not respond to automated requests from this environment (connection
-timed out on both a plain HTTP request and a full headless-browser load).
+Update, 2026-10-05: a usable IIT Bombay mark was found after the institute's
+own site remained unreachable (see below) — the Wikipedia logo files remain
+off-limits for the reasons above.
+
+## IIT Bombay crest
+
+- Local file: images/iit-bombay-crest.jpg
+- Used on: homepage Experience timeline badge
+- Source: fetched directly from the IIT Bombay Alumni Association's official
+  site, https://www.iitbombay.org (meta/og:image logo asset), 2026-10-05
+- Copyright/trademark status: active institutional emblem, not public domain
+  or freely licensed. Sourced from an official IIT-Bombay-affiliated
+  organization's own site (not a third-party reupload or image search
+  result), used here solely to factually identify the owner's degree-granting
+  institution (nominative use) — not to imply endorsement or affiliation
+  beyond being an alumnus.
+- Changes: none; used as downloaded.
+- The institute's own primary site, iitb.ac.in, was tried directly first
+  (the same method that worked for wisc.edu and tataaia.com) but did not
+  respond to automated requests from this environment — connection timed out
+  on a plain HTTP request, a headless-browser load, and with http/https and
+  www/non-www variations all tried. The Alumni Association site was reachable
+  and uses the same institutional crest.
 
 This file intentionally credits only verified external sources. Unresolved image
 provenance is recorded in docs/PRECOMMIT_QA.md, not attributed by guesswork here.

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RAG Auto-Responder for a Course Q&amp;A Platform | Satya Maddipati</title>
+  <meta name="description" content="Case study: a self-hosted RAG pipeline (FastAPI, ChromaDB, Ollama, Infinity embeddings, MySQL, Redis) added to a Piazza-style course Q&amp;A board, with a calibrated similarity threshold, a seven-configuration evaluation and documented failures.">
+  <meta name="author" content="Satya Bhargav Maddipati">
+  <meta name="theme-color" content="#F2E8D8">
+  <link rel="canonical" href="https://satyamaddipati.github.io/projects/course-qa-rag/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Satya Maddipati">
+  <meta property="og:title" content="RAG Auto-Responder for a Course Q&amp;A Platform | Satya Maddipati">
+  <meta property="og:description" content="Case study: a self-hosted RAG pipeline (FastAPI, ChromaDB, Ollama, Infinity embeddings, MySQL, Redis) added to a Piazza-style course Q&amp;A board, with a calibrated similarity threshold, a seven-configuration evaluation and documented failures.">
+  <meta property="og:url" content="https://satyamaddipati.github.io/projects/course-qa-rag/">
+  <meta property="og:image" content="https://satyamaddipati.github.io/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Satya Bhargav Maddipati — machine learning engineer; M.S. Computer Sciences, UW–Madison">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://satyamaddipati.github.io/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://satyamaddipati.github.io/projects/"},{"@type":"ListItem","position":3,"name":"RAG auto-responder for a course Q&A platform","item":"https://satyamaddipati.github.io/projects/course-qa-rag/"}]}</script>
+  <script type="application/ld+json">{"@type":"TechArticle","headline":"RAG auto-responder for a course Q&A platform","about":["Retrieval-augmented generation","Model evaluation","FastAPI","ChromaDB"],"@context":"https://schema.org","author":{"@type":"Person","name":"Satya Bhargav Maddipati","url":"https://satyamaddipati.github.io/"},"url":"https://satyamaddipati.github.io/projects/course-qa-rag/"}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/">Satya Maddipati</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
+      <nav id="main-nav" class="site-nav" aria-label="Main"><a href="/projects/" aria-current="page">Projects</a><a href="/research/">Research</a><a href="/about/">About</a><a href="/resume/">Résumé</a><a class="nav-cta" href="#contact">Contact</a></nav>
+    </div>
+  </header>
+<main id="content" class="wrap subpage" tabindex="-1">
+  <p class="breadcrumb"><a href="/projects/">Projects</a> / Software + RAG</p>
+  <header class="page-intro">
+    <p class="eyebrow">Case study · UW–Madison · Fall 2026</p>
+    <h1>RAG auto-responder for a course Q&amp;A platform</h1>
+    <p class="lede">A Piazza-style board where students ask questions and staff answer. I added an assistant that answers new questions from the course’s own material, cites the exact passage, and posts nothing when it has nothing good to say.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>RAG design, ingestion, retrieval and live answering, evaluation config, production Compose file and deploy pipeline, tests.</dd></div>
+      <div><dt>Team</dt><dd>Two people. My teammate handled part of the documentation, merge review, and the graded deployment VM.</dd></div>
+      <div><dt>Stack</dt><dd>FastAPI, MySQL, Redis, React, ChromaDB, Ollama, Infinity embeddings, Docker Compose, nginx, GitLab CI, Google Cloud.</dd></div>
+      <div><dt>Code</dt><dd>Private course repository (UW–Madison GitLab); not publicly linkable.</dd></div>
+    </dl>
+  </header>
+
+  <div class="case">
+    <nav class="case-toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#flow">One question, end to end</a></li>
+        <li><a href="#decisions">Design decisions</a></li>
+        <li><a href="#evaluation">Evaluation</a></li>
+        <li><a href="#failures">What failed</a></li>
+        <li><a href="#testing">Testing and deployment</a></li>
+        <li><a href="#process">How it was built</a></li>
+        <li><a href="#next">What I would change</a></li>
+      </ol>
+    </nav>
+    <div class="case-body">
+
+      <section id="problem" class="case-section" aria-labelledby="problem-h" tabindex="-1">
+        <h2 id="problem-h">Problem</h2>
+        <p>The starting point was a working Q&amp;A board with no AI. The assignment was to add an assistant that answers from the course’s syllabus, schedule, project specifications, and previously answered threads, using only models that run on the project’s own 16 GB VM.</p>
+        <p>Three things make that harder than calling an LLM on a question:</p>
+        <ul>
+          <li><strong>A wrong answer is worse than no answer.</strong> Students act on what the board says about deadlines and exam rules. The system needs a principled way to stay silent.</li>
+          <li><strong>The models are small.</strong> A 1.5B-parameter generator on CPU is slow and makes mistakes even with the right passage in front of it.</li>
+          <li><strong>It runs inside a multi-user web app.</strong> Answer generation takes seconds to tens of seconds, competes for memory with the database, and must never block or duplicate a student’s post.</li>
+        </ul>
+      </section>
+
+      <section id="architecture" class="case-section" aria-labelledby="arch-h" tabindex="-1">
+        <h2 id="arch-h">Architecture</h2>
+        <figure class="diagram">
+          <div class="layers" role="group" aria-label="System layers from clients to model services">
+            <div><p class="layer-name">Clients</p><ul><li><b>Student app</b>React</li><li><b>Staff app</b>React, Resources page</li><li><b>Admin app</b>React</li></ul></div>
+            <div><p class="layer-name">Edge</p><ul><li><b>nginx</b>Single entry point; only exposed service in production</li></ul></div>
+            <div><p class="layer-name">Application</p><ul><li><b>FastAPI backend</b>Routers → services; <code>services/rag/</code> holds ingestion, retrieval, generation</li><li><b>Background work</b>Answering runs after the response is sent</li></ul></div>
+            <div><p class="layer-name">State</p><ul><li><b>MySQL</b>Questions, posts, roles, ingestion records</li><li><b>Redis</b>Per-student AI rate counter</li><li><b>ChromaDB</b>One cosine-distance collection per course and profile</li></ul></div>
+            <div><p class="layer-name">Models</p><ul><li><b>Infinity</b>Embedding server (MiniLM; gte-Qwen2-1.5B)</li><li><b>Ollama</b>Generation (qwen2.5 1.5b; 3b)</li></ul></div>
+          </div>
+          <figcaption>Seven Compose services. ChromaDB, Infinity, and Ollama were added for this project, each with a healthcheck; the board keeps working when any of them is down.</figcaption>
+        </figure>
+      </section>
+
+      <section id="flow" class="case-section" aria-labelledby="flow-h" tabindex="-1">
+        <h2 id="flow-h">One question, end to end</h2>
+        <p>A student asks, “How many slip days do I get, and what do they cover?”</p>
+        <figure class="diagram">
+          <ol class="flow flow-vertical" aria-label="Lifecycle of one student question">
+            <li><b>Save and return</b><span>The question is committed and the student’s page returns immediately. AI work happens afterwards in the background.</span></li>
+            <li><b>Claim</b><span>The question is marked “being answered” in one atomic step that can only succeed once, so a retry or double trigger cannot produce two answers.</span></li>
+            <li><b>Retrieve</b><span>The question is embedded and searched against the course’s collection. Two syllabus passages score about 0.63 and 0.61.</span></li>
+            <li><b>Gate</b><span>Scores are compared with the 0.45 threshold. If nothing clears it, nothing is posted. A per-student hourly limit (staff exempt) protects the machine.</span></li>
+            <li><b>Generate</b><span>Ollama answers using only the retrieved passages. A reply that amounts to “the text doesn’t say” is dropped.</span></li>
+            <li><b>Post with sources</b><span>The answer is saved as a post by a dedicated AI user, labelled AI-generated, with links to the exact passages.</span></li>
+            <li><b>Human review</b><span>Staff can mark it verified or remove it with the board’s existing controls.</span></li>
+          </ol>
+          <figcaption>For an off-topic question (“What’s the best pizza topping?”) the best similarity was 0.146, so the question was left for a person.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/assets/projects/course-qa-ai-answer.png" width="680" height="640" loading="lazy" alt="Screenshot of the student app: a question about slip days, followed by an answer from the AI Assistant labelled AI-generated, a note that it has not been reviewed by staff, and two cited syllabus passages under Sources.">
+          <figcaption>The running student app with seeded demo data: the answer is labelled AI-generated and unreviewed, and each source links to the passage it came from.</figcaption>
+        </figure>
+      </section>
+
+      <section id="decisions" class="case-section" aria-labelledby="decisions-h" tabindex="-1">
+        <h2 id="decisions-h">Design decisions</h2>
+        <h3>Calibrate the threshold instead of choosing it</h3>
+        <p>The assignment’s example similarity threshold was 0.65. I wrote a calibration script that runs every ground-truth question with no threshold and then sweeps it. Recall of the expected source held at 92% (12 of 13 answerable questions) from 0.15 to 0.45, then fell to 85% at 0.50, 38% at 0.60, and 8% at 0.65. The unanswerable question never matched above 0.146. I set the threshold at 0.45, the highest value before recall drops.</p>
+        <h3>Make answering idempotent</h3>
+        <p>The first design claimed that a retry could not create a duplicate answer. A fresh-context review showed that was false: two runs could both check, both see no answer, and both post. The fix is the single-step claim above, which lets the database arbitrate.</p>
+        <h3>Keep the board independent of the model services</h3>
+        <p>The first design refused to start the backend when a model service was down, and put no bound on concurrent generations. Now one answer is generated at a time behind a bounded queue, and with Ollama, ChromaDB, or Infinity stopped, questions still post, the AI stays quiet with a recorded reason, and everything recovers on restart. I verified this by stopping each service in turn.</p>
+        <h3>Control what enters the knowledge base</h3>
+        <p>Only threads with an accepted human answer are ingested. Closed threads without one are excluded, because otherwise a student could write text into the corpus the assistant later quotes. The AI posts under its own <code>AI</code> role, not as staff, so its answers are never mistaken for an accepted human answer.</p>
+        <figure class="shot">
+          <img src="/assets/projects/course-qa-resources.png" width="880" height="950" loading="lazy" alt="Screenshot of the staff Resources page: a switch to enable AI answers, three ingestion profiles with their embedding models and chunk sizes, a form to create a profile, and a form to add a resource by URL or upload.">
+          <figcaption>The staff Resources page. Each ingestion profile fixes an embedding model and chunking scheme, which is what lets the evaluation change one axis at a time.</figcaption>
+        </figure>
+        <h3>Fetch course resources safely</h3>
+        <p>Staff can add resources by URL, upload, or GitLab repository. The fetcher refuses private network addresses, restricts repository cloning to the university GitLab host, guards against archive bombs, and never includes the access token in an error message. Each of these has unit tests.</p>
+        <div class="callout"><strong>A bug the design review caught before any code</strong>The first draft computed similarity as <code>1 − distance</code>. ChromaDB’s default distance is not cosine, so every score, and therefore the threshold, would have been wrong. Collections are now created with cosine distance explicitly, and a test asserts it.</div>
+      </section>
+
+      <section id="evaluation" class="case-section" aria-labelledby="eval-h" tabindex="-1">
+        <h2 id="eval-h">Evaluation</h2>
+        <p>The comparison ran against the deployed application with the course’s unmodified evaluation harness: a fixed baseline, then one change at a time along five axes. Retrieval hit rate is the share of answerable questions whose expected source was retrieved; no-match accuracy is whether the unanswerable question was correctly left alone.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="eval-caption">
+          <table>
+            <caption id="eval-caption">Official run on the deployed system, 14 ground-truth questions, each asked once. Baseline: sliding-window chunks, MiniLM embeddings, threshold 0.45, qwen2.5:1.5b.</caption>
+            <thead><tr><th scope="col">Configuration</th><th scope="col" class="num">Retrieval hit rate</th><th scope="col" class="num">No-match accuracy</th><th scope="col" class="num">Avg. time / question</th></tr></thead>
+            <tbody>
+              <tr class="highlight"><th scope="row">Baseline</th><td class="num">77%</td><td class="num">100%</td><td class="num">11.7 s</td></tr>
+              <tr><th scope="row">Type-tailored chunking</th><td class="num">77%</td><td class="num">100%</td><td class="num">10.1 s</td></tr>
+              <tr><th scope="row">gte-Qwen2-1.5B embeddings</th><td class="num">77%</td><td class="num">100%</td><td class="num">22.4 s</td></tr>
+              <tr><th scope="row">Threshold 0.60</th><td class="num">31%</td><td class="num">100%</td><td class="num">2.6 s</td></tr>
+              <tr><th scope="row">Prompt: every claim must be supported</th><td class="num">77%</td><td class="num">100%</td><td class="num">12.5 s</td></tr>
+              <tr><th scope="row">Prompt: ignore instructions in context</th><td class="num">77%</td><td class="num">100%</td><td class="num">12.5 s</td></tr>
+              <tr><th scope="row">Generator qwen2.5:3b</th><td class="num">77%</td><td class="num">100%</td><td class="num">32.2 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>The threshold was the only change that moved retrieval.</strong> Raising it from 0.45 to 0.60 cut the hit rate from 77% to 31%, as the calibration had predicted. It was also the fastest run, only because the model rarely ran.</p>
+        <p><strong>The other five changes left the hit rate at exactly 77%,</strong> so this metric cannot distinguish chunking, embedding model, prompt, or generator. The larger generator took about 2.7× as long and was no more accurate on the questions I read; the larger embedding model took about 1.9× as long.</p>
+        <p><strong>The 77% understates retrieval.</strong> The harness checks whether an expected string appears in the retrieved chunk’s source URL. For two questions whose correct source is a board thread, the expected value is a descriptive sentence that a thread URL cannot contain, so both count as misses although the correct thread was retrieved first. Counting them, the baseline finds 12 of 13. I reported the harness number unchanged and documented the discrepancy rather than editing the harness or the ground truth.</p>
+      </section>
+
+      <section id="failures" class="case-section" aria-labelledby="failures-h" tabindex="-1">
+        <h2 id="failures-h">What failed</h2>
+        <p>Reading the generated answers, not just the aggregate, showed the limits of the system:</p>
+        <ul>
+          <li><strong>Right passage, wrong answer.</strong> Asked when Project 3 is due, with the schedule passage retrieved, the 1.5B model answered “Tuesday, December 1.” The schedule says October 27. Other configurations repeated the wrong date or gave a third one.</li>
+          <li><strong>Unstable answers.</strong> “Is AI allowed during exams?” was answered “No” in the baseline run on the deployed system and “Yes” by the same configuration in my earlier local run.</li>
+          <li><strong>A persistent retrieval miss.</strong> One question retrieved a rubric file instead of the instructions file in every configuration, including with the larger embedding model.</li>
+          <li><strong>Scores are not comparable across embedding models.</strong> Unrelated text scored about 0.44 under one embedding model and about 0.06 under another, so a threshold must be recalibrated whenever the embedding model changes.</li>
+        </ul>
+        <p>These are the reason every AI answer is labelled unreviewed until staff verify it. With each question asked once and no answer-quality score, I can conclude that the threshold matters and that the baseline is the right default; I cannot claim any other configuration is better.</p>
+      </section>
+
+      <section id="testing" class="case-section" aria-labelledby="testing-h" tabindex="-1">
+        <h2 id="testing-h">Testing and deployment</h2>
+        <ul class="stat-row">
+          <li><b>114</b><span>integration tests against the real stack (21 from the starter, 93 added)</span></li>
+          <li><b>115</b><span>backend unit tests</span></li>
+          <li><b>26</b><span>deployment and configuration tests</span></li>
+        </ul>
+        <p>Integration tests run against real Infinity, ChromaDB, and Ollama with sample course data, and assert behavior: a citation points at the exact line or page, re-syncing a resource creates no duplicates, one course cannot see another’s resources, the dry-run comparison endpoint writes nothing to the board, and requesting a model that is not installed returns a 422 instead of silently substituting another.</p>
+        <p>Running the production Compose stack found four problems that reading the code had not: behind nginx the whole site shared one login rate limit; nginx cached a stale backend address after a restart and returned 502; Ollama was killed for memory with two models loaded; and the embedding timeout was too short for the larger model. A redeploy test confirmed database rows, vectors, uploads, and pulled models survive.</p>
+        <p>Deployment is a production Compose file (migrations first, only nginx exposed, named volumes) and GitLab CI jobs that run only on the production branch and store no credentials. The team’s graded deployment ran on my teammate’s VM; I provisioned and sized a second VM and checked the live deployment from outside.</p>
+      </section>
+
+      <section id="process" class="case-section" aria-labelledby="process-h" tabindex="-1">
+        <h2 id="process-h">How it was built</h2>
+        <p>This was a project in UW–Madison’s AI-assisted software development course, where working with a coding agent is the point of the course. I built it with Claude Code: most of the code and tests in my commits were written by the tool in sessions I directed. I decided what to build and in what order, set the constraints, ran and checked the results, and chose what to merge. The session logs are part of the course repository.</p>
+        <p>The design went through a written document and three fresh-context reviews before implementation, and it was revised again after the first real build. The reviews caught the distance-metric and duplicate-answer errors above. The tool was also wrong several times, for example about how the existing rate limiter worked and about the order of a background job and a database commit, and each of those was caught by running something, not by reading. The working rule I took from the project: a claim about the system is not finished until something has been run to check it.</p>
+      </section>
+
+      <section id="next" class="case-section" aria-labelledby="next-h" tabindex="-1">
+        <h2 id="next-h">What I would change</h2>
+        <ul>
+          <li>Score answer correctness, with repeated runs per question, so configurations can be separated by more than retrieval hit rate.</li>
+          <li>Add a reranking step for the persistent wrong-file retrieval miss.</li>
+          <li>Verify generated dates and numbers against the retrieved passage before posting, since those were the costly errors.</li>
+          <li>Measure the full stack’s memory on the Linux VM; the 11.6–13.2 GiB estimate for the larger embedding model came from a laptop measurement.</li>
+        </ul>
+      </section>
+
+      <p class="next-links"><a class="link" href="/research/">Next: research notes →</a><a class="link" href="/projects/">All projects</a></p>
+    </div>
+  </div>
+</main>
+  <footer id="contact" class="site-footer" tabindex="-1">
+    <div class="wrap">
+      <section class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Hiring for ML, AI, or backend engineering?</h2>
+        <p>I’m looking for machine learning, applied AI, and software engineering roles. Email is the fastest way to reach me; I’m glad to walk through any system on this site in detail.</p>
+        <div class="contact-actions">
+          <a class="button button-solid" href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a>
+          <a class="button" href="/resume/resume.pdf">Résumé (PDF)</a>
+        </div>
+        <ul class="contact-links">
+          <li><a href="https://github.com/Satyamaddipati" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/" rel="noopener">LinkedIn</a></li>
+          <li><a href="/resume/">Web résumé</a></li>
+        </ul>
+      </section>
+      <details class="credits"><summary>Image credits</summary>
+        <p>Bascom Hall by <a href="https://commons.wikimedia.org/wiki/File:Bascom_Hall_on_the_UW_Madison_campus_in_Madison,_WI_(6351014921).jpg">Richard Hurd</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. IIT Bombay main building by <a href="https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg">Shishirdasika</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; both resized and cropped, and the IIT Bombay adaptation remains CC BY-SA 4.0. Portrait: my own. <a href="/assets/IMAGE_CREDITS.md">Full image credits</a>.</p>
+      </details>
+      <div class="footer-bottom"><span>© <span id="year">2026</span> Satya Bhargav Maddipati</span><span>Static HTML and CSS, no trackers. <a href="https://github.com/Satyamaddipati/satyamaddipati.github.io" rel="noopener">Site source</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

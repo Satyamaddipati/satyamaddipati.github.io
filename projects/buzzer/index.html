@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Buzzer: Real-Time Classroom Quiz Platform | Satya Maddipati</title>
+  <meta name="description" content="Case study: extending a real-time quiz platform (FastAPI, Socket.IO, MySQL, Redis, three React apps) with two new question types and image support, including scoring design, access control and integration tests.">
+  <meta name="author" content="Satya Bhargav Maddipati">
+  <meta name="theme-color" content="#F2E8D8">
+  <link rel="canonical" href="https://satyamaddipati.github.io/projects/buzzer/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Satya Maddipati">
+  <meta property="og:title" content="Buzzer: Real-Time Classroom Quiz Platform | Satya Maddipati">
+  <meta property="og:description" content="Case study: extending a real-time quiz platform (FastAPI, Socket.IO, MySQL, Redis, three React apps) with two new question types and image support, including scoring design, access control and integration tests.">
+  <meta property="og:url" content="https://satyamaddipati.github.io/projects/buzzer/">
+  <meta property="og:image" content="https://satyamaddipati.github.io/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Satya Bhargav Maddipati — machine learning engineer; M.S. Computer Sciences, UW–Madison">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://satyamaddipati.github.io/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://satyamaddipati.github.io/projects/"},{"@type":"ListItem","position":3,"name":"Buzzer","item":"https://satyamaddipati.github.io/projects/buzzer/"}]}</script>
+  <script type="application/ld+json">{"@type":"TechArticle","headline":"Buzzer: real-time classroom quiz platform","about":["WebSockets","FastAPI","React","Integration testing"],"@context":"https://schema.org","author":{"@type":"Person","name":"Satya Bhargav Maddipati","url":"https://satyamaddipati.github.io/"},"url":"https://satyamaddipati.github.io/projects/buzzer/"}</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/">Satya Maddipati</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
+      <nav id="main-nav" class="site-nav" aria-label="Main"><a href="/projects/" aria-current="page">Projects</a><a href="/research/">Research</a><a href="/about/">About</a><a href="/resume/">Résumé</a><a class="nav-cta" href="#contact">Contact</a></nav>
+    </div>
+  </header>
+<main id="content" class="wrap subpage" tabindex="-1">
+  <p class="breadcrumb"><a href="/projects/">Projects</a> / Software engineering</p>
+  <header class="page-intro">
+    <p class="eyebrow">Case study · UW–Madison · Fall 2026</p>
+    <h1>Buzzer: real-time classroom quiz platform</h1>
+    <p class="lede">A host runs a quiz on a shared screen while up to 250 players answer from their phones. I added two question types and image support to an existing codebase, across the backend, three frontends, and the test suite.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Designed and implemented the <code>point_click</code> and <code>estimate</code> question types and image upload, storage, and display, end to end.</dd></div>
+      <div><dt>Team</dt><dd>Two people, working from a provided starter application. Authentication and the base schema were not mine.</dd></div>
+      <div><dt>Stack</dt><dd>FastAPI, python-socketio, SQLAlchemy, MySQL, Redis, React, TypeScript, Vite, nginx, Docker Compose, GitLab CI.</dd></div>
+      <div><dt>Code</dt><dd>Private course repository (UW–Madison GitLab); not publicly linkable.</dd></div>
+    </dl>
+  </header>
+
+  <div class="case">
+    <nav class="case-toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#system">The system</a></li>
+        <li><a href="#realtime">Real-time path</a></li>
+        <li><a href="#types">New question types</a></li>
+        <li><a href="#images">Image support</a></li>
+        <li><a href="#testing">Testing and CI</a></li>
+        <li><a href="#lessons">Lessons</a></li>
+      </ol>
+    </nav>
+    <div class="case-body">
+
+      <section id="system" class="case-section" aria-labelledby="system-h" tabindex="-1">
+        <h2 id="system-h">The system</h2>
+        <figure class="diagram">
+          <div class="layers" role="group" aria-label="System layers">
+            <div><p class="layer-name">Clients</p><ul><li><b>Admin app</b>Courses, users, games</li><li><b>Host app</b>Runs a room on a shared screen</li><li><b>Player app</b>Phone browser</li></ul></div>
+            <div><p class="layer-name">Edge</p><ul><li><b>nginx</b>Serves the three apps; proxies REST and WebSocket traffic</li></ul></div>
+            <div><p class="layer-name">Backend</p><ul><li><b>REST routers</b>Validate input and check access only</li><li><b>Socket.IO gateway</b>One handler per live-game event</li><li><b>Services</b>Scoring, access rules, reports</li></ul></div>
+            <div><p class="layer-name">State</p><ul><li><b>MySQL</b>Permanent record: games, questions, sessions, scores</li><li><b>Redis</b>Live room state with a 90-minute TTL</li></ul></div>
+          </div>
+          <figcaption>Three separate Vite applications share one backend. Routers stay thin; every real decision lives in a service.</figcaption>
+        </figure>
+        <p>The platform does not use a language model. Its interest is as a multi-client, real-time system where a change to one question type touches the schema, validation, scoring, live events, three user interfaces, reports, and import/export at once.</p>
+      </section>
+
+      <section id="realtime" class="case-section" aria-labelledby="realtime-h" tabindex="-1">
+        <h2 id="realtime-h">The real-time path</h2>
+        <figure class="diagram">
+          <ol class="flow flow-vertical" aria-label="One answer, end to end">
+            <li><b>Host advances</b><span>The gateway loads the question from MySQL, starts a timer, and broadcasts a payload that includes display config but never the answer.</span></li>
+            <li><b>Player submits</b><span>One event on the existing socket, with a type-specific answer shape.</span></li>
+            <li><b>Validate</b><span>Authenticated player in the room, question open and unlocked, IDs match, not already answered. Duplicates are acknowledged, not re-scored.</span></li>
+            <li><b>Score and persist</b><span>A per-type scoring function runs; the answer is written to MySQL immediately and the running total updated in Redis.</span></li>
+            <li><b>Fan out</b><span>The player gets their result, the host gets an answered-count update, and when the last player answers the timer is cancelled.</span></li>
+            <li><b>Reveal</b><span>The gateway rebuilds a per-type summary from stored answers and sends it to the whole room.</span></li>
+          </ol>
+          <figcaption>MySQL is the source of truth; Redis holds only what a live room needs. A new question type has to fit every step.</figcaption>
+        </figure>
+      </section>
+
+      <section id="types" class="case-section" aria-labelledby="types-h" tabindex="-1">
+        <h2 id="types-h">Two new question types</h2>
+        <p><strong><code>point_click</code></strong> shows an image and asks players to tap a location; credit depends on distance from a target. <strong><code>estimate</code></strong> asks for a number; credit depends on how close the guess is. Both needed new answer shapes, validation, scoring with partial credit, a results view (a target-and-scatter plot and a histogram), authoring UI in two apps, and report output.</p>
+        <h3>Decisions that mattered</h3>
+        <ul>
+          <li><strong>Aspect-ratio-corrected distance.</strong> Tap coordinates are normalized to the image. Plain Euclidean distance on normalized coordinates makes the “close enough” region an ellipse on any non-square image, so scoring uses a distance corrected by the image’s height-to-width ratio.</li>
+          <li><strong>One scoring helper, shared by layers.</strong> Live scoring, the results reveal, and session reports all call the same function, so they cannot disagree about whether an answer was correct.</li>
+          <li><strong>Touch first.</strong> Players are on phones, so the canvas was built and verified for touch input on a narrow portrait viewport, not adapted from mouse handling.</li>
+          <li><strong>Rejected: multiple target regions and external image URLs.</strong> A single target point with a radius kept authoring and scoring simple and met the requirement. External URLs would have needed no storage work, but they can rot, and the images had to be reusable across sample games.</li>
+        </ul>
+        <div class="callout"><strong>A scoring bug found in review</strong>In participation-graded mode, <code>point_click</code> awarded full credit for any tap on the canvas, because the completeness check returned before the type-specific branch ran. An adversarial review of the finished implementation caught it; the fix and a regression test followed.</div>
+      </section>
+
+      <section id="images" class="case-section" aria-labelledby="images-h" tabindex="-1">
+        <h2 id="images-h">Image upload, storage, and display</h2>
+        <p>Questions can carry images in prompts, answer options, and the <code>point_click</code> canvas. That required an image model and migration, upload and retrieval routes with course-scoped access control, reference rules (an image in use cannot be deleted), and display in all three apps during live play.</p>
+        <p>The first design was over-scoped: client-side resizing and server-side content sniffing that the requirements never asked for. I cut both before writing the specification. A fresh review of the specification then found real gaps: no guard design for the upload route, a missing image row that would crash live scoring instead of failing gracefully, and a shared API module the plan never mentioned. Dropping cross-course image sharing, which was also not required, simplified several of these at once.</p>
+        <p>Two failure states came out of review rather than my own testing: a failed image load left a player stuck on “Loading image…” with no way to answer, and replacing an image was blocked for any image in a <code>point_click</code> question when only the canvas image should have been protected.</p>
+      </section>
+
+      <section id="testing" class="case-section" aria-labelledby="testing-h" tabindex="-1">
+        <h2 id="testing-h">Testing and CI</h2>
+        <p>I added integration tests for both features: scoring for the new types including the distance correction, upload and access-control rules, reference rules, import and export of games with images, and session reports. They run against the real backend through a socket client that speaks the game protocol directly.</p>
+        <p>“Green” on a merge request meant more than the tests: Ruff lint and format checks, three independent TypeScript type checks, a script that verifies the authoring UI mirrored between the Admin and Host apps is byte-identical, and secret detection. Treating all of them as one bar is what kept a teammate’s concurrent theming work from silently breaking the new features when the branches merged.</p>
+      </section>
+
+      <section id="lessons" class="case-section" aria-labelledby="lessons-h" tabindex="-1">
+        <h2 id="lessons-h">Lessons</h2>
+        <ul>
+          <li><strong>Cut scope before the spec, not after the code.</strong> The cheapest place to remove a feature is the design conversation.</li>
+          <li><strong>One branch per deliverable.</strong> I reused a feature branch after its merge request landed and lost track of what it contained. I now branch from the current main for each merge request.</li>
+          <li><strong>Separate identity from permission.</strong> The app distinguishes a global role from a per-course role; gating a feature on the wrong one is an easy mistake and a real access-control bug.</li>
+        </ul>
+        <p>This was a project in UW–Madison’s AI-assisted software development course and was built with Claude Code under a written design-review process; the decisions, scoping, and verification described here were mine.</p>
+      </section>
+
+      <p class="next-links"><a class="link" href="/projects/ai-life-logger/">Next: AI Life Logger →</a><a class="link" href="/projects/">All projects</a></p>
+    </div>
+  </div>
+</main>
+  <footer id="contact" class="site-footer" tabindex="-1">
+    <div class="wrap">
+      <section class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Hiring for ML, AI, or backend engineering?</h2>
+        <p>I’m looking for machine learning, applied AI, and software engineering roles. Email is the fastest way to reach me; I’m glad to walk through any system on this site in detail.</p>
+        <div class="contact-actions">
+          <a class="button button-solid" href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a>
+          <a class="button" href="/resume/resume.pdf">Résumé (PDF)</a>
+        </div>
+        <ul class="contact-links">
+          <li><a href="https://github.com/Satyamaddipati" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/" rel="noopener">LinkedIn</a></li>
+          <li><a href="/resume/">Web résumé</a></li>
+        </ul>
+      </section>
+      <details class="credits"><summary>Image credits</summary>
+        <p>Bascom Hall by <a href="https://commons.wikimedia.org/wiki/File:Bascom_Hall_on_the_UW_Madison_campus_in_Madison,_WI_(6351014921).jpg">Richard Hurd</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. IIT Bombay main building by <a href="https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg">Shishirdasika</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; both resized and cropped, and the IIT Bombay adaptation remains CC BY-SA 4.0. Portrait: my own. <a href="/assets/IMAGE_CREDITS.md">Full image credits</a>.</p>
+      </details>
+      <div class="footer-bottom"><span>© <span id="year">2026</span> Satya Bhargav Maddipati</span><span>Static HTML and CSS, no trackers. <a href="https://github.com/Satyamaddipati/satyamaddipati.github.io" rel="noopener">Site source</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -2,132 +2,139 @@
   "name": "Satya Bhargav Maddipati",
   "email": "sbmaddipati@wisc.edu",
   "github": "https://github.com/Satyamaddipati",
-  "linkedin": "https://www.linkedin.com/in/sbmaddipati",
-  "twitter": "https://x.com/bhargavsatya1",
+  "linkedin": "https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/",
   "website": "https://satyamaddipati.github.io/",
-  "summary": "M.S. Computer Sciences student researching efficient language-model search, with interests in generative models for scientific data. Experience spans retrieval learning, time-series forecasting, model evaluation, and production ML systems.",
+  "location": "Santa Clara, CA",
+  "summary": "Machine learning engineer with 2+ years shipping production LLM, RAG, and agentic AI systems serving 50K+ users; M.S. Computer Sciences student at UW–Madison (4.0 GPA) researching LLM post-training and distillation.",
   "education": [
     {
-      "organization": "University of Wisconsin-Madison",
-      "dates": "Sep 2025 – May 2027 (expected)",
-      "title": "M.S. in Computer Sciences",
-      "details": "GPA: 4.0/4.0. Coursework: Advanced NLP, Reinforcement Learning, AI Agents for Science, AI-Assisted Software Development, Computer Vision, Databases, Big Data."
+      "organization": "University of Wisconsin–Madison",
+      "location": "Madison, WI",
+      "dates": "Sep 2025 – May 2027",
+      "title": "M.S. in Computer Sciences · GPA 4.0/4.0",
+      "details": "Coursework: Machine Learning, Artificial Intelligence, Computer Vision, Foundation Models, Advanced NLP, Big Data Systems, Database Management Systems, Human-Computer Interaction."
     },
     {
-      "organization": "IIT Bombay",
-      "dates": "Aug 2018 - Jun 2023",
-      "title": "B.Tech + M.Tech Dual Degree, Honors",
-      "details": "GPA: 8.9/10."
+      "organization": "Indian Institute of Technology Bombay",
+      "location": "Mumbai, India",
+      "dates": "Aug 2018 – Jun 2023",
+      "title": "B.Tech–M.Tech Dual Degree with Honors · GPA 8.9/10",
+      "details": "Coursework: Introduction to Machine Learning, Data Science & ML, Probability Theory, Statistical Inference."
     }
   ],
   "experience": [
     {
       "organization": "Tata AIA Life Insurance",
       "location": "Mumbai, India",
-      "dates": "July 2023 – December 2025",
-      "title": "Assistant Manager, Data Science (Software Engineer – ML); previously Management Trainee",
+      "dates": "Jul 2023 – Aug 2025",
+      "title": "Assistant Manager, Data Science – Software Engineering & ML",
       "bullets": [
-        "Built and deployed FastAPI services on Azure for a customer-support platform serving 50K+ users; achieved 0.8 s p95 latency and 99.5% uptime.",
-        "Integrated LangGraph/CrewAI agent workflows into claims systems, reducing manual review effort by 35% (estimated 2,000+ person-hours annually).",
-        "Developed reusable fine-tuning pipelines for 5+ open-source LLMs using QLoRA/PEFT; document-classification accuracy improved from 78% to 94% on internal benchmarks.",
-        "Designed an embedding and collaborative-filtering recommendation service over 2M+ customer records and exposed it through REST APIs used by multiple internal teams."
+        "Engineered LangGraph/CrewAI agentic workflows that automate insurance claims processing, cutting manual review by 35%.",
+        "Built a RAG support assistant (GPT-4, Azure OpenAI, FastAPI) serving 50K+ users at 0.8 s p95 latency and 99.5% uptime.",
+        "Fine-tuned 5+ open-source LLMs (Llama 3.2, Qwen 2.5) with QLoRA/PEFT, raising classification accuracy 15%.",
+        "Developed an embedding-based collaborative-filtering recommender over 2M+ customer records, served via REST APIs.",
+        "Containerized model services with Docker and deployed them on Kubernetes through Azure CI/CD pipelines."
       ],
-      "note": "Management Trainee: July 2023 – June 2024; Assistant Manager, Data Science: June 2024 – December 2025"
+      "url": "/projects/production-ai/",
+      "url_label": "Case study: production LLM services →"
     },
     {
       "organization": "IIT Bombay",
       "location": "Mumbai, India",
-      "dates": "Apr 2022 - Jun 2023",
-      "title": "Graduate Research Assistant",
+      "dates": "Apr 2022 – Jun 2023",
+      "title": "Graduate Research Assistant, Time-Series Forecasting & Interpretability",
       "bullets": [
-        "Built a time-series forecasting pipeline combining KZ filtering and multiple linear regression for detrending with SARIMA and grid-search-tuned Random Forest models on Sion CAAQMS air-quality data.",
-        "Evaluated raw and filtered inputs; SARIMA achieved PM2.5 RMSE of 0.44 at a 1-day horizon and 5.27 at 7 days. Applied SHAP to interpret the contributions of humidity, wind speed, and rainfall across pollutant targets."
-      ],
-      "note": "Time-series machine learning and model evaluation"
-    },
-    {
-      "organization": "IIT Bombay",
-      "location": "Mumbai, India",
-      "dates": "Aug 2022 - May 2023",
-      "title": "Teaching Assistant",
-      "bullets": [
-        "Led labs, tutorials, and office hours, helping students understand course material and assignments."
+        "Modeled multiyear air-quality time series (Sion CAAQMS), using KZ filtering to separate weather effects from trends.",
+        "Benchmarked SARIMA vs. grid-search-tuned Random Forest across horizons; quantified weather effects with SHAP."
       ]
     },
     {
       "organization": "Cognibot AI",
-      "location": "Mumbai, India",
-      "dates": "Dec 2021 - Feb 2022",
+      "dates": "Dec 2021 – Feb 2022",
       "title": "Machine Learning Intern",
       "bullets": [
-        "Developed an EfficientDet computer-vision pipeline for tracking people in retail environments across different compute constraints."
+        "Built a retail-store people-tracking system with an EfficientDet object detector tuned to run under tight compute budgets."
       ]
     },
     {
       "organization": "Eureka Infotech Inc",
-      "location": "Mumbai, India",
-      "dates": "May 2021 - Jun 2021",
+      "dates": "May 2021 – Jun 2021",
       "title": "Data Analyst Intern",
       "bullets": [
-        "Re-engineered AWS Batch forecasting workflows, reducing runtime from 2.5 days to 145 minutes.",
-        "Designed and Dockerized an AutoML framework integrating multiple models and hyperparameter optimization."
+        "Re-engineered a forecasting pipeline on AWS Batch (2.5 days to 2.4 hours, about 25× faster).",
+        "Designed and Dockerized an AutoML framework that integrates multiple ML models and optimization pipelines."
       ]
     }
   ],
   "projects": [
     {
-      "title": "Buzzer: Interactive Quiz Platform",
-      "tech": "React, TypeScript, FastAPI, Socket.IO",
-      "description": "Extended a multi-user quiz platform across Admin, Host, and Player apps, implementing question types with shared partial-credit scoring and cross-layer payload contracts; added integration tests spanning API validation, answer persistence, import/export, and session reports."
+      "title": "Teacher-Steered Distillation for LLM Search Agents",
+      "dates": "Sep 2026 – Present",
+      "tech": "PyTorch, verl, vLLM, Qwen3; team of 2",
+      "bullets": [
+        "Built a distillation pipeline where a Qwen3-32B teacher rewrites only the failing turn of a Qwen3-8B web-search agent.",
+        "Designed Drift-Onset, a single-pass reverse-KL rule that locates the failing turn with no extra rollouts.",
+        "Filtered teacher repairs by judged outcome on FRAMES to build steering data for SFT and RLOO post-training.",
+        "Found and fixed a JSON schema-ordering bug in the LLM judge so its verdict is generated after its reasoning."
+      ],
+      "url": "/research/",
+      "url_label": "Research notes →",
+      "details": "Two-author graduate research project; see the research notes for method and status."
     },
     {
-      "title": "Reason-Guessr",
-      "tech": "PyTorch, CLIP, Computer Vision",
-      "description": "Built an image-geolocation pipeline evaluated on 32K images; cue fusion improved median haversine error from 90.6 km to 88.9 km.",
-      "url": "https://reason-guessr.vercel.app"
+      "title": "RAG Auto-Responder for a Course Q&A Platform",
+      "dates": "Fall 2026",
+      "tech": "FastAPI, MySQL, Redis, React, ChromaDB, Ollama",
+      "bullets": [
+        "Extended a Piazza-style course Q&A platform (FastAPI, MySQL, Redis, React) with a RAG auto-responder for student questions.",
+        "Built ingestion and retrieval with Ollama, Infinity embeddings, and ChromaDB; compared retrieval configurations; wrote integration tests."
+      ],
+      "url": "/projects/course-qa-rag/",
+      "url_label": "Case study →"
     },
     {
-      "title": "Ray-Ban AI Life Logger",
-      "tech": "Python, Whisper, Claude, SQLite",
-      "description": "Built an automated pipeline that transcribes captured audio, filters useful signals, and delivers structured hourly summaries."
-    },
-    {
-      "title": "Grounded Vision-Language Agent",
-      "tech": "LLaVA-1.6, LoRA/PEFT, Hugging Face",
-      "description": "Implemented an Observe–Reason–Act loop with LLaVA-1.6 (7B) for multi-step visual instruction following; evaluated on VisualWebBench and ScienceQA against a text-only Mistral-7B + ReAct baseline."
+      "title": "Reason-Guessr: Interpretable Image Geolocation",
+      "tech": "CLIP ViT-B/32, PyTorch",
+      "bullets": [
+        "Fused CLIP ViT-B/32 embeddings with zero-shot cues (climate, plates, vegetation, architecture) for explainable GPS regression.",
+        "Reached 88.9 km median haversine error on a team-built 32K-image, 8,000-location Croatia dataset (team of 3)."
+      ],
+      "url": "/projects/reason-guessr/",
+      "url_label": "Case study →"
     },
     {
       "title": "Multi-Agent LLM Evaluation Platform",
       "tech": "LangGraph, OpenAI API, Docker, Streamlit",
-      "description": "Production platform processing 50K+ evaluations per month, with 89% correlation with human scoring. Benchmarked GPT-4, Claude, and Gemini across 1,000+ prompts using LLM-as-judge evaluators.",
-      "organization": "Tata AIA Life Insurance",
-      "category": "Professional work"
+      "bullets": [
+        "Benchmarked GPT-4, Claude, and Gemini on 1,000+ prompts with LLM-as-judge evaluators checked against human ratings."
+      ]
+    },
+    {
+      "title": "Grounded Vision-Language Agents for Instruction Following",
+      "tech": "LLaVA-1.6 (7B), LoRA/PEFT, Hugging Face",
+      "bullets": [
+        "Built an Observe–Reason–Act agent on LLaVA-1.6; tested on VisualWebBench and ScienceQA vs. a Mistral-7B ReAct baseline."
+      ]
+    },
+    {
+      "title": "2D Side-Scrolling Game",
+      "dates": "Fall 2026",
+      "tech": "TypeScript, p5.js, CI/CD",
+      "bullets": [
+        "Restored a failing CI pipeline by fixing a parallax rendering bug, then shipped game features through reviewed merge requests."
+      ]
     }
   ],
   "skills": {
-    "Programming": "Python, C++, Java, JavaScript/TypeScript, SQL",
-    "ML": "PyTorch, Hugging Face, Scikit-learn, CLIP, XGBoost, SHAP, QLoRA/PEFT",
-    "Generative AI": "Language models, retrieval, distillation, RAG, LangGraph, CrewAI",
-    "Systems": "FastAPI, React, REST APIs, Git, unit/integration testing, PostgreSQL, MySQL, Docker, Azure, AWS, CI/CD, OOP"
+    "Languages": "Python, SQL, C++, Java, JavaScript, TypeScript, R",
+    "ML & Deep Learning": "PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers, XGBoost, OpenCV, pandas, NumPy, SHAP",
+    "LLMs & Agents": "Fine-tuning (LoRA, QLoRA/PEFT), RAG, LangGraph, LangChain, CrewAI, vLLM, verl, RLOO, Distillation",
+    "MLOps & Cloud": "Docker, Kubernetes, CI/CD, Azure (OpenAI, ML Studio, Container Apps), AWS (EC2, S3, SageMaker, Batch)",
+    "Data & Serving": "FastAPI, Flask, REST APIs, PostgreSQL, MySQL, MongoDB, Redis, ChromaDB, Pinecone, Weaviate"
   },
-  "professional_work": [
-    {
-      "title": "Production GPT-4 and RAG services",
-      "organization": "Tata AIA Life Insurance",
-      "tech": "FastAPI, Azure, GPT-4",
-      "description": "Achieved 0.8s p95 latency and 99.5% uptime."
-    }
-  ],
-  "location": "Madison, WI",
-  "research": [
-    {
-      "organization": "University of Wisconsin–Madison",
-      "title": "Teacher–Student Retrieval Learning",
-      "dates": "Fall 2026 – Present",
-      "bullets": [
-        "Training a Qwen3-1.7B student against a frozen 4B teacher to learn when to search and what to retrieve under explicit tool-call costs.",
-        "Evaluating on controlled fact-finding tasks and MuSiQue multi-hop QA; measuring answer accuracy, retrieval cost, and abstention against standard distillation and information-gain search baselines. Experiments are ongoing; results are not yet available."
-      ]
-    }
+  "honors": [
+    "Teaching Assistant, IIT Bombay (Programming for Data Science; AI & Data Science); Project Mentor, Seasons of Code.",
+    "Rakshak, IIT Bombay CV team: highest possible score at Inter-IIT Tech Engineers’ Conclave; led recruitment.",
+    "JEE Advanced top 0.5% of ~250K; Tata Innovation Workshop Nominee; Web Coordinator, Techfest IIT Bombay."
   ]
 }

@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+# Build sources and working documents are not pages.
+Disallow: /src/
+Disallow: /scripts/
+Disallow: /docs/
+Disallow: /resume/source/
 
 Sitemap: https://satyamaddipati.github.io/sitemap.xml

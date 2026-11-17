@@ -1,0 +1,141 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[letterpaper,left=0.5in,right=0.5in,top=0.35in,bottom=0.35in]{geometry}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage{fontawesome5}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{empty}
+\urlstyle{same}
+\raggedright
+\raggedbottom
+\setlength{\parindent}{0pt}
+
+% Section headings: plain text + rule (parses cleanly)
+\titleformat{\section}{\scshape\raggedright\large\bfseries}{}{0em}{}[\vspace{-6pt}\rule{\textwidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+
+% Bullets
+\setlist[itemize]{leftmargin=0.16in, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt, label=$\bullet$}
+\newcommand{\bul}[1]{\item \small #1}
+
+% Experience entry: line 1 org + location, line 2 role + dates (no tables)
+\newcommand{\entry}[4]{%
+  \textbf{#1} \hfill #2\par
+  \textit{\small #3} \hfill \textit{\small #4}\par}
+
+% Project entry: name | stack ... date/link
+\newcommand{\project}[3]{%
+  \textbf{#1} \textbar\ \textit{\small #2} \hfill {\small #3}\par}
+
+% One-line entry for short roles: org | role ... dates
+\newcommand{\entryshort}[3]{%
+  \textbf{#1} \textbar\ \textit{\small #2} \hfill \textit{\small #3}\par}
+
+\newcommand{\gap}{\vspace{2pt}}
+
+\begin{document}
+
+%---------- HEADER ----------
+\begin{center}
+    {\Huge \scshape Satya Bhargav Maddipati} \\
+    \small
+    \raisebox{-0.1\height}\faMapMarker~Santa Clara, CA ~
+    \raisebox{-0.1\height}\faPhone\ +1-608-298-8982 ~
+    \href{mailto:sbmaddipati@wisc.edu}{\raisebox{-0.2\height}\faEnvelope\ \underline{sbmaddipati@wisc.edu}} ~
+    \href{https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/}
+      {\raisebox{-0.2\height}{\textcolor[HTML]{0A66C2}{\faLinkedin}}\ \underline{LinkedIn}} ~
+    \href{https://github.com/Satyamaddipati}{\raisebox{-0.2\height}\faGithub\ \underline{GitHub}} ~
+    \href{https://satyamaddipati.github.io}{\raisebox{-0.2\height}\faGlobe\ \underline{Portfolio}}
+    \vspace{-4pt}
+\end{center}
+\vspace{-6pt}
+
+%---------- SUMMARY ----------
+\section{Summary}
+{\small Machine learning engineer with 2+ years shipping production LLM, RAG, and agentic AI systems serving 50K+ users; M.S. Computer Sciences student at UW--Madison (4.0 GPA) researching LLM post-training and distillation.}
+
+%---------- EDUCATION ----------
+\section{Education}
+\entry{University of Wisconsin--Madison}{Madison, WI}{M.S. in Computer Sciences \textbar\ GPA: 4.0/4.0}{Sep 2025 -- May 2027}
+{\small \textbf{Coursework:} Machine Learning, Artificial Intelligence, Computer Vision, Foundation Models, Advanced NLP, Big Data Systems}\par\gap
+\entry{Indian Institute of Technology Bombay}{Mumbai, India}{B.Tech--M.Tech Dual Degree with Honors \textbar\ GPA: 8.9/10}{Aug 2018 -- Jun 2023}
+{\small \textbf{Coursework:} Introduction to Machine Learning, Data Science \& ML, Probability Theory, Statistical Inference}\par
+
+%---------- EXPERIENCE ----------
+\section{Experience}
+\entry{Tata AIA Life Insurance}{Mumbai, India}{Assistant Manager, Data Science -- Software Engineering \& ML}{Jul 2023 -- Aug 2025}
+\begin{itemize}
+  \bul{Engineered \textbf{LangGraph/CrewAI} agentic workflows that automate insurance claims processing, cutting manual review by \textbf{35\%}.}
+  \bul{Built a \textbf{RAG} support assistant (\textbf{GPT-4}, Azure OpenAI, FastAPI) serving \textbf{50K+ users} at \textbf{0.8s p95}, \textbf{99.5\%} uptime.}
+  \bul{Fine-tuned \textbf{5+ open-source LLMs} (Llama 3.2, Qwen 2.5) with \textbf{QLoRA/PEFT}, raising classification accuracy \textbf{15\%}.}
+  \bul{Developed an embedding-based \textbf{collaborative-filtering recommender} over \textbf{2M+ customer records}, served via REST APIs.}
+  \bul{Containerized model services with \textbf{Docker} and deployed them on \textbf{Kubernetes} through Azure CI/CD pipelines.}
+\end{itemize}\gap
+
+\entry{IIT Bombay}{Mumbai, India}{Graduate Research Assistant, Time-Series Forecasting \& Interpretability}{Apr 2022 -- Jun 2023}
+\begin{itemize}
+  \bul{Modeled multiyear air-quality time series (Sion CAAQMS), using \textbf{KZ filtering} to separate weather effects from trends.}
+  \bul{Benchmarked \textbf{SARIMA} vs.\ grid-search-tuned \textbf{Random Forest} across horizons; quantified weather effects with \textbf{SHAP}.}
+\end{itemize}\gap
+
+\entryshort{Cognibot AI}{Machine Learning Intern}{Dec 2021 -- Feb 2022}
+\begin{itemize}
+  \bul{Built a retail-store people-tracking system with an \textbf{EfficientDet} object detector tuned to run under tight compute budgets.}
+\end{itemize}\gap
+
+\entryshort{Eureka Infotech Inc}{Data Analyst Intern}{May 2021 -- Jun 2021}
+\begin{itemize}
+  \bul{Re-engineered a forecasting pipeline on \textbf{AWS Batch} (2.5 days to 2.4 hours, ${\sim}$25$\times$ faster); Dockerized an \textbf{AutoML} framework.}
+\end{itemize}
+
+%---------- PROJECTS ----------
+\section{Projects}
+\project{Teacher-Steered Distillation for LLM Search Agents}{PyTorch, verl, vLLM, Qwen3; team of 2}{Sep 2026 -- Present}
+\begin{itemize}
+  \bul{Built a distillation pipeline where a \textbf{Qwen3-32B} teacher rewrites only the failing turn of a \textbf{Qwen3-8B} web-search agent.}
+  \bul{Designed \textbf{Drift-Onset}, a single-pass reverse-KL rule that locates the failing turn with no extra rollouts.}
+  \bul{Filtered teacher repairs by judged outcome on FRAMES to build steering data for SFT and \textbf{RLOO} post-training.}
+  \bul{Found and fixed a JSON schema-ordering bug in the LLM judge so its verdict is generated after its reasoning.}
+\end{itemize}\gap
+
+\project{Reason-Guessr: Interpretable Image Geolocation}{CLIP ViT-B/32, PyTorch}{\href{https://reason-guessr.vercel.app}{reason-guessr.vercel.app}}
+\begin{itemize}
+  \bul{Fused \textbf{CLIP ViT-B/32} embeddings with zero-shot cues (climate, plates, vegetation, architecture) for explainable GPS regression.}
+  \bul{Reached \textbf{88.9 km} median haversine error on a team-built 32K-image, 8,000-location Croatia dataset (team of 3).}
+\end{itemize}\gap
+
+\project{Multi-Agent LLM Evaluation Platform}{LangGraph, OpenAI API, Docker, Streamlit}{}
+\begin{itemize}
+  \bul{Benchmarked \textbf{GPT-4, Claude, and Gemini} on \textbf{1,000+ prompts} with LLM-as-judge evaluators checked against human ratings.}
+\end{itemize}
+
+%---------- SKILLS ----------
+\project{Grounded Vision-Language Agents for Instruction Following}{LLaVA-1.6 (7B), LoRA/PEFT, Hugging Face}{}
+\begin{itemize}
+  \bul{Built an Observe--Reason--Act agent on \textbf{LLaVA-1.6}; tested on VisualWebBench and ScienceQA vs.\ a Mistral-7B ReAct baseline.}
+\end{itemize}
+
+%---------- SKILLS ----------
+\section{Technical Skills}
+{\small
+\textbf{Languages:} Python, SQL, C++, Java, JavaScript, R\par
+\textbf{ML \& Deep Learning:} PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers, XGBoost, OpenCV, pandas, NumPy, SHAP\par
+\textbf{LLMs \& Agents:} Fine-tuning (LoRA, QLoRA/PEFT), RAG, LangGraph, LangChain, CrewAI, vLLM, verl, RLOO, Distillation\par
+\textbf{MLOps \& Cloud:} Docker, Kubernetes, CI/CD, Azure (OpenAI, ML Studio, Container Apps), AWS (EC2, S3, SageMaker, Batch)\par
+\textbf{Data \& Serving:} FastAPI, REST APIs, PostgreSQL, MongoDB, Redis, Pinecone, Weaviate\par}
+
+%---------- LEADERSHIP ----------
+\section{Leadership \& Honors}
+\begin{itemize}
+  \bul{\textbf{Teaching Assistant}, IIT Bombay (Programming for Data Science; AI \& Data Science); \textbf{Project Mentor}, Seasons of Code.}
+  \bul{\textbf{Rakshak}, IIT Bombay CV team: highest possible score at Inter-IIT Tech Engineers' Conclave; led recruitment.}
+  \bul{JEE Advanced top 0.5\% of ${\sim}$250K; Tata Innovation Workshop Nominee; Web Coordinator, Techfest IIT Bombay.}
+\end{itemize}
+
+\end{document}

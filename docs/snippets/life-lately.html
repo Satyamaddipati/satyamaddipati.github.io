@@ -1,0 +1,22 @@
+<!-- Dormant "life, lately" section removed from /about/ on 2026-11-16.
+     To re-enable: paste inside <main> in src/pages/about.html, add
+     <link rel="stylesheet" href="/assets/css/lately.css"> via the page meta "css" list, and rebuild. -->
+    <section id="life-lately" class="life-lately" aria-labelledby="life-lately-title">
+      <header class="lately-heading"><h3 id="life-lately-title">life, lately</h3><p id="lately-demo-label" hidden>fictional demo · local preview only</p></header>
+      <div class="lately-columns">
+        <section class="lately-workouts" aria-labelledby="workouts-title">
+          <h4 id="workouts-title">workouts</h4>
+          <div id="workouts-content" aria-live="polite"><p class="lately-empty">a little room for movement. no workouts shared yet.</p></div>
+        </section>
+        <section class="lately-music" aria-labelledby="music-title">
+          <h4 id="music-title">music</h4>
+          <div id="music-content" aria-live="polite"><p class="lately-empty">music integration coming soon</p></div>
+        </section>
+      </div>
+      <section class="visitor-corner" aria-labelledby="visitor-title">
+        <h4 id="visitor-title">your corner</h4>
+        <p class="visitor-clock"><time id="visitor-time">your local time, when JavaScript is available</time><span id="visitor-timezone"></span></p>
+        <div class="visitor-weather"><button id="weather-button" type="button" hidden aria-describedby="weather-privacy">show local weather <span aria-hidden="true">→</span></button><span id="weather-status" role="status"></span><a id="weather-credit" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" hidden>via Open-Meteo</a></div>
+        <p id="weather-privacy" class="lately-sr-only">On request, your browser asks for location access. An approximate location is sent once to Open-Meteo for weather. This website does not save it.</p>
+      </section>
+    </section>
