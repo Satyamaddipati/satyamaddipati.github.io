@@ -15,7 +15,6 @@ from the root of `master`. No framework, webfonts, analytics or third-party requ
 | `resume/content.json` | Data for the web résumé at `/resume/`. |
 | `resume/source/*.tex` | Sources for `resume/resume.pdf` (ML/AI, the default) and `resume/resume-swe.pdf`. |
 | `assets/images/og-card.png` | Social card, regenerated with `scripts/make_og_image.py` (needs Pillow). |
-| `docs/PORTFOLIO_AUDIT.md`, `docs/CONTENT_VERIFICATION.md` | Audit, test record, and the status of every factual claim. |
 
 ## Edit, build, check
 
@@ -45,8 +44,7 @@ Keep `resume/content.json` in step with the PDFs.
 ## Content rules
 
 Every number on the site names the system it came from. Employer work is described
-without code, data or internal diagrams. Team and AI-assisted projects say so. Claims
-that cannot be checked against an artifact are listed in `docs/CONTENT_VERIFICATION.md`.
+without code, data or internal diagrams. Team and AI-assisted projects say so.
 
 ## November 2026 rebuild: what changed
 
@@ -69,7 +67,7 @@ that cannot be checked against an artifact are listed in `docs/CONTENT_VERIFICAT
 - `assets/js/live/`, `assets/data/`, `assets/css/lately.css`, `scripts/check_lately.cjs`,
   `docs/DATA_INTEGRATIONS.md`: the “life, lately” feature. Not rendered. The markup
   is saved in `docs/snippets/life-lately.html` if you want it back.
-- `Resume.tex`, `profile.jpg`, `assets/projects/*.svg` and several images in
+- `profile.jpg`, `assets/projects/*.svg` and several images in
   `assets/images/` are no longer referenced. They are still published because Pages
   serves the whole tree; delete them when you are sure.
 - `docs/PRECOMMIT_QA.md` describes the September state of the site.

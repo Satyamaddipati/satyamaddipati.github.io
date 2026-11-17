@@ -82,7 +82,7 @@
           <li><strong>Prefix trust:</strong> a weight <code>1 / (1 + accumulated earlier excess divergence)</code> that discounts turns whose history is already contaminated.</li>
           <li><strong>Score:</strong> the product of the two. The highest-scoring turn is handed to the teacher.</li>
         </ul>
-        <p>The rule has no tuned hyperparameters, which matters when every candidate threshold would otherwise need its own set of teacher interventions to validate.</p>
+        <p>The selection rule itself has no threshold to tune. The per-turn divergence it reads does involve choices, such as how reasoning and action tokens are weighted and aggregated; those are fixed in configuration and are among the things still being compared.</p>
         <div class="callout"><strong>Alternatives</strong>Counterfactual search (let the teacher intervene at every turn and keep what works) gives the best labels but costs one teacher intervention and one student continuation per turn. Max-divergence costs the same single pass as Drift-Onset but tends to select downstream symptoms. Drift-Onset keeps the single-pass cost and targets the cause.</div>
       </section>
 
