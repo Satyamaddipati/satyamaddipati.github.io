@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Projects — ML, LLM and Software Engineering Work | Satya Maddipati</title>
-  <meta name="description" content="All projects by Satya Maddipati: research on steering LLM search agents, production RAG and agentic services, a self-hosted RAG pipeline with evaluation, CLIP-based geolocation and a real-time quiz platform, each with status and code availability.">
+  <meta name="description" content="All projects by Satya Maddipati: research on steering LLM search agents, production RAG and agentic services, a self-hosted RAG pipeline with evaluation, CLIP-based geolocation and a real-time quiz platform, plus a study of smart speaker privacy labels.">
   <meta name="author" content="Satya Bhargav Maddipati">
-  <meta name="theme-color" content="#F2E8D8">
+  <meta name="theme-color" content="#FAF8F3">
   <link rel="canonical" href="https://satyamaddipati.github.io/projects/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Satya Maddipati">
   <meta property="og:title" content="Projects — ML, LLM and Software Engineering Work | Satya Maddipati">
-  <meta property="og:description" content="All projects by Satya Maddipati: research on steering LLM search agents, production RAG and agentic services, a self-hosted RAG pipeline with evaluation, CLIP-based geolocation and a real-time quiz platform, each with status and code availability.">
+  <meta property="og:description" content="All projects by Satya Maddipati: research on steering LLM search agents, production RAG and agentic services, a self-hosted RAG pipeline with evaluation, CLIP-based geolocation and a real-time quiz platform, plus a study of smart speaker privacy labels.">
   <meta property="og:url" content="https://satyamaddipati.github.io/projects/">
   <meta property="og:image" content="https://satyamaddipati.github.io/assets/images/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -29,51 +29,86 @@
     <div class="header-inner">
       <a class="wordmark" href="/">Satya Maddipati</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
-      <nav id="main-nav" class="site-nav" aria-label="Main"><a href="/projects/" aria-current="page">Projects</a><a href="/research/">Research</a><a href="/about/">About</a><a href="/resume/">Résumé</a><a class="nav-cta" href="#contact">Contact</a></nav>
+      <nav id="main-nav" class="site-nav" aria-label="Main"><a href="/projects/" aria-current="page">Projects</a><a href="/research/">Research</a><a href="/#github">GitHub</a><a href="/about/">About</a><a href="/resume/">Résumé</a><a class="nav-cta" href="#contact">Contact</a></nav>
     </div>
   </header>
 <main id="content" class="wrap subpage" tabindex="-1">
   <header class="page-intro">
-    <p class="eyebrow">Projects</p>
-    <h1>Projects, with status and availability</h1>
-    <p class="lede">Case studies first, then shorter entries. Each one says who built it, what evidence exists, and whether the code can be shared.</p>
+    <p class="eyebrow">Research &amp; engineering</p>
+    <h1>Projects</h1>
+    <nav class="page-actions" aria-label="Project categories">
+      <a class="button" href="#featured">ML systems</a>
+      <a class="button" href="#academic">Software and HCI</a>
+      <a class="button" href="#other">Other work</a>
+    </nav>
   </header>
-
-  <section class="case-section" aria-labelledby="cs-title">
-    <h2 id="cs-title">Case studies</h2>
+  <section class="case-section" id="featured" aria-labelledby="cs-title">
+    <h2 id="cs-title">Machine learning systems</h2>
     <div class="card-grid">
-      <article class="card">
-        <p class="card-kicker">Research project · in progress</p>
-        <h3><a href="/research/">Teacher steering for LLM search agents</a></h3>
-        <p class="card-summary">A 32B teacher repairs an 8B web-search agent at the turn where it drifts, located with a single-pass reverse-KL rule.</p>
-        <ul class="card-metrics"><li>Designed Drift-Onset; built the pipeline</li><li>Training in progress; results not yet published</li></ul>
-        <ul class="tags"><li>PyTorch</li><li>vLLM</li><li>verl</li><li>Qwen3</li></ul>
-        <div class="card-foot"><a class="link" href="/research/">Research notes →</a><span class="card-note">Two authors · private repository</span></div>
-      </article>
-      <article class="card">
-        <p class="card-kicker">Professional · 2023–2025</p>
-        <h3><a href="/projects/production-ai/">Production LLM services at Tata AIA</a></h3>
-        <p class="card-summary">RAG support assistant, agentic claims workflows, QLoRA fine-tuning pipelines, and a recommender, served with FastAPI on Kubernetes.</p>
-        <ul class="card-metrics"><li>50K+ users · 0.8 s p95 · 99.5% uptime</li><li>35% less manual claims review</li></ul>
-        <ul class="tags"><li>FastAPI</li><li>Azure OpenAI</li><li>LangGraph</li><li>Kubernetes</li></ul>
-        <div class="card-foot"><a class="link" href="/projects/production-ai/">Case study →</a><span class="card-note">Proprietary · architecture only</span></div>
-      </article>
-      <article class="card">
-        <p class="card-kicker">Software + RAG · Fall 2026</p>
-        <h3><a href="/projects/course-qa-rag/">RAG auto-responder for a course Q&amp;A platform</a></h3>
-        <p class="card-summary">Self-hosted retrieval and generation added to a multi-user board, with a calibrated threshold, a seven-configuration evaluation, and documented failures.</p>
-        <ul class="card-metrics"><li>Threshold 0.45 chosen from a recall sweep</li><li>114 integration tests on the real stack</li></ul>
-        <ul class="tags"><li>FastAPI</li><li>ChromaDB</li><li>Ollama</li><li>Redis</li></ul>
-        <div class="card-foot"><a class="link" href="/projects/course-qa-rag/">Case study →</a><span class="card-note">Two-person team · course repository</span></div>
-      </article>
-      <article class="card">
-        <p class="card-kicker">Computer vision · Spring 2026</p>
-        <h3><a href="/projects/reason-guessr/">Reason-Guessr: interpretable image geolocation</a></h3>
-        <p class="card-summary">CLIP ViT-B/32 embeddings fused with zero-shot geographic cues for coordinate regression on self-collected Street View data.</p>
-        <ul class="card-metrics"><li>32,000 images · 8,000 locations in Croatia</li><li>88.9 km median error with cue fusion</li></ul>
-        <ul class="tags"><li>CLIP</li><li>PyTorch</li><li>Zero-shot</li></ul>
-        <div class="card-foot"><a class="link" href="/projects/reason-guessr/">Case study →</a><a class="link" href="https://reason-guessr.vercel.app" rel="noopener">Report ↗</a><span class="card-note">Three-person team</span></div>
-      </article>
+  <article class="card showcase">
+    <div class="preview rescue">
+      <div><b>96 <span>/ 434</span></b><small>Failed searches rescued<br>after one teacher turn</small></div>
+      <svg viewBox="0 0 210 120" aria-hidden="true" fill="none" stroke-width="2">
+        <path stroke="#adbace" d="M10 32H88M88 32H194" stroke-dasharray="5 5"/>
+        <path stroke="#ffbb87" d="M48 32C85 32 64 90 110 90H132C159 90 159 64 186 64M132 90C159 90 159 110 186 110"/>
+        <g fill="#e0e8f5"><circle cx="10" cy="32" r="5"/><circle cx="48" cy="32" r="5"/><circle cx="97" cy="32" r="5"/><circle cx="146" cy="32" r="5"/></g>
+        <path stroke="#e0e8f5" d="m186 26 12 12m0-12-12 12"/>
+        <g fill="#ffbb87"><rect x="98" y="82" width="16" height="16" rx="3"/><circle cx="186" cy="64" r="5"/><circle cx="186" cy="110" r="5"/></g>
+      </svg>
+    </div>
+    <div class="card-copy">
+      <p class="card-kicker">Advanced NLP · UW–Madison</p>
+      <h3><a href="/research/">Teacher steering for search agents</a></h3>
+      <p class="card-summary">I compared ways to teach an agent to search and examined a risk in our experiment. The model providing corrections also judged whether they worked. In one run, the agent solved 17 more questions but left more attempts unfinished.</p>
+      <ul class="tags"><li>Qwen3</li><li>PyTorch</li><li>vLLM</li><li>SQLite</li></ul>
+      <div class="card-foot"><a class="link" href="/research/">Study and results →</a><a class="link" href="https://github.com/Satyamaddipati/deepserachagents">GitHub ↗</a></div>
+    </div>
+  </article>
+  <article class="card showcase">
+    <div class="preview service">
+      <div><b>50K+</b><small>Support assistant users</small></div>
+      <dl><div><dt>p95 latency</dt><dd>0.8 s</dd></div><div><dt>Uptime</dt><dd>99.5%</dd></div></dl>
+    </div>
+    <div class="card-copy">
+      <p class="card-kicker">Production ML · Tata AIA</p>
+      <h3><a href="/projects/production-ai/">AI services for insurance teams</a></h3>
+      <p class="card-summary">I built a support assistant that retrieves documents before generating replies, automated parts of claims review, and deployed the model APIs on Kubernetes.</p>
+      <ul class="tags"><li>Azure OpenAI</li><li>FastAPI</li><li>LangGraph</li><li>Kubernetes</li></ul>
+      <div class="card-foot"><a class="link" href="/projects/production-ai/">Service architecture →</a><span class="card-note">Internal measurements · proprietary</span></div>
+    </div>
+  </article>
+  <article class="card showcase">
+    <div class="preview course">
+      <img src="/assets/projects/course-qa-ai-answer.png" width="680" height="640" loading="lazy" decoding="async" alt="Course forum question about slip days">
+    </div>
+    <div class="card-copy">
+      <p class="card-kicker">Full stack · Retrieval</p>
+      <h3><a href="/projects/course-qa-rag/">Course Q&amp;A with citations</a></h3>
+      <p class="card-summary">I added a self-hosted assistant to a course forum. It cites the syllabus or stays silent when evidence is weak. Raising the retrieval threshold from 0.45 to 0.60 cut the hit rate from 77% to 31% in our evaluation.</p>
+      <ul class="tags"><li>Ollama</li><li>ChromaDB</li><li>FastAPI</li><li>React</li></ul>
+      <div class="card-foot"><a class="link" href="/projects/course-qa-rag/">Tests and screenshots →</a><span class="card-note">Team of two · private code</span></div>
+    </div>
+  </article>
+  <article class="card showcase">
+    <div class="preview cues">
+      <p>Zero-shot cue accuracy</p>
+      <div>Climate <span style="--value:96.8%"></span>96.8%</div>
+      <div>Vegetation <span style="--value:85%"></span>85.0%</div>
+      <div>Script <span style="--value:2.3%"></span>2.3%</div>
+    </div>
+    <div class="card-copy">
+      <p class="card-kicker">Computer vision · Geolocation</p>
+      <h3><a href="/projects/reason-guessr/">Reason-Guessr</a></h3>
+      <p class="card-summary">Which visual clues help locate a street in Croatia? Our three-person team combined four views per location with CLIP predictions of climate, vegetation and other cues. Median error fell from 90.6 to 88.9 km.</p>
+      <ul class="tags"><li>CLIP ViT-B/32</li><li>PyTorch Lightning</li></ul>
+      <div class="card-foot"><a class="link" href="/projects/reason-guessr/">Model comparison →</a><a class="link" href="https://reason-guessr.vercel.app">Report ↗</a><a class="link" href="https://github.com/khyathi-vag/geoguessr-bot">GitHub ↗</a></div>
+    </div>
+  </article>
+</div>
+  </section>
+  <section class="case-section" id="academic" aria-labelledby="academic-title">
+    <h2 id="academic-title">Software and human-computer interaction</h2>
+    <div class="card-grid">
       <article class="card">
         <p class="card-kicker">Software engineering · Fall 2026</p>
         <h3><a href="/projects/buzzer/">Buzzer: real-time classroom quiz platform</a></h3>
@@ -82,10 +117,17 @@
         <ul class="tags"><li>FastAPI</li><li>Socket.IO</li><li>React</li><li>TypeScript</li></ul>
         <div class="card-foot"><a class="link" href="/projects/buzzer/">Case study →</a><span class="card-note">Two-person team · course repository</span></div>
       </article>
+      <article class="card">
+        <p class="card-kicker">HCI · User research</p>
+        <h3><a href="/projects/privacy-labels/">Consumer-centered IoT privacy labels</a></h3>
+        <p class="card-summary">Can a smart speaker’s privacy label explain who can access your data? Our four-person team compared two designs in a randomized-order survey of 36 participants.</p>
+        <ul class="tags"><li>Qualtrics</li><li>Paired t-tests</li><li>Qualitative coding</li></ul>
+        <div class="card-foot"><a class="link" href="/projects/privacy-labels/">Survey and results →</a></div>
+      </article>
     </div>
   </section>
 
-  <section class="case-section" aria-labelledby="other-title">
+  <section class="case-section" id="other" aria-labelledby="other-title">
     <h2 id="other-title">Other work</h2>
     <div class="row-list">
       <article><h3>Multi-agent LLM evaluation platform</h3><p>A Dockerized Streamlit service that runs 1,000+ prompts across GPT-4, Claude, and Gemini and scores them with LLM-as-judge evaluators checked against human ratings. LangGraph, OpenAI API.</p><p class="row-meta">No public artifacts</p></article>
@@ -101,8 +143,8 @@
   <footer id="contact" class="site-footer" tabindex="-1">
     <div class="wrap">
       <section class="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Hiring for ML, AI, or backend engineering?</h2>
-        <p>I’m looking for machine learning, applied AI, and software engineering roles. Email is the fastest way to reach me; I’m glad to walk through any system on this site in detail.</p>
+        <h2 id="contact-title">Get in touch</h2>
+        <p>I’m interested in ML engineering, applied AI and backend roles. Email me to discuss an opening, a research question or a project on this site.</p>
         <div class="contact-actions">
           <a class="button button-solid" href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a>
           <a class="button" href="/resume/resume.pdf">Résumé (PDF)</a>

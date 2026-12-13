@@ -58,18 +58,18 @@
 
 %---------- SUMMARY ----------
 \section{Summary}
-{\small Machine learning engineer with 2+ years shipping production LLM, RAG, and agentic AI systems serving 50K+ users; M.S. Computer Sciences student at UW--Madison (4.0 GPA) researching LLM post-training and distillation.}
+{\small Machine learning engineer with four years of combined industry and research experience. Built the backend for a Tata AIA support assistant serving 50K+ users. Research spans forecasting at IIT Bombay and search agent evaluation at UW--Madison.}
 
 %---------- EDUCATION ----------
 \section{Education}
 \entry{University of Wisconsin--Madison}{Madison, WI}{M.S. in Computer Sciences \textbar\ GPA: 4.0/4.0}{Sep 2025 -- May 2027}
-{\small \textbf{Coursework:} Machine Learning, Artificial Intelligence, Computer Vision, Foundation Models, Advanced NLP, Big Data Systems}\par\gap
+{\small \textbf{Coursework:} AI Agents for Science, Advanced NLP, Foundation Models, Computer Vision, AI-Assisted Software Development}\par\gap
 \entry{Indian Institute of Technology Bombay}{Mumbai, India}{B.Tech--M.Tech Dual Degree with Honors \textbar\ GPA: 8.9/10}{Aug 2018 -- Jun 2023}
 {\small \textbf{Coursework:} Introduction to Machine Learning, Data Science \& ML, Probability Theory, Statistical Inference}\par
 
 %---------- EXPERIENCE ----------
 \section{Experience}
-\entry{Tata AIA Life Insurance}{Mumbai, India}{Assistant Manager, Data Science -- Software Engineering \& ML}{Jul 2023 -- Aug 2025}
+\entry{Tata AIA Life Insurance}{Mumbai, India}{Assistant Manager, Data Science -- Software Engineering \& ML}{2023--2025}
 \begin{itemize}
   \bul{Engineered \textbf{LangGraph/CrewAI} agentic workflows that automate insurance claims processing, cutting manual review by \textbf{35\%}.}
   \bul{Built a \textbf{RAG} support assistant (\textbf{GPT-4}, Azure OpenAI, FastAPI) serving \textbf{50K+ users} at \textbf{0.8s p95}, \textbf{99.5\%} uptime.}
@@ -96,12 +96,11 @@
 
 %---------- PROJECTS ----------
 \section{Projects}
-\project{Teacher-Steered Distillation for LLM Search Agents}{PyTorch, verl, vLLM, Qwen3; team of 2}{Sep 2026 -- Present}
+\project{Teacher Steering for Deep Search Agents}{Advanced NLP, Qwen3, vLLM}{\href{https://github.com/Satyamaddipati/deepserachagents}{\underline{GitHub fork}} ~ Fall 2026}
 \begin{itemize}
-  \bul{Built a distillation pipeline where a \textbf{Qwen3-32B} teacher rewrites only the failing turn of a \textbf{Qwen3-8B} web-search agent.}
-  \bul{Designed \textbf{Drift-Onset}, a single-pass reverse-KL rule that locates the failing turn with no extra rollouts.}
-  \bul{Filtered teacher repairs by judged outcome on FRAMES to build steering data for SFT and \textbf{RLOO} post-training.}
-  \bul{Found and fixed a JSON schema-ordering bug in the LLM judge so its verdict is generated after its reasoning.}
+  \bul{Co-authored a two-person study comparing student behavior before and after fine-tuning on 96 verified teacher turns.}
+  \bul{Compared distillation methods, wrote the literature review, and inspected responses for potential LLM grading errors.}
+  \bul{Observed 17 more questions solved out of 830, with unfinished attempts up from 24 to 223. Both accuracy gains were uncertain.}
 \end{itemize}\gap
 
 \project{Reason-Guessr: Interpretable Image Geolocation}{CLIP ViT-B/32, PyTorch}{\href{https://reason-guessr.vercel.app}{reason-guessr.vercel.app}}
@@ -126,7 +125,7 @@
 {\small
 \textbf{Languages:} Python, SQL, C++, Java, JavaScript, R\par
 \textbf{ML \& Deep Learning:} PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers, XGBoost, OpenCV, pandas, NumPy, SHAP\par
-\textbf{LLMs \& Agents:} Fine-tuning (LoRA, QLoRA/PEFT), RAG, LangGraph, LangChain, CrewAI, vLLM, verl, RLOO, Distillation\par
+\textbf{LLMs \& Agents:} Fine-tuning (LoRA, QLoRA/PEFT), RAG, LangGraph, LangChain, CrewAI, vLLM, distillation, model evaluation\par
 \textbf{MLOps \& Cloud:} Docker, Kubernetes, CI/CD, Azure (OpenAI, ML Studio, Container Apps), AWS (EC2, S3, SageMaker, Batch)\par
 \textbf{Data \& Serving:} FastAPI, REST APIs, PostgreSQL, MongoDB, Redis, Pinecone, Weaviate\par}
 

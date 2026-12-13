@@ -2,134 +2,114 @@
   "path": "/research/",
   "nav": "research",
   "og_type": "article",
-  "title": "Teacher Steering for LLM Search Agents — Research Project | Satya Maddipati",
+  "title": "Training deep search agents through teacher steering | Satya Maddipati",
   "short_title": "Research",
-  "description": "A two-person graduate research project at UW–Madison: a Qwen3-32B teacher repairs a Qwen3-8B web-search agent at the turn where it drifts, located with a single-pass reverse-KL rule. Method, pipeline, evaluation design and status.",
-  "jsonld": {"@type": "TechArticle", "headline": "Training deep search agents through teacher steering", "about": ["Knowledge distillation", "LLM agents", "Web search", "Model evaluation"]}
+  "description": "A UW–Madison Advanced NLP study of one-turn teacher corrections. Training on 96 interventions changed how often Qwen3-8B searched and how often it finished.",
+  "jsonld": {"@type": "TechArticle", "headline": "Training deep search agents through teacher steering", "author": [{"@type":"Person","name":"Dheeraj Dhillon"},{"@type":"Person","name":"Satya Bhargav Maddipati"}], "about": ["Knowledge distillation", "LLM agents", "Model evaluation"]}
 } -->
 <main id="content" class="wrap subpage" tabindex="-1">
   <header class="page-intro">
-    <p class="eyebrow">Research project · in progress · Fall 2026</p>
-    <h1>Teacher steering for LLM search agents</h1>
-    <p class="lede">A small web-search agent usually fails at one identifiable turn: a bad query, a skipped verification, a premature answer. This project finds that turn cheaply, has a larger teacher rewrite only that turn, and keeps the repair as training data when it changes the outcome.</p>
+    <p class="eyebrow">UW–Madison · CS 769 Advanced NLP · Fall 2026</p>
+    <h1>Training deep search agents through teacher steering</h1>
+    <p class="lede">What if a teacher could change one decision in a failed search? We trained a smaller model on 96 such corrections. It solved 17 more questions on BrowseComp-Plus, but it also ran out of room to answer much more often.</p>
+    <div class="page-actions">
+      <a class="button button-solid" href="#evaluation">View results ↓</a>
+      <a class="button" href="{{search_repo}}">My GitHub fork ↗</a>
+      <a class="link" href="https://github.com/djdhillxn/alphasteer">Original AlphaSteer repository ↗</a>
+    </div>
     <dl class="facts">
-      <div><dt>Context</dt><dd>Graduate NLP course research project at UW–Madison (CS 769), written up in ACL format as “Training Deep Search Agents through Teacher Steering.”</dd></div>
-      <div><dt>Team</dt><dd>Two authors. I am the second author; my collaborator is first author and maintains the private code repository.</dd></div>
-      <div><dt>My part</dt><dd>Designed Drift-Onset, built the distillation pipeline, and found and fixed the judge’s schema-ordering bug. Details below.</dd></div>
-      <div><dt>Models</dt><dd>Student Qwen3-8B, teacher and judge Qwen3-32B, served with vLLM.</dd></div>
-      <div><dt>Status</dt><dd>Data-collection pipeline implemented; training experiments in progress. No results are published yet.</dd></div>
+      <div><dt>My role</dt><dd>Co-author · Research framing, comparison of methods and qualitative evaluation</dd></div>
+      <div><dt>Collaborator</dt><dd>Dheeraj Dhillon · Method, experimental pipeline, training and quantitative evaluation</dd></div>
+      <div><dt>Experiment</dt><dd>Qwen3-8B student, Qwen3-32B-FP8 teacher and judge, offline search</dd></div>
     </dl>
   </header>
-
   <div class="case">
     <nav class="case-toc" aria-label="On this page">
       <p>On this page</p>
       <ol>
-        <li><a href="#problem">Problem</a></li>
-        <li><a href="#contribution">My contributions</a></li>
-        <li><a href="#pipeline">Pipeline</a></li>
-        <li><a href="#drift-onset">Drift-Onset</a></li>
-        <li><a href="#training">Training objective</a></li>
-        <li><a href="#evaluation">Evaluation design</a></li>
-        <li><a href="#judge">The judge</a></li>
-        <li><a href="#status">Status and results</a></li>
-        <li><a href="#open">Open questions</a></li>
+        <li><a href="#contribution">My contribution</a></li>
+        <li><a href="#problem">Research question</a></li>
+        <li><a href="#pipeline">Rescuing a search</a></li>
+        <li><a href="#training">Training</a></li>
+        <li><a href="#evaluation">Student results</a></li>
+        <li><a href="#judge">Tool use and grading</a></li>
+        <li><a href="#open">Limitations</a></li>
       </ol>
     </nav>
     <div class="case-body">
-
-      <section id="problem" class="case-section" aria-labelledby="problem-h" tabindex="-1">
-        <h2 id="problem-h">Problem</h2>
-        <p>Multi-hop web questions take a search agent tens of turns: think, search, browse, verify, repeat. A capable 32B model completes many of these; an 8B model with the same tools often does not. The usual remedy is distillation, where the student imitates complete teacher trajectories.</p>
-        <p>Whole-trajectory imitation has two costs. Most of a failed student trajectory is fine, so most of the teacher’s tokens teach nothing new. And the teacher’s trajectory starts from the teacher’s own earlier decisions, so the student learns from states it would never have reached. The question here is narrower: <strong>can the teacher intervene only at the turn where the student goes wrong, from the student’s own history, and is that enough to change the outcome?</strong></p>
-        <p>That requires locating the failing turn without a human reading every trace and without rerunning the agent from every possible turn, which would multiply the cost of each example by the trajectory length.</p>
+      <section id="contribution" class="case-section">
+        <h2>How I framed the study and checked the results</h2>
+        <p>I compared how existing methods teach a smaller model to search. I wrote the introduction and related work for our report, making the case for testing a single correction at the point where the student goes wrong. Could that one decision teach the student to recover on its own?</p>
+        <p><strong>I also questioned the grader.</strong> The same model that supplied corrections judged whether the student recovered. I examined individual responses and flagged cases where the judge may have made a mistake. A grading error could affect both the reported score and which examples the student learned from.</p>
       </section>
-
-      <section id="contribution" class="case-section" aria-labelledby="contribution-h" tabindex="-1">
-        <h2 id="contribution-h">My contributions</h2>
-        <p>This is joint work by two authors. Within it, my contributions are:</p>
-        <ul>
-          <li><strong>Designing Drift-Onset.</strong> Working out how to pick the turn to hand to the teacher from one forward pass: why reverse KL, why the onset of divergence instead of its maximum, and how to keep a constant student–teacher gap and already-contaminated history from misleading the choice.</li>
-          <li><strong>Building the distillation pipeline.</strong> The path from a question to a validated training pair: student rollouts against live search and browse tools, vLLM serving for both models, per-turn scoring, the teacher’s one-turn intervention, student continuation, and outcome-based filtering.</li>
-          <li><strong>The judge schema-ordering bug.</strong> I found and fixed a bug in the order of fields in the judge’s JSON output. The section on the judge explains why that order matters.</li>
-        </ul>
-        <p>We developed the code together, and it is committed under my collaborator’s account, so the repository history does not separate our work. The rest of this page describes the project as a whole unless it says otherwise.</p>
+      <section id="problem" class="case-section">
+        <h2>Where should a teacher step in?</h2>
+        <p>An agent can find a useful source and still answer too soon. Imitating an expert’s entire search may skip the precise history that led the student astray. We asked whether one new decision, made with the student’s own evidence, could help it recover and later search independently.</p>
+        <div class="callout"><strong>One example from the report</strong>The student’s first search surfaced the correct name alongside several similar ones. It chose the wrong name. The teacher replaced that answer with a request to read the relevant page. Both student continuations then answered correctly.</div>
       </section>
-
-      <section id="pipeline" class="case-section" aria-labelledby="pipeline-h" tabindex="-1">
-        <h2 id="pipeline-h">Pipeline</h2>
+      <section id="pipeline" class="case-section">
+        <h2>Can one turn rescue a failed search?</h2>
+        <p>OpenResearcher provided 6,102 questions. After removing duplicates, long or unsuitable answers, unsupported questions and overlap with the evaluation set, 2,367 remained. Our collection sample comprised 1,000 questions stratified by difficulty.</p>
         <figure class="diagram">
-          <ol class="flow flow-vertical" aria-label="Teacher-steering pipeline stages">
-            <li><b>Student rollout</b><span>Qwen3-8B answers a multi-hop question with live <code>search</code> and <code>browse</code> tools (Serper search, Jina reader), up to 40 tool calls.</span></li>
-            <li><b>Judge</b><span>A structured-output LLM judge grades the final answer against the reference. Failed trajectories continue.</span></li>
-            <li><b>Score every turn</b><span>One teacher forward pass over the student’s trajectory gives a per-turn reverse-KL divergence between student and teacher.</span></li>
-            <li><b>Pick the turn</b><span>Drift-Onset selects the turn where divergence first jumps, discounting turns that follow earlier drift.</span></li>
-            <li><b>Teacher rewrites one turn</b><span>Qwen3-32B replaces only that turn, conditioned on the student’s clean prefix, and its tool call is executed.</span></li>
-            <li><b>Student continues</b><span>The student resumes from the repaired turn with live tools and finishes the task itself.</span></li>
-            <li><b>Validate by outcome</b><span>The judge grades the continuations. A steering point is accepted only if its rescue rate clears a threshold.</span></li>
-            <li><b>Train</b><span>Accepted pairs feed supervised fine-tuning, then on-policy RL that restarts the student from the clean prefix, using verl.</span></li>
+          <ol class="flow flow-vertical" aria-label="Collection and verification">
+            <li><b>1,000 student searches</b><span>The 8B model searched a fixed 500,000-page corpus. The judge marked 532 answers correct and 466 unsuccessful. Two remained ungraded.</span></li>
+            <li><b>434 valid interventions</b><span>The teacher rewrote one turn, including a search or browse call. If a retry failed validation, the next-ranked turn offered a fallback.</span></li>
+            <li><b>96 verified teacher turns</b><span>The student tried twice from the revised history. At least one continuation had to preserve the tool call and its result and produce a correct answer. Both attempts succeeded for 65 interventions.</span></li>
           </ol>
-          <figcaption>Data flow for one failed question. Stages run as separate, resumable phases because one GPU holds one large model at a time.</figcaption>
+          <figcaption>22.12% of valid interventions led to a rescue. Replacing a premature answer with a tool call succeeded in 29 of 67 cases.</figcaption>
+        </figure>
+        <h3 id="drift-onset">How the pipeline chooses a turn</h3>
+        <p>The <a href="{{search_repo}}/blob/main/src/selection.py">drift-onset rule</a> looks for a jump in disagreement between the student and teacher. It estimates reverse KL divergence over the student’s 20 most likely tokens and a bucket for the remaining probability. It scores uncertain positions in reasoning and actions separately, then discounts jumps that follow earlier disagreement.</p>
+        <p>A high score is a candidate for intervention. The <a href="{{search_repo}}/blob/main/src/steering.py">continuation check</a> determines whether the example enters training.</p>
+      </section>
+      <section id="training" class="case-section">
+        <h2>What the student learned from</h2>
+        <p>Supervised fine-tuning (SFT) updated all parameters for one epoch, or 12 optimizer steps. The loss covered only the teacher’s 57,187 generated tokens, with equal weight per turn. Earlier dialogue and retrieved passages supplied context. On 64 held-out teacher turns, mean negative log-likelihood fell from 0.808 to 0.591.</p>
+        <h3>Running the experiment offline</h3>
+        <p>The <a href="{{search_repo}}/blob/main/src/pipeline.py">Python pipeline</a> alternates vLLM servers on one A100. A dense index returns up to ten documents per query. Browsing ranks excerpts from local SQLite pages. Separate fixed corpora keep the evidence consistent across runs.</p>
+        <p>The repository also implements mixed-policy reinforcement learning with leave-one-out rewards (RLOO) in verl. Its effect was not evaluated in this study.</p>
+      </section>
+      <section id="evaluation" class="case-section">
+        <h2 id="status">Does the student improve on its own?</h2>
+        <p>Both models answered all 830 BrowseComp-Plus questions twice using a separate 100,195-page corpus. The teacher no longer intervened. Unfinished attempts counted as failures.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="BrowseComp-Plus results">
+          <table>
+            <caption>Avg@2 measures correctness across 1,660 attempts. Pass@2 counts questions with at least one correct attempt.</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col" class="num">Qwen3-8B</th><th scope="col" class="num">After SFT</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Avg@2</th><td class="num">11.69%</td><td class="num">13.07%</td></tr>
+              <tr><th scope="row">Pass@2</th><td class="num">17.23%</td><td class="num">19.28%</td></tr>
+              <tr><th scope="row">Tools per attempt</th><td class="num">1.42</td><td class="num">3.96</td></tr>
+              <tr class="highlight"><th scope="row">Unfinished attempts</th><td class="num">24</td><td class="num">223</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Both gains are uncertain.</strong> Across 10,000 paired bootstrap resamples, the 95% intervals included zero for Avg@2 (−0.48 to +3.25 percentage points) and Pass@2 (−0.60 to +4.82 points).</p>
+        <h3>Where those 17 additional solves came from</h3>
+        <figure class="transitions">
+          <table>
+            <caption>Correct answers out of two attempts per question. Rows show the baseline and columns show the fine-tuned model.</caption>
+            <thead><tr><th scope="col">Before ↓ / After →</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0</th><td>612</td><td class="gain">57</td><td class="gain">18</td></tr>
+              <tr><th scope="row">1</th><td class="loss">48</td><td>31</td><td class="gain">13</td></tr>
+              <tr><th scope="row">2</th><td class="loss">10</td><td class="loss">15</td><td>26</td></tr>
+            </tbody>
+          </table>
+          <figcaption><strong>75 newly solved</strong> questions came with <strong>58 previously solved</strong> questions lost. Across the entire set, 88 questions improved, 73 regressed and 669 stayed the same.</figcaption>
         </figure>
       </section>
-
-      <section id="drift-onset" class="case-section" aria-labelledby="drift-h" tabindex="-1">
-        <h2 id="drift-h">Drift-Onset: locating the failing turn in one pass</h2>
-        <p>For each assistant turn <em>s</em>, compute the mean token-level reverse KL divergence between the student’s and the teacher’s next-token distributions, given the student’s own history: <code>d_s = mean KL(student ‖ teacher)</code>. This needs one teacher forward pass over a trajectory the student already produced, and no extra rollouts.</p>
-        <p>The obvious rule picks the turn with the largest divergence. It tends to pick too late: once the student has gone wrong, every later turn is conditioned on a bad history and diverges for that reason alone. Drift-Onset scores the <em>onset</em> instead:</p>
-        <ul>
-          <li><strong>Turn drift:</strong> the upward jump at turn <em>s</em>, <code>max(0, d_s − d_(s−1))</code>, measured from a per-trajectory floor so the constant capacity gap between an 8B and a 32B model is not mistaken for an error.</li>
-          <li><strong>Prefix trust:</strong> a weight <code>1 / (1 + accumulated earlier excess divergence)</code> that discounts turns whose history is already contaminated.</li>
-          <li><strong>Score:</strong> the product of the two. The highest-scoring turn is handed to the teacher.</li>
-        </ul>
-        <p>The selection rule itself has no threshold to tune. The per-turn divergence it reads does involve choices, such as how reasoning and action tokens are weighted and aggregated; those are fixed in configuration and are among the things still being compared.</p>
-        <div class="callout"><strong>Alternatives</strong>Counterfactual search (let the teacher intervene at every turn and keep what works) gives the best labels but costs one teacher intervention and one student continuation per turn. Max-divergence costs the same single pass as Drift-Onset but tends to select downstream symptoms. Drift-Onset keeps the single-pass cost and targets the cause.</div>
+      <section id="judge" class="case-section">
+        <h2>When does extra searching hurt?</h2>
+        <p>Accuracy among completed answers rose from 11.86% to 15.10%. But 195 of the 223 unfinished attempts hit context or response-length limits. Neither model answered correctly on attempts with ten or more tool calls.</p>
+        <p>That distinction matters when reviewing traces. A missing answer, an incorrect answer and a possible grading mistake require different fixes. The <a href="{{search_repo}}/blob/main/src/explorer.py">local trajectory explorer</a> makes the agent’s observations and the judge’s verdict available for inspection.</p>
       </section>
-
-      <section id="training" class="case-section" aria-labelledby="training-h" tabindex="-1">
-        <h2 id="training-h">Training objective: GRPO in the proposal, RLOO in the code</h2>
-        <p>The proposal combines an outcome-based RL term with distillation and steering terms, <code>L = L_GRPO + β·L_KD + α·L_steer</code>, with reward <code>R = R_correct + 0.2·R_format</code>.</p>
-        <p>The current implementation is not GRPO. For each steering point it samples a group of complete student trajectories from the clean prefix and uses leave-one-out advantages, <code>A_i = r_i − mean(r_j, j ≠ i)</code>, without the standard-deviation normalization GRPO applies. That is RLOO. Both are group-baseline policy-gradient methods; I use “RLOO” for what is implemented and “GRPO” only for the proposal’s objective.</p>
+      <section id="open" class="case-section">
+        <h2>Limitations and next experiments</h2>
+        <p>One training run, one model pair and one benchmark limit the conclusions. Without a matched student-only retry, we cannot separate teacher guidance from a lucky second attempt. Most failed searches were too short to show whether drift onset beats simply taking the largest disagreement.</p>
+        <p>Our filter discarded 48 correct teacher answers because they contained no tool call. A follow-up could include verified examples of when to stop searching, compare against student retries at equal cost and audit judge reliability against human ratings.</p>
       </section>
-
-      <section id="evaluation" class="case-section" aria-labelledby="eval-h" tabindex="-1">
-        <h2 id="eval-h">Evaluation design</h2>
-        <ul>
-          <li><strong>Benchmarks:</strong> FRAMES for the current experiments, with BrowseComp and GAIA configured; questions are answered against the live web, not a fixed corpus.</li>
-          <li><strong>Primary metric:</strong> answer accuracy, judged for semantic equivalence with the reference answer.</li>
-          <li><strong>Steering metric:</strong> rescue rate, the share of continuations from a teacher-rewritten turn that end correct.</li>
-          <li><strong>Baseline for turn selection:</strong> max-divergence, the turn with the largest reverse KL.</li>
-          <li><strong>Validation of training data:</strong> a steering pair is kept only if the judged outcome changes, so the dataset is filtered by effect, not by teacher confidence.</li>
-        </ul>
-      </section>
-
-      <section id="judge" class="case-section" aria-labelledby="judge-h" tabindex="-1">
-        <h2 id="judge-h">The judge: why field order matters</h2>
-        <p>Every measurement depends on the judge, a Qwen3-32B call that returns strict JSON with three fields: <code>extracted_answer</code>, <code>reason</code>, and a boolean <code>correct</code>. I found and fixed a schema-ordering bug in this output.</p>
-        <p>The order of fields is not cosmetic. Structured decoding emits fields in schema order, and an autoregressive model cannot revise a token it has already produced. If the boolean comes before the reasoning, and thinking is disabled as it is for this judge, the model commits to a verdict before it has compared the two answers, and whatever it writes afterwards is a justification of that verdict.</p>
-        <p>The schema orders <code>extracted_answer</code> and <code>reason</code> first and <code>correct</code> last, so the verdict is conditional on the comparison. The grader also rejects its own output when a “correct” verdict arrives without an extracted answer, or when a field is missing or mistyped.</p>
-        <div class="callout"><strong>Why it matters</strong>The judge decides both the reported accuracy and which steering pairs enter the training set, so an unreliable verdict affects everything downstream. The ordering costs nothing at inference time.</div>
-      </section>
-
-      <section id="status" class="case-section" aria-labelledby="status-h" tabindex="-1">
-        <h2 id="status-h">Status and results</h2>
-        <p>What exists and can be inspected in the repository: the rollout and tool layer, vLLM serving for both models, the judge, reverse-KL scoring and Drift-Onset selection, teacher intervention with student continuation, the fine-tuning data builder, and the RLOO training loop.</p>
-        <p>No results are published here yet. The experiment that matters, whether a student trained on one-turn repairs beats one distilled from full teacher trajectories, has not finished.</p>
-      </section>
-
-      <section id="open" class="case-section" aria-labelledby="open-h" tabindex="-1">
-        <h2 id="open-h">Limitations and open questions</h2>
-        <ul>
-          <li>Does training on one-turn repairs transfer, or does the student only learn to recover when a teacher is present?</li>
-          <li>Outcomes are measured with live search, so they move with the web and with search-API ranking. Reruns are needed for error bars.</li>
-          <li>Drift-Onset assumes a single dominant failure point. Trajectories that fail gradually, or twice, are not handled well by rewriting one turn.</li>
-          <li>Everything so far uses one model family (Qwen3). Whether reverse KL between unrelated model families localizes errors as well is untested.</li>
-          <li>The teacher is also the judge. A separate judge model would remove one source of correlated error.</li>
-        </ul>
-        <p>The project began with a much smaller student model; the 8B student replaced it in October 2026.</p>
-      </section>
-
-      <p class="next-links"><a class="link" href="/projects/reason-guessr/">Next: Reason-Guessr case study →</a><a class="link" href="/projects/">All projects</a></p>
+      <p class="next-links"><a class="link" href="/projects/reason-guessr/">Reason-Guessr →</a><a class="link" href="/projects/privacy-labels/">Privacy label study →</a><a class="link" href="/projects/">All projects</a></p>
     </div>
   </div>
 </main>

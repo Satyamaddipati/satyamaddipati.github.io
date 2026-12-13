@@ -8,6 +8,7 @@ from the root of `master`. No framework, webfonts, analytics or third-party requ
 | Path | What it is |
 |---|---|
 | `src/pages/**/*.html` | **Edit these.** Page bodies with a JSON front-matter comment. |
+| `src/featured.html` | Shared project cards for the home and projects pages. The builder resolves `{{search_repo}}` to Satya’s fork. |
 | `scripts/build_site.py` | Wraps each page in the shared head, header and footer; writes the routes and `sitemap.xml`. Standard library only. |
 | `index.html`, `about/`, `research/`, `projects/*/`, `resume/`, `blog/`, `404.html` | Generated output, committed because Pages serves it directly. Do not edit by hand. |
 | `assets/css/site.css` | The only stylesheet loaded by the site. |
@@ -45,6 +46,10 @@ Keep `resume/content.json` in step with the PDFs.
 
 Every number on the site names the system it came from. Employer work is described
 without code, data or internal diagrams. Team and AI-assisted projects say so.
+
+## Maintaining the showcase
+
+The GitHub section uses direct links to profiles, code and history. No API requests or credentials are needed. Keep the personal fork and upstream authorship separate. Update the research page, featured cards and résumé sources together when results change. The December 2026 study reports one supervised run. RLOO is an unevaluated extension.
 
 ## November 2026 rebuild: what changed
 

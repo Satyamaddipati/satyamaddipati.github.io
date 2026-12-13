@@ -11,8 +11,8 @@ const base = process.env.SITE_URL || 'http://127.0.0.1:8000';
 const shots = process.env.SHOTS;
 const routes = ['/', '/projects/', '/research/', '/about/', '/resume/', '/blog/', '/404.html',
   '/projects/production-ai/', '/projects/course-qa-rag/', '/projects/reason-guessr/',
-  '/projects/buzzer/', '/projects/ai-life-logger/'];
-const widths = [375, 390, 768, 1024, 1440];
+  '/projects/privacy-labels/', '/projects/buzzer/', '/projects/ai-life-logger/'];
+const widths = [320, 375, 390, 720, 721, 768, 1024, 1440];
 const failures = [];
 const check = (ok, message) => { if (!ok) failures.push(message); };
 
@@ -87,6 +87,9 @@ const check = (ok, message) => { if (!ok) failures.push(message); };
     await nav.getByRole('link', { name: 'Contact' }).click();
     check(!(await nav.isVisible()), 'mobile: nav stayed open after in-page link');
     check(await page.evaluate(() => document.activeElement.id === 'contact'), 'mobile: focus did not move to #contact');
+    await toggle.click();
+    await nav.getByRole('link', { name: 'GitHub' }).click();
+    check(await page.evaluate(() => document.activeElement.id === 'github'), 'mobile: GitHub section did not receive focus');
     await toggle.click();
     await nav.getByRole('link', { name: 'Research' }).click();
     await page.waitForURL('**/research/');
@@ -165,6 +168,12 @@ const check = (ok, message) => { if (!ok) failures.push(message); };
     check(await noJs.locator('#work .card').count() === 4, 'no-JS: project cards missing');
     const overflow = await noJs.locator('html').evaluate(d => d.scrollWidth - d.clientWidth);
     check(overflow <= 0, `no-JS: horizontal overflow ${overflow}px`);
+    const fork = 'https://github.com/Satyamaddipati/deepserachagents';
+    check(await noJs.locator(`#github a[href="${fork}"]`).count() === 1, 'no-JS: GitHub fork missing');
+    check(await noJs.locator('#github a[href="https://github.com/djdhillxn/alphasteer"]').count() === 1,
+      'no-JS: upstream credit missing');
+    await noJs.goto(base + '/research/');
+    check(await noJs.locator(`main a[href="${fork}"]`).isVisible(), 'no-JS: research code missing');
     await plain.close();
   }
 

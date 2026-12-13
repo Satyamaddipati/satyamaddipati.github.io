@@ -1,127 +1,86 @@
 <!--meta {
   "path": "/",
   "title": "Satya Maddipati — Machine Learning Engineer | LLM Systems, Retrieval, Evaluation",
-  "description": "Machine learning engineer and M.S. Computer Sciences student at UW–Madison. Two years shipping production RAG, agentic and fine-tuned LLM services at Tata AIA; now researching distillation for LLM search agents."
+  "description": "Satya Bhargav Maddipati, ML engineer and UW–Madison computer sciences graduate student. Production retrieval systems at Tata AIA, NLP evaluation and computer vision."
 } -->
 <main id="content" class="wrap" tabindex="-1">
-
 <section class="hero" aria-labelledby="intro-title">
-  <div>
-    <p class="hero-role">Machine Learning Engineer · M.S. Computer Sciences, UW–Madison</p>
+  <div class="bio">
+    <p class="eyebrow">Machine learning engineer</p>
     <h1 id="intro-title">Satya Bhargav Maddipati</h1>
-    <p class="hero-statement">I build and evaluate language-model systems, from post-training research to production services.</p>
-    <p class="hero-intro">I spent two years at Tata AIA Life Insurance shipping retrieval, agentic, and fine-tuned LLM services behind FastAPI on Kubernetes, including a support assistant used by 50K+ people. At UW–Madison my current research project, with a collaborator, studies how a large teacher model can repair a smaller search agent at the turn where it goes wrong.</p>
+    <p class="hero-experience">4 years across industry and research</p>
+    <p class="hero-intro">At Tata AIA, I built the FastAPI backend for a support assistant used by over 50,000 people. My research spans air quality forecasting at IIT Bombay and <a href="/research/">search agent evaluation</a> at UW–Madison.</p>
+    <dl class="hero-education" aria-label="Education">
+      <div>
+        <dt class="uw-madison">UW–Madison</dt>
+        <dd>M.S. Computer Sciences<br>Expected May 2027</dd>
+      </div>
+      <div>
+        <dt class="iit-bombay">IIT Bombay</dt>
+        <dd>B.Tech–M.Tech<br>Honors · 2023</dd>
+      </div>
+    </dl>
     <div class="hero-actions">
-      <a class="button button-solid" href="#work">View projects</a>
-      <a class="button" href="/resume/resume.pdf">Download résumé <span aria-hidden="true">↓</span></a>
+      <a class="button button-solid" href="#work">View projects <span aria-hidden="true">→</span></a>
+      <a class="button" href="/resume/resume.pdf" download="Satya-Maddipati-Resume-ML.pdf">Download résumé <span aria-hidden="true">↓</span></a>
     </div>
     <ul class="hero-links" aria-label="Profiles and contact">
-      <li><a href="https://github.com/Satyamaddipati" rel="noopener">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/Satyamaddipati">GitHub ↗</a></li>
+      <li><a href="https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/">LinkedIn ↗</a></li>
       <li><a href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a></li>
     </ul>
   </div>
-  <aside class="glance" aria-label="At a glance">
-    <div class="glance-head">
-      <img src="/assets/images/satya-maddipati-480.jpg" width="320" height="480" alt="Portrait of Satya Maddipati">
-      <p><strong>At a glance</strong>M.S. expected May 2027</p>
-    </div>
-    <dl>
-      <div><dt>Now</dt><dd>M.S. Computer Sciences, UW–Madison. GPA 4.0/4.0.</dd></div>
-      <div><dt>Before</dt><dd>Two years of production ML and backend work at Tata AIA Life Insurance (2023–2025).</dd></div>
-      <div><dt>Research</dt><dd>Teacher steering for LLM web-search agents (Qwen3-32B → Qwen3-8B), a two-person project.</dd></div>
-      <div><dt>Roles</dt><dd>ML engineer, AI engineer, backend / AI-infrastructure engineer, research engineer.</dd></div>
-      <div><dt>Stack</dt><dd>Python, PyTorch, Hugging Face, vLLM, FastAPI, Docker, Kubernetes, Azure.</dd></div>
-    </dl>
-  </aside>
-</section>
-
-<section class="impact" aria-labelledby="impact-title">
-  <h2 id="impact-title" class="eyebrow">Selected results, each tied to the system it came from</h2>
-  <dl class="impact-grid">
-    <div><dt>50K+</dt><dd><b>users served</b>RAG support assistant, Tata AIA</dd></div>
-    <div><dt>0.8 s</dt><dd><b>p95 latency at 99.5% uptime</b>the same FastAPI service</dd></div>
-    <div><dt>35%</dt><dd><b>less manual claims review</b>LangGraph / CrewAI agent workflows</dd></div>
-    <div><dt>2M+</dt><dd><b>customer records</b>embedding-based recommender behind REST APIs</dd></div>
-    <div><dt>+15%</dt><dd><b>classification accuracy</b>QLoRA fine-tuning across 5+ open-source LLMs</dd></div>
-  </dl>
-  <p class="impact-note">Tata AIA figures are internal measurements reported on my résumé; the systems are proprietary, so the <a href="/projects/production-ai/">case study</a> describes architecture rather than code. For results you can inspect row by row, see the <a href="/projects/course-qa-rag/">RAG evaluation</a>.</p>
+  <figure class="portrait">
+    <img src="/assets/images/satya-maddipati-480.jpg" width="320" height="480" alt="Satya Bhargav Maddipati">
+  </figure>
 </section>
 
 <section id="work" class="section" aria-labelledby="work-title" tabindex="-1">
-  <header class="section-heading">
-    <p class="eyebrow">Selected work</p>
-    <h2 id="work-title">Four systems, with the evidence behind each</h2>
-    <p>Each case study covers the problem, my part in it, the architecture, how it was evaluated, and what did not work.</p>
+  <header class="section-heading split">
+    <h2 id="work-title">Selected projects</h2>
+    <a class="link" href="/projects/">All projects →</a>
   </header>
-  <div class="card-grid">
-    <article class="card">
-      <p class="card-kicker">Professional · Tata AIA · 2023–2025</p>
-      <h3><a href="/projects/production-ai/">Production LLM services for insurance operations</a></h3>
-      <p class="card-summary">A GPT-4 retrieval assistant, agentic claims workflows, QLoRA fine-tuning pipelines, and a recommender, each served as a containerized FastAPI service on Kubernetes.</p>
-      <ul class="card-metrics">
-        <li>50K+ users · 0.8 s p95 · 99.5% uptime</li>
-        <li>35% less manual claims review</li>
-        <li>5+ open-source LLMs fine-tuned · +15% classification accuracy</li>
-      </ul>
-      <ul class="tags"><li>FastAPI</li><li>Azure OpenAI</li><li>LangGraph</li><li>QLoRA</li><li>Kubernetes</li></ul>
-      <div class="card-foot"><a class="link" href="/projects/production-ai/">Read the case study →</a><span class="card-note">Proprietary; architecture only</span></div>
-    </article>
-    <article class="card">
-      <p class="card-kicker">Software + RAG · UW–Madison · Fall 2026</p>
-      <h3><a href="/projects/course-qa-rag/">RAG auto-responder for a course Q&amp;A platform</a></h3>
-      <p class="card-summary">Added a self-hosted retrieval pipeline to a Piazza-style board: it answers new questions from course material with citations and stays silent when retrieval is weak.</p>
-      <ul class="card-metrics">
-        <li>7-configuration evaluation on the deployed system</li>
-        <li>Similarity threshold calibrated from data: 0.45, not the suggested 0.65</li>
-        <li>114 integration tests against the real model stack</li>
-      </ul>
-      <ul class="tags"><li>FastAPI</li><li>ChromaDB</li><li>Ollama</li><li>MySQL</li><li>Redis</li><li>React</li></ul>
-      <div class="card-foot"><a class="link" href="/projects/course-qa-rag/">Read the case study →</a><span class="card-note">Two-person team; course repository</span></div>
-    </article>
-    <article class="card">
-      <p class="card-kicker">Research project · UW–Madison · in progress</p>
-      <h3><a href="/research/">Teacher steering for LLM search agents</a></h3>
-      <p class="card-summary">A Qwen3-32B teacher rewrites only the turn where a Qwen3-8B web-search agent starts to fail, located with a single-pass reverse-KL rule, and repairs that change the outcome become training data.</p>
-      <ul class="card-metrics">
-        <li>Designed Drift-Onset failing-turn selection</li>
-        <li>Built the rollout, judging, and steering pipeline</li>
-        <li>Found and fixed a judge schema-ordering bug</li>
-      </ul>
-      <ul class="tags"><li>PyTorch</li><li>vLLM</li><li>verl</li><li>Qwen3</li><li>LLM-as-judge</li></ul>
-      <div class="card-foot"><a class="link" href="/research/">Read the research notes →</a><span class="card-note">Two authors; results not yet published</span></div>
-    </article>
-    <article class="card">
-      <p class="card-kicker">Computer vision · UW–Madison · Spring 2026</p>
-      <h3><a href="/projects/reason-guessr/">Reason-Guessr: interpretable image geolocation</a></h3>
-      <p class="card-summary">Street-level geolocation in Croatia that fuses CLIP ViT-B/32 embeddings with zero-shot geographic cues, so a prediction can be traced to evidence a person can check.</p>
-      <ul class="card-metrics">
-        <li>32,000 images · 8,000 self-collected locations</li>
-        <li>88.9 km median error with cue fusion (90.6 km without)</li>
-        <li>Diagnosed a CLIP prompt-collapse failure</li>
-      </ul>
-      <ul class="tags"><li>CLIP</li><li>PyTorch</li><li>Lightning</li><li>Zero-shot</li></ul>
-      <div class="card-foot"><a class="link" href="/projects/reason-guessr/">Read the case study →</a><a class="link" href="https://reason-guessr.vercel.app" rel="noopener">Project report ↗</a><span class="card-note">Three-person team</span></div>
-    </article>
-  </div>
+  {{featured}}
+</section>
 
-  <h3 class="subhead">More work</h3>
-  <div class="row-list">
-    <article><h3><a href="/projects/buzzer/">Buzzer: real-time classroom quiz platform</a></h3><p>Added two question types and image support across a FastAPI + Socket.IO backend and three React apps, with scoring, validation, and integration tests.</p><p class="row-meta">Fall 2026 · two-person team</p></article>
-    <article><h3>Multi-agent LLM evaluation platform</h3><p>Benchmarked GPT-4, Claude, and Gemini on 1,000+ prompts with LLM-as-judge evaluators checked against human ratings. LangGraph, Docker, Streamlit.</p><p class="row-meta">No public artifacts</p></article>
-    <article><h3>Grounded vision-language agent</h3><p>An Observe–Reason–Act agent on LLaVA-1.6 (7B), tested on VisualWebBench and ScienceQA against a Mistral-7B ReAct baseline.</p><p class="row-meta">No public artifacts</p></article>
-    <article><h3><a href="/projects/ai-life-logger/">AI Life Logger</a></h3><p>A personal pipeline design: wearable audio → Whisper → Claude → SQLite → Telegram digest.</p><p class="row-meta">Personal · code not public</p></article>
+<section id="github" class="section" aria-labelledby="github-title" tabindex="-1">
+  <header class="section-heading split">
+    <h2 id="github-title">Code on GitHub</h2>
+    <a class="link" href="https://github.com/Satyamaddipati">@Satyamaddipati ↗</a>
+  </header>
+  <div class="row-list repositories">
+    <article>
+      <h3><a href="{{search_repo}}">deepserachagents ↗</a></h3>
+      <p>My fork of <a href="https://github.com/djdhillxn/alphasteer">AlphaSteer</a>, hosted by <a href="https://github.com/djdhillxn">Dheeraj Dhillon</a>. Follow the <a href="{{search_repo}}/blob/main/src/selection.py">turn selection code</a> from token probabilities to a ranked list of interventions.</p>
+      <p class="row-meta">Python · vLLM · PyTorch</p>
+    </article>
+    <article>
+      <h3><a href="https://github.com/khyathi-vag/geoguessr-bot">geoguessr-bot ↗</a></h3>
+      <p>Our team’s image geolocation repository builds on a Croatian competition baseline. The <a href="https://reason-guessr.vercel.app">Reason-Guessr report</a> separates our results from the original competition scores.</p>
+      <p class="row-meta">Python · CLIP</p>
+    </article>
+    <article>
+      <h3><a href="https://github.com/Satyamaddipati/satyamaddipati.github.io">Portfolio source ↗</a></h3>
+      <p>A Python generator builds this site for GitHub Pages. Playwright checks navigation, keyboard access and layouts across screen sizes. <a href="https://github.com/Satyamaddipati/satyamaddipati.github.io/commits/master/">View commit history</a></p>
+      <p class="row-meta">HTML · CSS · JavaScript</p>
+    </article>
   </div>
-  <p class="section-end"><a class="link" href="/projects/">All projects, with status and availability →</a></p>
 </section>
 
 <section id="experience" class="section" aria-labelledby="experience-title" tabindex="-1">
   <header class="section-heading">
-    <p class="eyebrow">Experience</p>
-    <h2 id="experience-title">Where I have done this work</h2>
+    <h2 id="experience-title">Experience</h2>
   </header>
   <article class="role">
-    <p class="role-when"><span>Jul 2023 – Aug 2025</span><span>Mumbai, India</span></p>
+    <p class="role-when"><span>2026</span><span>Madison, WI</span></p>
+    <div>
+      <h3>Graduate course research</h3>
+      <p class="role-org"><strong class="uw-madison">UW–Madison</strong> · Advanced NLP &amp; Computer Vision</p>
+      <p>I co-authored our <a href="/research/#contribution">search agent study</a>, compared distillation methods and flagged potential grading errors. In <a href="/projects/reason-guessr/">Reason-Guessr</a>, our team tested which visual cues help locate a street in Croatia.</p>
+    </div>
+  </article>
+  <article class="role">
+    <p class="role-when"><span>2023–2025</span><span>Mumbai, India</span></p>
     <div>
       <h3>Assistant Manager, Data Science</h3>
       <p class="role-org">Tata AIA Life Insurance · Software Engineering &amp; ML</p>
@@ -132,14 +91,14 @@
         <li>Developed an embedding-based collaborative-filtering recommender over 2M+ customer records, served through REST APIs.</li>
         <li>Containerized model services with Docker and deployed them on Kubernetes through Azure CI/CD pipelines.</li>
       </ul>
-      <p><a class="link" href="/projects/production-ai/">How these systems were put together →</a></p>
+      <p><a class="link" href="/projects/production-ai/">Production architecture and measurements →</a></p>
     </div>
   </article>
   <article class="role">
     <p class="role-when"><span>Apr 2022 – Jun 2023</span><span>Mumbai, India</span></p>
     <div>
       <h3>Graduate Research Assistant</h3>
-      <p class="role-org">IIT Bombay · Time-series forecasting &amp; interpretability</p>
+      <p class="role-org"><strong class="iit-bombay">IIT Bombay</strong> · Time-series forecasting &amp; interpretability</p>
       <ul>
         <li>Modeled multiyear air-quality time series from the Sion CAAQMS monitoring station, using Kolmogorov–Zurbenko filtering to separate weather effects from long-term trends.</li>
         <li>Benchmarked SARIMA against grid-search-tuned Random Forest models across forecast horizons and quantified weather effects with SHAP.</li>
@@ -167,12 +126,11 @@
 
 <section id="skills" class="section" aria-labelledby="skills-title" tabindex="-1">
   <header class="section-heading">
-    <p class="eyebrow">Technical expertise</p>
-    <h2 id="skills-title">What I work with, and where I used it</h2>
+    <h2 id="skills-title">Technical skills</h2>
   </header>
   <dl class="skills">
-    <div><dt>LLMs &amp; agents</dt><dd>Fine-tuning (LoRA, QLoRA / PEFT), distillation, RL post-training (RLOO), RAG, LangGraph, LangChain, CrewAI, vLLM, verl<small>Tata AIA services · search-agent research · course Q&amp;A RAG</small></dd></div>
-    <div><dt>Evaluation</dt><dd>LLM-as-judge design, retrieval hit-rate and no-match accuracy, threshold calibration, ablations, haversine error<small>Course Q&amp;A RAG · Reason-Guessr · search-agent research</small></dd></div>
+    <div><dt>LLMs &amp; agents</dt><dd>Fine-tuning (LoRA, QLoRA / PEFT), distillation, RAG, LangGraph, LangChain, CrewAI, vLLM<small>Tata AIA services · search-agent research · course Q&amp;A RAG</small></dd></div>
+    <div><dt>Evaluation</dt><dd>LLM response review, retrieval hit-rate and no-match accuracy, threshold calibration, ablations, haversine error<small>Course Q&amp;A RAG · Reason-Guessr · search-agent research</small></dd></div>
     <div><dt>ML &amp; deep learning</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn, TensorFlow, XGBoost, OpenCV, SHAP, pandas, NumPy<small>Reason-Guessr · IIT Bombay forecasting · Cognibot</small></dd></div>
     <div><dt>Backend &amp; data</dt><dd>Python, FastAPI, REST APIs, Socket.IO, SQL, MySQL, PostgreSQL, Redis, MongoDB, ChromaDB, Pinecone, Weaviate<small>Tata AIA services · course Q&amp;A RAG · Buzzer</small></dd></div>
     <div><dt>Infrastructure</dt><dd>Docker, Kubernetes, CI/CD, Azure (OpenAI, ML Studio, Container Apps), AWS (EC2, S3, SageMaker, Batch), Google Cloud VMs<small>Tata AIA deployments · Eureka Infotech · course Q&amp;A deployment</small></dd></div>
@@ -182,18 +140,17 @@
 
 <section id="education" class="section" aria-labelledby="education-title" tabindex="-1">
   <header class="section-heading">
-    <p class="eyebrow">Education</p>
-    <h2 id="education-title">Education and background</h2>
+    <h2 id="education-title">Education and honors</h2>
   </header>
   <div class="edu-grid">
     <article class="edu">
-      <h3>University of Wisconsin–Madison</h3>
+      <h3 class="uw-madison">University of Wisconsin–Madison</h3>
       <p class="edu-degree">M.S. in Computer Sciences</p>
-      <p class="edu-meta">Sep 2025 – May 2027 · GPA 4.0/4.0</p>
-      <p class="edu-detail">Coursework: Machine Learning, Artificial Intelligence, Computer Vision, Foundation Models, Advanced NLP, Big Data Systems, Database Management Systems.</p>
+      <p class="edu-meta">Sep 2025 – May 2027 (expected) · GPA 4.0/4.0</p>
+      <p class="edu-detail">Coursework: AI Agents for Science, AI-Assisted Software Development, Advanced NLP, Foundation Models, Machine Learning, Artificial Intelligence, Computer Vision, Big Data Systems, Database Management Systems, Human-Computer Interaction.</p>
     </article>
     <article class="edu">
-      <h3>Indian Institute of Technology Bombay</h3>
+      <h3 class="iit-bombay">Indian Institute of Technology Bombay</h3>
       <p class="edu-degree">B.Tech–M.Tech Dual Degree with Honors</p>
       <p class="edu-meta">Aug 2018 – Jun 2023 · GPA 8.9/10</p>
       <p class="edu-detail">Coursework: Introduction to Machine Learning, Data Science &amp; ML, Probability Theory, Statistical Inference. Thesis research on air-quality forecasting and interpretability.</p>
@@ -202,7 +159,7 @@
   <ul class="honors">
     <li>JEE Advanced: top 0.5% of roughly 250K candidates.</li>
     <li>Teaching Assistant at IIT Bombay (Programming for Data Science; AI &amp; Data Science) and project mentor for Seasons of Code.</li>
-    <li>Rakshak, IIT Bombay computer-vision team: highest possible score at the Inter-IIT Tech Engineers’ Conclave; led recruitment.</li>
+    <li>I led recruitment for Rakshak, IIT Bombay’s computer vision team. We earned the highest possible score at the Inter-IIT Tech Engineers’ Conclave.</li>
   </ul>
   <p class="section-end"><a class="link" href="/about/">More about my background →</a></p>
 </section>

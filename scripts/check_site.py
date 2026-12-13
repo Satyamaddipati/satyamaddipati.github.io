@@ -196,6 +196,7 @@ def contrast(a, b):
 
 
 pairs = [(fg, bg) for fg in ('ink', 'heading', 'muted', 'accent', 'accent-dark') for bg in ('paper', 'surface', 'tint')]
+pairs += [(fg, bg) for fg in ('uw-madison', 'iit-bombay') for bg in ('paper', 'surface')]
 pairs += [('surface', 'accent'), ('surface', 'accent-dark'), ('paper', 'heading')]
 worst = None
 for fg, bg in pairs:

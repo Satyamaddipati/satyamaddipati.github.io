@@ -26,11 +26,12 @@ BASE = 'https://satyamaddipati.github.io'
 NAME = 'Satya Bhargav Maddipati'
 EMAIL = 'sbmaddipati@wisc.edu'
 GITHUB = 'https://github.com/Satyamaddipati'
+SEARCH_REPO = GITHUB + '/deepserachagents'
 LINKEDIN = 'https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/'
 RESUME_PDF = '/resume/resume.pdf'
 OG_IMAGE = '/assets/images/og-card.png'
 NAV = [('projects', '/projects/', 'Projects'), ('research', '/research/', 'Research'),
-       ('about', '/about/', 'About'), ('resume', '/resume/', 'Résumé')]
+       ('github', '/#github', 'GitHub'), ('about', '/about/', 'About'), ('resume', '/resume/', 'Résumé')]
 
 PERSON = {
     '@context': 'https://schema.org', '@type': 'Person', 'name': NAME,
@@ -69,8 +70,8 @@ def header(nav):
 FOOTER = f'''  <footer id="contact" class="site-footer" tabindex="-1">
     <div class="wrap">
       <section class="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Hiring for ML, AI, or backend engineering?</h2>
-        <p>I’m looking for machine learning, applied AI, and software engineering roles. Email is the fastest way to reach me; I’m glad to walk through any system on this site in detail.</p>
+        <h2 id="contact-title">Get in touch</h2>
+        <p>I’m interested in ML engineering, applied AI and backend roles. Email me to discuss an opening, a research question or a project on this site.</p>
         <div class="contact-actions">
           <a class="button button-solid" href="mailto:{EMAIL}">{EMAIL}</a>
           <a class="button" href="{RESUME_PDF}">Résumé (PDF)</a>
@@ -92,10 +93,18 @@ FOOTER = f'''  <footer id="contact" class="site-footer" tabindex="-1">
 def render_resume():
     data = json.loads((ROOT / 'resume/content.json').read_text())
 
+    schools = {
+        'University of Wisconsin–Madison': 'uw-madison',
+        'Indian Institute of Technology Bombay': 'iit-bombay',
+        'IIT Bombay': 'iit-bombay',
+    }
+
     def item(entry):
         heading = entry.get('organization') or entry['title']
+        school = schools.get(heading)
+        attr = f' class="{school}"' if school else ''
         out = ['<article class="resume-item"><div class="resume-item-heading">',
-               f'<h4>{escape(heading)}</h4>']
+               f'<h4{attr}>{escape(heading)}</h4>']
         if entry.get('dates'):
             out.append(f'<span>{escape(entry["dates"])}</span>')
         out.append('</div>')
@@ -169,6 +178,9 @@ def render(meta, body):
     jsonld = ''.join(
         '\n  <script type="application/ld+json">' + json.dumps(s, ensure_ascii=False, separators=(',', ':')) + '</script>'
         for s in schemas)
+    if '{{featured}}' in body:
+        body = body.replace('{{featured}}', (SRC.parent / 'featured.html').read_text().strip())
+    body = body.replace('{{search_repo}}', SEARCH_REPO)
     if '{{resume}}' in body:
         body = body.replace('{{resume}}', render_resume())
     body_class = f' class="{meta["body_class"]}"' if meta.get('body_class') else ''
@@ -180,7 +192,7 @@ def render(meta, body):
   <title>{title}</title>
   <meta name="description" content="{desc}">
   <meta name="author" content="{NAME}">{robots}
-  <meta name="theme-color" content="#F2E8D8">
+  <meta name="theme-color" content="#FAF8F3">
   <link rel="canonical" href="{url}">
   <meta property="og:type" content="{meta.get('og_type', 'website')}">
   <meta property="og:site_name" content="Satya Maddipati">

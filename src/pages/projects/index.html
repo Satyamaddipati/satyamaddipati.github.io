@@ -3,50 +3,25 @@
   "nav": "projects",
   "title": "Projects — ML, LLM and Software Engineering Work | Satya Maddipati",
   "short_title": "Projects",
-  "description": "All projects by Satya Maddipati: research on steering LLM search agents, production RAG and agentic services, a self-hosted RAG pipeline with evaluation, CLIP-based geolocation and a real-time quiz platform, each with status and code availability."
+  "description": "All projects by Satya Maddipati: research on steering LLM search agents, production RAG and agentic services, a self-hosted RAG pipeline with evaluation, CLIP-based geolocation and a real-time quiz platform, plus a study of smart speaker privacy labels."
 } -->
 <main id="content" class="wrap subpage" tabindex="-1">
   <header class="page-intro">
-    <p class="eyebrow">Projects</p>
-    <h1>Projects, with status and availability</h1>
-    <p class="lede">Case studies first, then shorter entries. Each one says who built it, what evidence exists, and whether the code can be shared.</p>
+    <p class="eyebrow">Research &amp; engineering</p>
+    <h1>Projects</h1>
+    <nav class="page-actions" aria-label="Project categories">
+      <a class="button" href="#featured">ML systems</a>
+      <a class="button" href="#academic">Software and HCI</a>
+      <a class="button" href="#other">Other work</a>
+    </nav>
   </header>
-
-  <section class="case-section" aria-labelledby="cs-title">
-    <h2 id="cs-title">Case studies</h2>
+  <section class="case-section" id="featured" aria-labelledby="cs-title">
+    <h2 id="cs-title">Machine learning systems</h2>
+    {{featured}}
+  </section>
+  <section class="case-section" id="academic" aria-labelledby="academic-title">
+    <h2 id="academic-title">Software and human-computer interaction</h2>
     <div class="card-grid">
-      <article class="card">
-        <p class="card-kicker">Research project · in progress</p>
-        <h3><a href="/research/">Teacher steering for LLM search agents</a></h3>
-        <p class="card-summary">A 32B teacher repairs an 8B web-search agent at the turn where it drifts, located with a single-pass reverse-KL rule.</p>
-        <ul class="card-metrics"><li>Designed Drift-Onset; built the pipeline</li><li>Training in progress; results not yet published</li></ul>
-        <ul class="tags"><li>PyTorch</li><li>vLLM</li><li>verl</li><li>Qwen3</li></ul>
-        <div class="card-foot"><a class="link" href="/research/">Research notes →</a><span class="card-note">Two authors · private repository</span></div>
-      </article>
-      <article class="card">
-        <p class="card-kicker">Professional · 2023–2025</p>
-        <h3><a href="/projects/production-ai/">Production LLM services at Tata AIA</a></h3>
-        <p class="card-summary">RAG support assistant, agentic claims workflows, QLoRA fine-tuning pipelines, and a recommender, served with FastAPI on Kubernetes.</p>
-        <ul class="card-metrics"><li>50K+ users · 0.8 s p95 · 99.5% uptime</li><li>35% less manual claims review</li></ul>
-        <ul class="tags"><li>FastAPI</li><li>Azure OpenAI</li><li>LangGraph</li><li>Kubernetes</li></ul>
-        <div class="card-foot"><a class="link" href="/projects/production-ai/">Case study →</a><span class="card-note">Proprietary · architecture only</span></div>
-      </article>
-      <article class="card">
-        <p class="card-kicker">Software + RAG · Fall 2026</p>
-        <h3><a href="/projects/course-qa-rag/">RAG auto-responder for a course Q&amp;A platform</a></h3>
-        <p class="card-summary">Self-hosted retrieval and generation added to a multi-user board, with a calibrated threshold, a seven-configuration evaluation, and documented failures.</p>
-        <ul class="card-metrics"><li>Threshold 0.45 chosen from a recall sweep</li><li>114 integration tests on the real stack</li></ul>
-        <ul class="tags"><li>FastAPI</li><li>ChromaDB</li><li>Ollama</li><li>Redis</li></ul>
-        <div class="card-foot"><a class="link" href="/projects/course-qa-rag/">Case study →</a><span class="card-note">Two-person team · course repository</span></div>
-      </article>
-      <article class="card">
-        <p class="card-kicker">Computer vision · Spring 2026</p>
-        <h3><a href="/projects/reason-guessr/">Reason-Guessr: interpretable image geolocation</a></h3>
-        <p class="card-summary">CLIP ViT-B/32 embeddings fused with zero-shot geographic cues for coordinate regression on self-collected Street View data.</p>
-        <ul class="card-metrics"><li>32,000 images · 8,000 locations in Croatia</li><li>88.9 km median error with cue fusion</li></ul>
-        <ul class="tags"><li>CLIP</li><li>PyTorch</li><li>Zero-shot</li></ul>
-        <div class="card-foot"><a class="link" href="/projects/reason-guessr/">Case study →</a><a class="link" href="https://reason-guessr.vercel.app" rel="noopener">Report ↗</a><span class="card-note">Three-person team</span></div>
-      </article>
       <article class="card">
         <p class="card-kicker">Software engineering · Fall 2026</p>
         <h3><a href="/projects/buzzer/">Buzzer: real-time classroom quiz platform</a></h3>
@@ -55,10 +30,17 @@
         <ul class="tags"><li>FastAPI</li><li>Socket.IO</li><li>React</li><li>TypeScript</li></ul>
         <div class="card-foot"><a class="link" href="/projects/buzzer/">Case study →</a><span class="card-note">Two-person team · course repository</span></div>
       </article>
+      <article class="card">
+        <p class="card-kicker">HCI · User research</p>
+        <h3><a href="/projects/privacy-labels/">Consumer-centered IoT privacy labels</a></h3>
+        <p class="card-summary">Can a smart speaker’s privacy label explain who can access your data? Our four-person team compared two designs in a randomized-order survey of 36 participants.</p>
+        <ul class="tags"><li>Qualtrics</li><li>Paired t-tests</li><li>Qualitative coding</li></ul>
+        <div class="card-foot"><a class="link" href="/projects/privacy-labels/">Survey and results →</a></div>
+      </article>
     </div>
   </section>
 
-  <section class="case-section" aria-labelledby="other-title">
+  <section class="case-section" id="other" aria-labelledby="other-title">
     <h2 id="other-title">Other work</h2>
     <div class="row-list">
       <article><h3>Multi-agent LLM evaluation platform</h3><p>A Dockerized Streamlit service that runs 1,000+ prompts across GPT-4, Claude, and Gemini and scores them with LLM-as-judge evaluators checked against human ratings. LangGraph, OpenAI API.</p><p class="row-meta">No public artifacts</p></article>

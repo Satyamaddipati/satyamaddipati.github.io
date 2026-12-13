@@ -6,7 +6,7 @@
   <title>Reason-Guessr: Interpretable Image Geolocation with CLIP | Satya Maddipati</title>
   <meta name="description" content="Case study: street-level image geolocation in Croatia using CLIP ViT-B/32 embeddings fused with zero-shot geographic cues. 32,000 self-collected images, baseline comparison, per-cue accuracy, failure analysis and limitations.">
   <meta name="author" content="Satya Bhargav Maddipati">
-  <meta name="theme-color" content="#F2E8D8">
+  <meta name="theme-color" content="#FAF8F3">
   <link rel="canonical" href="https://satyamaddipati.github.io/projects/reason-guessr/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Satya Maddipati">
@@ -30,7 +30,7 @@
     <div class="header-inner">
       <a class="wordmark" href="/">Satya Maddipati</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
-      <nav id="main-nav" class="site-nav" aria-label="Main"><a href="/projects/" aria-current="page">Projects</a><a href="/research/">Research</a><a href="/about/">About</a><a href="/resume/">Résumé</a><a class="nav-cta" href="#contact">Contact</a></nav>
+      <nav id="main-nav" class="site-nav" aria-label="Main"><a href="/projects/" aria-current="page">Projects</a><a href="/research/">Research</a><a href="/#github">GitHub</a><a href="/about/">About</a><a href="/resume/">Résumé</a><a class="nav-cta" href="#contact">Contact</a></nav>
     </div>
   </header>
 <main id="content" class="wrap subpage" tabindex="-1">
@@ -70,14 +70,14 @@
 
       <section id="problem" class="case-section" aria-labelledby="problem-h" tabindex="-1">
         <h2 id="problem-h">Problem</h2>
-        <p>Image geolocation is usually framed as classification: divide the map into grid cells and train a CNN to pick one. That works coarsely and explains nothing. When the model is wrong there is no reasoning to inspect, and it tends to memorize textures instead of learning geography.</p>
+        <p>Image geolocation is usually framed as classification: divide the map into grid cells and train a CNN to pick one. A predicted cell tells us little about which features of the scene influenced the decision.</p>
         <p>People who are good at this task reason from evidence: plate colors, vegetation, building style, the script on signs. The project asks whether a model can be made to expose the same kind of evidence, and whether using it improves the prediction.</p>
         <p>Scope was set by constraints. State-of-the-art systems train on millions of geotagged images with multi-GPU budgets; we had a Colab GPU and whatever data we could collect. A single country gives a coherent benchmark at that scale, and an open-source competition pipeline for Croatia gave us a baseline to reproduce.</p>
       </section>
 
       <section id="dataset" class="case-section" aria-labelledby="dataset-h" tabindex="-1">
         <h2 id="dataset-h">Dataset</h2>
-        <p>We sampled 8,000 random coordinates inside Croatia’s bounding box, checked Street View coverage through the metadata API, and downloaded four cardinal-direction images (0°, 90°, 180°, 270°) at 640×640 for each valid location: 32,000 images in total.</p>
+        <p>Our initial collection covered 4,000 locations and 16,000 images. For the final study, we sampled 8,000 random coordinates inside Croatia’s bounding box, checked Street View coverage through the metadata API, and downloaded four cardinal-direction images (0°, 90°, 180°, 270°) at 640×640 for each valid location: 32,000 images in total.</p>
         <p>Four views matter because one direction may show a license plate, another a road sign, another only a wall. Locations were assigned to 31 geographic classes by Voronoi tessellation for the classification models, and split 90/5/5. After removing 104 locations with a missing view, the held-out classification test set has 257 locations. The regression models use a separate 80/20 split with 1,600 held-out locations.</p>
       </section>
 
@@ -191,8 +191,8 @@
   <footer id="contact" class="site-footer" tabindex="-1">
     <div class="wrap">
       <section class="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Hiring for ML, AI, or backend engineering?</h2>
-        <p>I’m looking for machine learning, applied AI, and software engineering roles. Email is the fastest way to reach me; I’m glad to walk through any system on this site in detail.</p>
+        <h2 id="contact-title">Get in touch</h2>
+        <p>I’m interested in ML engineering, applied AI and backend roles. Email me to discuss an opening, a research question or a project on this site.</p>
         <div class="contact-actions">
           <a class="button button-solid" href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a>
           <a class="button" href="/resume/resume.pdf">Résumé (PDF)</a>
