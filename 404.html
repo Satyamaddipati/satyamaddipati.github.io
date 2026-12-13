@@ -8,6 +8,13 @@
   <meta name="author" content="Satya Bhargav Maddipati">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#FAF8F3">
+  <script>
+    try {
+      const theme = localStorage.getItem('portfolio-theme');
+      if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches))
+        document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
   <link rel="canonical" href="https://satyamaddipati.github.io/404.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Satya Maddipati">
@@ -27,9 +34,15 @@
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="wordmark" href="/">Satya Maddipati</a>
+      <a class="wordmark" href="/" aria-label="Satya Maddipati home">SM<span>.</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
       <nav id="main-nav" class="site-nav" aria-label="Main"><a href="/projects/">Projects</a><a href="/research/">Research</a><a href="/#github">GitHub</a><a href="/about/">About</a><a href="/resume/">Résumé</a><a class="nav-cta" href="#contact">Contact</a></nav>
+      <button type="button" id="theme-toggle" hidden aria-label="Switch to dark mode">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
     </div>
   </header>
 <main id="content" class="wrap subpage" tabindex="-1">
@@ -56,7 +69,7 @@
         </ul>
       </section>
       <details class="credits"><summary>Image credits</summary>
-        <p>Bascom Hall by <a href="https://commons.wikimedia.org/wiki/File:Bascom_Hall_on_the_UW_Madison_campus_in_Madison,_WI_(6351014921).jpg">Richard Hurd</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. IIT Bombay main building by <a href="https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg">Shishirdasika</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; both resized and cropped, and the IIT Bombay adaptation remains CC BY-SA 4.0. Portrait: my own. <a href="/assets/IMAGE_CREDITS.md">Full image credits</a>.</p>
+        <p>Bascom Hall by <a href="https://commons.wikimedia.org/wiki/File:Bascom_Hall_on_the_UW_Madison_campus_in_Madison,_WI_(6351014921).jpg">Richard Hurd</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. IIT Bombay main building by <a href="https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg">Shishirdasika</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; both resized and cropped, and the IIT Bombay adaptation remains CC BY-SA 4.0. Portrait and Lake Mendota sunset by Satya Maddipati. <a href="/assets/IMAGE_CREDITS.md">Full image credits</a>.</p>
       </details>
       <div class="footer-bottom"><span>© <span id="year">2026</span> Satya Bhargav Maddipati</span><span>Static HTML and CSS, no trackers.</span></div>
     </div>

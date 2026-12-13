@@ -1,6 +1,6 @@
 # Satya Maddipati’s portfolio
 
-Static HTML, one stylesheet, and a small vanilla-JS menu, published by GitHub Pages
+Static HTML, one stylesheet, and vanilla JavaScript, published by GitHub Pages
 from the root of `master`. No framework, webfonts, analytics or third-party requests.
 
 ## Layout
@@ -12,10 +12,15 @@ from the root of `master`. No framework, webfonts, analytics or third-party requ
 | `scripts/build_site.py` | Wraps each page in the shared head, header and footer; writes the routes and `sitemap.xml`. Standard library only. |
 | `index.html`, `about/`, `research/`, `projects/*/`, `resume/`, `blog/`, `404.html` | Generated output, committed because Pages serves it directly. Do not edit by hand. |
 | `assets/css/site.css` | The only stylesheet loaded by the site. |
-| `assets/js/site.js` | Mobile menu and copyright year. Navigation works without it. |
+| `assets/js/site.js` | Mobile menu, theme preference, copyright year, city clocks and photo viewer. Navigation and photo links work without JS. |
 | `resume/content.json` | Data for the web résumé at `/resume/`. |
 | `resume/source/*.tex` | Sources for `resume/resume.pdf` (ML/AI, the default) and `resume/resume-swe.pdf`. |
 | `assets/images/og-card.png` | Social card, regenerated with `scripts/make_og_image.py` (needs Pillow). |
+
+The homepage uses a compact version of the shared project cards. The gallery loads
+560px previews and links to full-size originals. Clocks use browser time and IANA
+time zones. The theme follows the system until a visitor picks a theme, which is
+stored locally under `portfolio-theme`.
 
 ## Edit, build, check
 

@@ -6,6 +6,9 @@ not byte-identical originals. Pixel comparisons at matching dimensions identifie
 the same photographs; average absolute per-channel differences were approximately
 1–3 on a 0–255 scale. Browser presentation additionally crops them with CSS.
 
+The gallery thumbnails ending in `-560.jpg` are resized copies. The credits and
+licenses below also apply to the corresponding campus thumbnails.
+
 ## Bascom Hall
 
 - Local file: images/bascom-hall.jpg

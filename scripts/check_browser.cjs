@@ -165,6 +165,8 @@ const check = (ok, message) => { if (!ok) failures.push(message); };
     await noJs.goto(base + '/');
     check(await noJs.locator('#main-nav').isVisible(), 'no-JS: navigation hidden');
     check(!(await noJs.locator('.menu-toggle').isVisible()), 'no-JS: inert menu button visible');
+    check(!(await noJs.locator('#theme-toggle').isVisible()), 'no-JS: inert theme button visible');
+    check(await noJs.locator('.prints a[href$=".jpg"]').count() === 3, 'no-JS: missing original photos');
     check(await noJs.locator('#work .card').count() === 4, 'no-JS: project cards missing');
     const overflow = await noJs.locator('html').evaluate(d => d.scrollWidth - d.clientWidth);
     check(overflow <= 0, `no-JS: horizontal overflow ${overflow}px`);
@@ -177,12 +179,52 @@ const check = (ok, message) => { if (!ok) failures.push(message); };
     await plain.close();
   }
 
+  // 6. Local preferences, campus clocks and the keyboard-accessible gallery.
+  {
+    const context = await browser.newContext({ colorScheme: 'dark', viewport: { width: 375, height: 810 } });
+    const page = await context.newPage();
+    await page.clock.setFixedTime(new Date('2026-01-15T18:00:00Z'));
+    await page.goto(base + '/');
+    const theme = () => page.locator('html').getAttribute('data-theme');
+    check(await theme() === 'dark', 'theme: did not follow system');
+    await page.getByRole('button', { name: 'Switch to light mode' }).click();
+    await page.reload();
+    check(await theme() === 'light', 'theme: choice lost after reload');
+    const clocks = await page.locator('time[data-zone]').allTextContents();
+    check(clocks.join(' ').replace(/\s/g, ' ') === '11:30 PM 12:00 PM', 'city clocks: ' + clocks);
+    const photos = page.locator('.prints a');
+    const viewer = page.locator('#photo-viewer');
+    const currentPhoto = async index => {
+      const link = photos.nth(index);
+      const frame = viewer.locator('img');
+      await frame.evaluate(img => img.decode());
+      check(await frame.getAttribute('src') === await link.evaluate(a => a.href), 'gallery: wrong full-size image');
+      check(await viewer.locator('#photo-name').textContent() === await link.getAttribute('data-caption'),
+        'gallery: unexpected caption');
+    };
+    await photos.first().focus();
+    await page.keyboard.press('Enter');
+    await currentPhoto(0);
+    await page.keyboard.press('ArrowLeft');
+    await currentPhoto(2);
+    await page.keyboard.press('ArrowRight');
+    await currentPhoto(0);
+    await viewer.getByRole('button', { name: 'Next photo' }).click();
+    await currentPhoto(1);
+    await page.keyboard.press('Escape');
+    await viewer.waitFor({ state: 'hidden' });
+    check(await photos.first().evaluate(el => document.activeElement === el), 'gallery: focus lost on close');
+    await page.goto(base + '/research/');
+    check(await theme() === 'light', 'theme: choice lost navigating between pages');
+    await context.close();
+  }
+
   await browser.close();
   if (failures.length) {
     console.error('FAIL\n' + failures.join('\n'));
     process.exit(1);
   }
-  console.log(`PASS: ${routes.length} routes × ${widths.length} widths; menu, keyboard, links, PDFs, reduced motion, no-JS.`);
+  console.log(`PASS: ${routes.length} routes × ${widths.length} widths; menu, keyboard, links, PDFs, reduced motion, no-JS, theme, clocks, gallery.`);
 })().catch(error => { console.error(error); process.exit(1); });
 
 function location_origin(url) { return new URL(url).origin; }

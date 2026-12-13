@@ -7,6 +7,13 @@
   <meta name="description" content="Satya Bhargav Maddipati, ML engineer and UW–Madison computer sciences graduate student. Production retrieval systems at Tata AIA, NLP evaluation and computer vision.">
   <meta name="author" content="Satya Bhargav Maddipati">
   <meta name="theme-color" content="#FAF8F3">
+  <script>
+    try {
+      const theme = localStorage.getItem('portfolio-theme');
+      if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches))
+        document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
   <link rel="canonical" href="https://satyamaddipati.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Satya Maddipati">
@@ -24,13 +31,19 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Satya Bhargav Maddipati","alternateName":"Satya Maddipati","url":"https://satyamaddipati.github.io/","email":"mailto:sbmaddipati@wisc.edu","image":"https://satyamaddipati.github.io/assets/images/satya-maddipati-480.jpg","jobTitle":"Machine Learning Engineer","description":"Machine learning engineer and M.S. Computer Sciences student at UW–Madison. Previously shipped production LLM, RAG and agentic systems at Tata AIA Life Insurance.","affiliation":{"@type":"CollegeOrUniversity","name":"University of Wisconsin–Madison"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Bombay"}],"knowsAbout":["Machine learning","Large language models","Retrieval-augmented generation","Model evaluation","Knowledge distillation","Backend engineering","PyTorch","Python"],"sameAs":["https://github.com/Satyamaddipati","https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/"]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Satya Maddipati","url":"https://satyamaddipati.github.io/"}</script>
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="wordmark" href="/">Satya Maddipati</a>
+      <a class="wordmark" href="/" aria-label="Satya Maddipati home">SM<span>.</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
       <nav id="main-nav" class="site-nav" aria-label="Main"><a href="/projects/">Projects</a><a href="/research/">Research</a><a href="/#github">GitHub</a><a href="/about/">About</a><a href="/resume/">Résumé</a><a class="nav-cta" href="#contact">Contact</a></nav>
+      <button type="button" id="theme-toggle" hidden aria-label="Switch to dark mode">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
     </div>
   </header>
 <main id="content" class="wrap" tabindex="-1">
@@ -39,7 +52,7 @@
     <p class="eyebrow">Machine learning engineer</p>
     <h1 id="intro-title">Satya Bhargav Maddipati</h1>
     <p class="hero-experience">4 years across industry and research</p>
-    <p class="hero-intro">At Tata AIA, I built the FastAPI backend for a support assistant used by over 50,000 people. My research spans air quality forecasting at IIT Bombay and <a href="/research/">search agent evaluation</a> at UW–Madison.</p>
+    <p class="hero-intro">I built the FastAPI backend for Tata AIA’s support assistant, used by 50,000+ people. At UW–Madison, I studied whether <a href="/research/">correcting one wrong turn</a> can teach a search agent to recover.</p>
     <dl class="hero-education" aria-label="Education">
       <div>
         <dt class="uw-madison">UW–Madison</dt>
@@ -50,19 +63,45 @@
         <dd>B.Tech–M.Tech<br>Honors · 2023</dd>
       </div>
     </dl>
-    <div class="hero-actions">
-      <a class="button button-solid" href="#work">View projects <span aria-hidden="true">→</span></a>
-      <a class="button" href="/resume/resume.pdf" download="Satya-Maddipati-Resume-ML.pdf">Download résumé <span aria-hidden="true">↓</span></a>
+    <div class="hero-links">
+      <a href="#work">View projects <span aria-hidden="true">→</span></a>
+      <a href="/resume/resume.pdf" download="Satya-Maddipati-Resume-ML.pdf">Download résumé <span aria-hidden="true">↓</span></a>
+      <a href="https://github.com/Satyamaddipati">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/">LinkedIn ↗</a>
+      <a href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a>
     </div>
-    <ul class="hero-links" aria-label="Profiles and contact">
-      <li><a href="https://github.com/Satyamaddipati">GitHub ↗</a></li>
-      <li><a href="https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/">LinkedIn ↗</a></li>
-      <li><a href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a></li>
-    </ul>
   </div>
   <figure class="portrait">
     <img src="/assets/images/satya-maddipati-480.jpg" width="320" height="480" alt="Satya Bhargav Maddipati">
   </figure>
+</section>
+
+<section class="places" aria-label="Photos from Mumbai and Madison">
+  <div class="prints">
+    <a href="/assets/images/iit-bombay-main-building.jpg" data-caption="IIT Bombay · Mumbai" data-credit="Shishirdasika · CC BY-SA 4.0">
+      <img src="/assets/images/iit-bombay-main-building-560.jpg" width="560" height="420" alt="IIT Bombay’s main building and gardens">
+    </a>
+    <a href="/assets/images/lake-mendota-sunset.jpg" data-caption="Lake Mendota · Madison" data-credit="Satya Maddipati">
+      <img src="/assets/images/lake-mendota-sunset-560.jpg" width="560" height="374" alt="Sunset on Lake Mendota">
+    </a>
+    <a href="/assets/images/bascom-hall.jpg" data-caption="Bascom Hall · Madison" data-credit="Richard Hurd · CC BY 2.0">
+      <img src="/assets/images/bascom-hall-560.jpg" width="560" height="371" alt="Bascom Hall at UW–Madison in autumn">
+    </a>
+  </div>
+  <div class="places-times">
+    <span>Mumbai <time data-zone="Asia/Kolkata"></time></span>
+    <span>Madison <time data-zone="America/Chicago"></time></span>
+  </div>
+  <dialog id="photo-viewer" aria-labelledby="photo-name">
+    <div class="photo-controls">
+      <strong id="photo-name" aria-live="polite"></strong>
+      <button type="button" data-step="-1" aria-label="Previous photo">←</button>
+      <button type="button" data-step="1" aria-label="Next photo">→</button>
+      <form method="dialog"><button aria-label="Close photo" autofocus>×</button></form>
+    </div>
+    <div id="photo-frame"></div>
+    <p id="photo-credit"></p>
+  </dialog>
 </section>
 
 <section id="work" class="section" aria-labelledby="work-title" tabindex="-1">
@@ -271,7 +310,7 @@
         </ul>
       </section>
       <details class="credits"><summary>Image credits</summary>
-        <p>Bascom Hall by <a href="https://commons.wikimedia.org/wiki/File:Bascom_Hall_on_the_UW_Madison_campus_in_Madison,_WI_(6351014921).jpg">Richard Hurd</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. IIT Bombay main building by <a href="https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg">Shishirdasika</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; both resized and cropped, and the IIT Bombay adaptation remains CC BY-SA 4.0. Portrait: my own. <a href="/assets/IMAGE_CREDITS.md">Full image credits</a>.</p>
+        <p>Bascom Hall by <a href="https://commons.wikimedia.org/wiki/File:Bascom_Hall_on_the_UW_Madison_campus_in_Madison,_WI_(6351014921).jpg">Richard Hurd</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. IIT Bombay main building by <a href="https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg">Shishirdasika</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; both resized and cropped, and the IIT Bombay adaptation remains CC BY-SA 4.0. Portrait and Lake Mendota sunset by Satya Maddipati. <a href="/assets/IMAGE_CREDITS.md">Full image credits</a>.</p>
       </details>
       <div class="footer-bottom"><span>© <span id="year">2026</span> Satya Bhargav Maddipati</span><span>Static HTML and CSS, no trackers.</span></div>
     </div>

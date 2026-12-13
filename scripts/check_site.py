@@ -181,7 +181,6 @@ if f'Sitemap: {BASE}/sitemap.xml' not in (ROOT / 'robots.txt').read_text():
 
 # 5. Text contrast, read from the stylesheet so the check follows the real palette.
 css = (ROOT / 'assets/css/site.css').read_text()
-tokens = dict(re.findall(r'--([a-z-]+):\s*#([0-9A-Fa-f]{6})\b', css))
 
 
 def luminance(color):
@@ -198,18 +197,24 @@ def contrast(a, b):
 pairs = [(fg, bg) for fg in ('ink', 'heading', 'muted', 'accent', 'accent-dark') for bg in ('paper', 'surface', 'tint')]
 pairs += [(fg, bg) for fg in ('uw-madison', 'iit-bombay') for bg in ('paper', 'surface')]
 pairs += [('surface', 'accent'), ('surface', 'accent-dark'), ('paper', 'heading')]
-worst = None
-for fg, bg in pairs:
-    if fg not in tokens or bg not in tokens:
-        errors.append(f'site.css: missing color token --{fg} or --{bg}')
+for selector in (':root', ':root[data-theme="dark"]'):
+    rule = re.search(re.escape(selector) + r'\s*\{([^}]*)\}', css)
+    if not rule:
+        errors.append(f'site.css: missing palette {selector}')
         continue
-    ratio = contrast(tokens[fg], tokens[bg])
-    if worst is None or ratio < worst[0]:
-        worst = (ratio, fg, bg)
-    if ratio < 4.5:
-        errors.append(f'contrast --{fg} on --{bg} is {ratio:.2f}:1 (needs 4.5:1)')
-if worst:
-    print(f'Lowest text contrast: {worst[0]:.2f}:1 (--{worst[1]} on --{worst[2]})')
+    tokens = dict(re.findall(r'--([a-z-]+):\s*#([0-9A-Fa-f]{6})\b', rule.group(1)))
+    worst = None
+    for fg, bg in pairs:
+        if fg not in tokens or bg not in tokens:
+            errors.append(f'site.css: missing color token --{fg} or --{bg}')
+            continue
+        ratio = contrast(tokens[fg], tokens[bg])
+        if worst is None or ratio < worst[0]:
+            worst = (ratio, fg, bg)
+        if ratio < 4.5:
+            errors.append(f'{selector} contrast --{fg} on --{bg} is {ratio:.2f}:1 (needs 4.5:1)')
+    if worst:
+        print(f'{selector} lowest text contrast: {worst[0]:.2f}:1 (--{worst[1]} on --{worst[2]})')
 
 if errors:
     raise SystemExit('FAIL\n' + '\n'.join(errors))

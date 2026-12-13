@@ -1,5 +1,6 @@
 <!--meta {
   "path": "/",
+  "body_class": "home",
   "title": "Satya Maddipati — Machine Learning Engineer | LLM Systems, Retrieval, Evaluation",
   "description": "Satya Bhargav Maddipati, ML engineer and UW–Madison computer sciences graduate student. Production retrieval systems at Tata AIA, NLP evaluation and computer vision."
 } -->
@@ -9,7 +10,7 @@
     <p class="eyebrow">Machine learning engineer</p>
     <h1 id="intro-title">Satya Bhargav Maddipati</h1>
     <p class="hero-experience">4 years across industry and research</p>
-    <p class="hero-intro">At Tata AIA, I built the FastAPI backend for a support assistant used by over 50,000 people. My research spans air quality forecasting at IIT Bombay and <a href="/research/">search agent evaluation</a> at UW–Madison.</p>
+    <p class="hero-intro">I built the FastAPI backend for Tata AIA’s support assistant, used by 50,000+ people. At UW–Madison, I studied whether <a href="/research/">correcting one wrong turn</a> can teach a search agent to recover.</p>
     <dl class="hero-education" aria-label="Education">
       <div>
         <dt class="uw-madison">UW–Madison</dt>
@@ -20,19 +21,45 @@
         <dd>B.Tech–M.Tech<br>Honors · 2023</dd>
       </div>
     </dl>
-    <div class="hero-actions">
-      <a class="button button-solid" href="#work">View projects <span aria-hidden="true">→</span></a>
-      <a class="button" href="/resume/resume.pdf" download="Satya-Maddipati-Resume-ML.pdf">Download résumé <span aria-hidden="true">↓</span></a>
+    <div class="hero-links">
+      <a href="#work">View projects <span aria-hidden="true">→</span></a>
+      <a href="/resume/resume.pdf" download="Satya-Maddipati-Resume-ML.pdf">Download résumé <span aria-hidden="true">↓</span></a>
+      <a href="https://github.com/Satyamaddipati">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/">LinkedIn ↗</a>
+      <a href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a>
     </div>
-    <ul class="hero-links" aria-label="Profiles and contact">
-      <li><a href="https://github.com/Satyamaddipati">GitHub ↗</a></li>
-      <li><a href="https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/">LinkedIn ↗</a></li>
-      <li><a href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a></li>
-    </ul>
   </div>
   <figure class="portrait">
     <img src="/assets/images/satya-maddipati-480.jpg" width="320" height="480" alt="Satya Bhargav Maddipati">
   </figure>
+</section>
+
+<section class="places" aria-label="Photos from Mumbai and Madison">
+  <div class="prints">
+    <a href="/assets/images/iit-bombay-main-building.jpg" data-caption="IIT Bombay · Mumbai" data-credit="Shishirdasika · CC BY-SA 4.0">
+      <img src="/assets/images/iit-bombay-main-building-560.jpg" width="560" height="420" alt="IIT Bombay’s main building and gardens">
+    </a>
+    <a href="/assets/images/lake-mendota-sunset.jpg" data-caption="Lake Mendota · Madison" data-credit="Satya Maddipati">
+      <img src="/assets/images/lake-mendota-sunset-560.jpg" width="560" height="374" alt="Sunset on Lake Mendota">
+    </a>
+    <a href="/assets/images/bascom-hall.jpg" data-caption="Bascom Hall · Madison" data-credit="Richard Hurd · CC BY 2.0">
+      <img src="/assets/images/bascom-hall-560.jpg" width="560" height="371" alt="Bascom Hall at UW–Madison in autumn">
+    </a>
+  </div>
+  <div class="places-times">
+    <span>Mumbai <time data-zone="Asia/Kolkata"></time></span>
+    <span>Madison <time data-zone="America/Chicago"></time></span>
+  </div>
+  <dialog id="photo-viewer" aria-labelledby="photo-name">
+    <div class="photo-controls">
+      <strong id="photo-name" aria-live="polite"></strong>
+      <button type="button" data-step="-1" aria-label="Previous photo">←</button>
+      <button type="button" data-step="1" aria-label="Next photo">→</button>
+      <form method="dialog"><button aria-label="Close photo" autofocus>×</button></form>
+    </div>
+    <div id="photo-frame"></div>
+    <p id="photo-credit"></p>
+  </dialog>
 </section>
 
 <section id="work" class="section" aria-labelledby="work-title" tabindex="-1">
