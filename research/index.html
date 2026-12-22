@@ -56,6 +56,7 @@
       <a class="button" href="https://github.com/Satyamaddipati/deepserachagents">My GitHub fork ↗</a>
       <a class="link" href="https://github.com/djdhillxn/alphasteer">Original AlphaSteer repository ↗</a>
     </div>
+    <div class="callout summary"><strong>In plain English</strong>A search agent is a language model that looks things up before answering. When ours went wrong, a larger “teacher” model fixed one step in its search. We then fine-tuned the smaller model on 96 successful fixes (supervised fine-tuning, or SFT: training it to copy the teacher’s step). It solved slightly more questions, but it also more often ran out of room before giving any answer, and the gains are small enough that they could be chance.</div>
     <dl class="facts">
       <div><dt>My role</dt><dd>Co-author · Research framing, comparison of methods and qualitative evaluation</dd></div>
       <div><dt>Collaborator</dt><dd>Dheeraj Dhillon · Method, experimental pipeline, training and quantitative evaluation</dd></div>
@@ -98,7 +99,7 @@
           <figcaption>22.12% of valid interventions led to a rescue. Replacing a premature answer with a tool call succeeded in 29 of 67 cases.</figcaption>
         </figure>
         <h3 id="drift-onset">How the pipeline chooses a turn</h3>
-        <p>The <a href="https://github.com/Satyamaddipati/deepserachagents/blob/main/src/selection.py">drift-onset rule</a> looks for a jump in disagreement between the student and teacher. It estimates reverse KL divergence over the student’s 20 most likely tokens and a bucket for the remaining probability. It scores uncertain positions in reasoning and actions separately, then discounts jumps that follow earlier disagreement.</p>
+        <p><strong>Drift onset</strong> is the point where the student’s reasoning starts to diverge from what the teacher would do. The <a href="https://github.com/Satyamaddipati/deepserachagents/blob/main/src/selection.py">drift-onset rule</a> looks for a jump in disagreement between the student and teacher. It estimates reverse KL divergence (a measure of how far the student’s token probabilities stray from the teacher’s, penalizing the student for favoring tokens the teacher would not) over the student’s 20 most likely tokens and a bucket for the remaining probability. It scores uncertain positions in reasoning and actions separately, then discounts jumps that follow earlier disagreement.</p>
         <p>A high score is a candidate for intervention. The <a href="https://github.com/Satyamaddipati/deepserachagents/blob/main/src/steering.py">continuation check</a> determines whether the example enters training.</p>
       </section>
       <section id="training" class="case-section">
