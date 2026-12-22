@@ -5,7 +5,7 @@
   "linkedin": "https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/",
   "website": "https://satyamaddipati.github.io/",
   "location": "Santa Clara, CA",
-  "summary": "Machine learning engineer with four years of combined industry and research experience. Built the backend for a Tata AIA support assistant serving 50K+ users. Research spans forecasting at IIT Bombay and search agent evaluation at UW–Madison.",
+  "summary": "Backend software engineer who builds production AI systems. At Tata AIA, built the FastAPI backend for a RAG support assistant serving 50K+ users at 0.8 s p95 latency and 99.5% uptime. M.S. Computer Sciences at UW–Madison (GPA 4.0, May 2027). Seeking full-time software engineering (backend / AI systems), applied AI and ML engineering roles from mid-2027.",
   "education": [
     {
       "organization": "University of Wisconsin–Madison",
@@ -29,14 +29,21 @@
       "dates": "2023–2025",
       "title": "Assistant Manager, Data Science – Software Engineering & ML",
       "bullets": [
-        "Engineered LangGraph/CrewAI agentic workflows that automate insurance claims processing, cutting manual review by 35%.",
-        "Built a RAG support assistant (GPT-4, Azure OpenAI, FastAPI) serving 50K+ users at 0.8 s p95 latency and 99.5% uptime.",
-        "Fine-tuned 5+ open-source LLMs (Llama 3.2, Qwen 2.5) with QLoRA/PEFT, raising classification accuracy 15%.",
-        "Developed an embedding-based collaborative-filtering recommender over 2M+ customer records, served via REST APIs.",
+        "Built the FastAPI backend for a RAG support assistant on Kubernetes, using Azure OpenAI (GPT-4) with LangGraph, serving 50K+ users at 0.8 s p95 latency and 99.5% uptime.",
+        "Built insurance claims-processing workflows from LangGraph / CrewAI agents, cutting manual review by 35%.",
+        "Fine-tuned 5+ open-source LLMs (Llama 3.2, Qwen 2.5) with QLoRA / PEFT, raising classification accuracy by 15%.",
+        "Built REST APIs that serve an embedding-based recommendation engine over 2M+ customer records.",
         "Containerized model services with Docker and deployed them on Kubernetes through Azure CI/CD pipelines."
       ],
       "url": "/projects/production-ai/",
-      "url_label": "Case study: production LLM services →"
+      "url_label": "Case study: production LLM services →",
+      "_todo": [
+        "TODO(verify): GPT-4, '5+' models, Docker, Azure CI/CD, REST APIs and 'embedding-based' are published but not in 'About me'.",
+        "TODO(satya): 35% less manual review compared with what baseline (and over what period)?",
+        "TODO(satya): +15% classification accuracy over what baseline model, on what task?",
+        "TODO(satya): engineering stack that served the claims workflows (FastAPI? queue?) and the recommender's outcome (CTR, adoption?).",
+        "TODO(satya): team size and which components you owned."
+      ]
     },
     {
       "organization": "IIT Bombay",
@@ -91,6 +98,17 @@
       "url_label": "Case study →"
     },
     {
+      "title": "Buzzer: Real-Time Classroom Quiz Platform",
+      "dates": "Fall 2026",
+      "tech": "FastAPI, Socket.IO, MySQL, Redis, React · team of 2",
+      "bullets": [
+        "Added two question types and image upload end to end to a real-time quiz platform for up to 250 players: FastAPI + Socket.IO backend, MySQL, Redis and three React apps.",
+        "Wrote integration tests for both features that run against the real backend through a socket client."
+      ],
+      "url": "/projects/buzzer/",
+      "url_label": "Case study →"
+    },
+    {
       "title": "Reason-Guessr: Interpretable Image Geolocation",
       "tech": "CLIP ViT-B/32, PyTorch",
       "bullets": [
@@ -132,10 +150,10 @@
   ],
   "skills": {
     "Languages": "Python, SQL, C++, Java, JavaScript, TypeScript, R",
-    "ML & Deep Learning": "PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers, XGBoost, OpenCV, pandas, NumPy, SHAP",
+    "Backend & Data": "FastAPI, Flask, REST APIs, PostgreSQL, MySQL, MongoDB, Redis, ChromaDB, Pinecone, Weaviate",
+    "Cloud & Infrastructure": "Docker, Kubernetes, CI/CD, Azure (OpenAI, ML Studio, Container Apps), AWS (EC2, S3, SageMaker, Batch)",
     "LLMs & Agents": "Fine-tuning (LoRA, QLoRA/PEFT), RAG, LangGraph, LangChain, CrewAI, vLLM, distillation, qualitative model evaluation",
-    "MLOps & Cloud": "Docker, Kubernetes, CI/CD, Azure (OpenAI, ML Studio, Container Apps), AWS (EC2, S3, SageMaker, Batch)",
-    "Data & Serving": "FastAPI, Flask, REST APIs, PostgreSQL, MySQL, MongoDB, Redis, ChromaDB, Pinecone, Weaviate"
+    "ML & Deep Learning": "PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers, XGBoost, OpenCV, pandas, NumPy, SHAP"
   },
   "honors": [
     "Teaching Assistant, IIT Bombay (Programming for Data Science; AI & Data Science); Project Mentor, Seasons of Code.",
