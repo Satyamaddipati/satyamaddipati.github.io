@@ -216,7 +216,7 @@ def render(meta, body):
   <meta property="og:image" content="{BASE}{OG_IMAGE}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Satya Bhargav Maddipati — machine learning engineer; M.S. Computer Sciences, UW–Madison">
+  <meta property="og:image:alt" content="Satya Bhargav Maddipati — backend and AI systems engineer; M.S. Computer Sciences, UW–Madison">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/site.css">{css}
