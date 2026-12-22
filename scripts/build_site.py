@@ -201,6 +201,7 @@ def render(meta, body):
   <meta name="author" content="{NAME}">{robots}
   <meta name="theme-color" content="#FAF8F3">
   <script>
+    document.documentElement.classList.add('js');
     try {{
       const theme = localStorage.getItem('portfolio-theme');
       if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches))

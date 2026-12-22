@@ -390,13 +390,13 @@ tr.highlight > * { background: var(--tint); }
   html { scroll-padding-top: 76px; }
   .header-inner { min-height: 60px; flex-wrap: wrap; gap: 0 16px; }
   #theme-toggle { order: 1; margin-left: auto; }
-  .menu-toggle:not([hidden]) { order: 2; display: inline-flex; align-items: center; gap: 8px; }
+  .menu-toggle:not([hidden]), .js .menu-toggle { order: 2; display: inline-flex; align-items: center; gap: 8px; }
   .site-nav { order: 3; width: 100%; flex-wrap: wrap; gap: 0 20px; padding-bottom: 10px; }
-  .menu-ready .site-nav { display: none; }
+  .menu-ready .site-nav, .js .site-nav { display: none; }
   .menu-ready.menu-open .site-nav { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 14px; }
   .menu-ready.menu-open .site-nav a { min-height: 46px; border-top: 1px solid var(--line); font-size: 16px; }
   .menu-ready.menu-open .site-nav .nav-cta { margin-top: 10px; justify-content: center; min-height: 46px; }
-  .site-header:not(.menu-ready) { position: static; }
+  :root:not(.js) .site-header:not(.menu-ready) { position: static; }
   .card-grid, .edu-grid, .resume-versions { grid-template-columns: 1fr; }
   .hero :is(.eyebrow, h1) { margin-right: 84px; }
   .hero .eyebrow { letter-spacing: .04em; }
