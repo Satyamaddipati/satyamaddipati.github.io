@@ -1,5 +1,40 @@
 <div class="card-grid">
   <article class="card showcase">
+    <div class="preview service">
+      <div><b>50K+</b><small>Support assistant users</small></div>
+      <dl><div><dt>p95 latency</dt><dd>0.8 s</dd></div><div><dt>Uptime</dt><dd>99.5%</dd></div></dl>
+    </div>
+    <div class="card-copy">
+      <p class="card-kicker">Production AI · Tata AIA Life Insurance</p>
+      <h3><a href="/projects/production-ai/">Production RAG support assistant: FastAPI + Azure OpenAI, 50K+ users</a></h3>
+      <p class="card-summary">API service for a retrieval-augmented support assistant at 0.8 s p95 latency and 99.5% uptime, plus LangGraph / CrewAI claims workflows (35% less manual review<!-- TODO(satya): 35% compared with what baseline? -->) and QLoRA-tuned open-source LLMs (+15% classification accuracy<!-- TODO(satya): 15% compared with what baseline? -->).</p>
+      <p class="card-role"><b>My role</b> Built the FastAPI backend and agent workflows as Assistant Manager, Data Science. <!-- TODO(satya): team size, and which components you owned vs. shared --></p>
+      <div class="stack">
+        <div><span class="stack-label">Engineering</span><ul class="tags tags-eng"><li>FastAPI</li><li>REST APIs</li><li>Kubernetes</li><li>Docker<!-- TODO(verify): Docker is not in "About me" --></li></ul></div>
+        <div><span class="stack-label">ML</span><ul class="tags tags-ml"><li>Azure OpenAI</li><li>LangGraph</li><li>CrewAI</li><li>QLoRA / PEFT</li><li>RAG</li></ul></div>
+      </div>
+      <div class="card-foot"><a class="link" href="/projects/production-ai/">Write-up →</a><span class="tag-muted">Proprietary code</span><span class="card-note">Internal measurements</span></div>
+    </div>
+  </article>
+  <!-- TODO(satya): FLAGSHIP PERSONAL PROJECT. Fill in and uncomment when it is ready; it belongs second in the list.
+  <article class="card showcase">
+    <div class="preview service">
+      <div><b>TODO</b><small>Headline scale or result</small></div>
+    </div>
+    <div class="card-copy">
+      <p class="card-kicker">Personal project · TODO</p>
+      <h3><a href="TODO">TODO: what you built + scale + stack</a></h3>
+      <p class="card-summary">TODO: one-line outcome.</p>
+      <p class="card-role"><b>My role</b> TODO. Solo project?</p>
+      <div class="stack">
+        <div><span class="stack-label">Engineering</span><ul class="tags tags-eng"><li>TODO</li></ul></div>
+        <div><span class="stack-label">ML</span><ul class="tags tags-ml"><li>TODO</li></ul></div>
+      </div>
+      <div class="card-foot"><a class="link" href="TODO">Code ↗</a><a class="link" href="TODO">Demo ↗</a><a class="link" href="TODO">Write-up →</a></div>
+    </div>
+  </article>
+  -->
+  <article class="card showcase">
     <div class="preview rescue">
       <div><b>96 <span>/ 434</span></b><small>Failed searches rescued<br>after one teacher turn</small></div>
       <svg viewBox="0 0 210 120" aria-hidden="true" fill="none" stroke-width="2">
@@ -11,36 +46,15 @@
       </svg>
     </div>
     <div class="card-copy">
-      <p class="card-kicker">Advanced NLP · UW–Madison</p>
-      <h3><a href="/research/">Teacher steering for search agents</a></h3>
-      <p class="card-summary">I compared ways to teach an agent to search and examined a risk in our experiment. The model providing corrections also judged whether they worked. In one run, the agent solved 17 more questions but left more attempts unfinished.</p>
-      <ul class="tags"><li>Qwen3</li><li>PyTorch</li><li>vLLM</li><li>SQLite</li></ul>
-      <div class="card-foot"><a class="link" href="/research/">Study and results →</a><a class="link" href="{{search_repo}}">GitHub ↗</a></div>
-    </div>
-  </article>
-  <article class="card showcase">
-    <div class="preview service">
-      <div><b>50K+</b><small>Support assistant users</small></div>
-      <dl><div><dt>p95 latency</dt><dd>0.8 s</dd></div><div><dt>Uptime</dt><dd>99.5%</dd></div></dl>
-    </div>
-    <div class="card-copy">
-      <p class="card-kicker">Production ML · Tata AIA</p>
-      <h3><a href="/projects/production-ai/">AI services for insurance teams</a></h3>
-      <p class="card-summary">I built a support assistant that retrieves documents before generating replies, automated parts of claims review, and deployed the model APIs on Kubernetes.</p>
-      <ul class="tags"><li>Azure OpenAI</li><li>FastAPI</li><li>LangGraph</li><li>Kubernetes</li></ul>
-      <div class="card-foot"><a class="link" href="/projects/production-ai/">Service architecture →</a><span class="card-note">Internal measurements · proprietary</span></div>
-    </div>
-  </article>
-  <article class="card showcase">
-    <div class="preview course">
-      <img src="/assets/projects/course-qa-ai-answer.png" width="680" height="640" loading="lazy" decoding="async" alt="Course forum question about slip days">
-    </div>
-    <div class="card-copy">
-      <p class="card-kicker">Full stack · Retrieval</p>
-      <h3><a href="/projects/course-qa-rag/">Course Q&amp;A with citations</a></h3>
-      <p class="card-summary">I added a self-hosted assistant to a course forum. It cites the syllabus or stays silent when evidence is weak. Raising the retrieval threshold from 0.45 to 0.60 cut the hit rate from 77% to 31% in our evaluation.</p>
-      <ul class="tags"><li>Ollama</li><li>ChromaDB</li><li>FastAPI</li><li>React</li></ul>
-      <div class="card-foot"><a class="link" href="/projects/course-qa-rag/">Tests and screenshots →</a><span class="card-note">Team of two · private code</span></div>
+      <p class="card-kicker">Research · Advanced NLP · Fall 2026</p>
+      <h3><a href="/research/">Teacher steering for search agents: Qwen3-8B, vLLM, one A100</a></h3>
+      <p class="card-summary">Pipeline that trains a Qwen3-8B search agent on one-turn corrections from a Qwen3-32B teacher, evaluated on 830 BrowseComp-Plus questions.</p>
+      <p class="card-role"><b>My role</b> Research framing, related work and qualitative evaluation. A teammate built the pipeline and ran training.</p>
+      <div class="stack">
+        <div><span class="stack-label">Engineering</span><ul class="tags tags-eng"><li>Python</li><li>SQLite</li></ul></div>
+        <div><span class="stack-label">ML</span><ul class="tags tags-ml"><li>Qwen3</li><li>PyTorch</li><li>vLLM</li><li>SFT</li></ul></div>
+      </div>
+      <div class="card-foot"><a class="link" href="/research/">Write-up →</a><a class="link" href="{{search_repo}}">Code ↗</a></div>
     </div>
   </article>
   <article class="card showcase">
@@ -51,11 +65,47 @@
       <div>Script <span style="--value:2.3%"></span>2.3%</div>
     </div>
     <div class="card-copy">
-      <p class="card-kicker">Computer vision · Geolocation</p>
-      <h3><a href="/projects/reason-guessr/">Reason-Guessr</a></h3>
-      <p class="card-summary">Which visual clues help locate a street in Croatia? Our three-person team combined four views per location with CLIP predictions of climate, vegetation and other cues. Median error fell from 90.6 to 88.9 km.</p>
-      <ul class="tags"><li>CLIP ViT-B/32</li><li>PyTorch Lightning</li></ul>
-      <div class="card-foot"><a class="link" href="/projects/reason-guessr/">Model comparison →</a><a class="link" href="https://reason-guessr.vercel.app">Report ↗</a><a class="link" href="https://github.com/khyathi-vag/geoguessr-bot">GitHub ↗</a></div>
+      <p class="card-kicker">Computer vision · Spring 2026</p>
+      <h3><a href="/projects/reason-guessr/">Reason-Guessr: CLIP geolocation on a 32K-image Croatia dataset</a></h3>
+      <p class="card-summary">Team of three: predicts coordinates from four street-level views per location and shows the cues behind each guess (climate, vegetation, plates, architecture).</p>
+      <p class="card-role"><b>My role</b> Joint team project with three co-authors. <!-- TODO(satya): which parts you personally built? --></p>
+      <div class="stack">
+        <div><span class="stack-label">Engineering</span><ul class="tags tags-eng"><li>Python</li></ul></div>
+        <div><span class="stack-label">ML</span><ul class="tags tags-ml"><li>CLIP ViT-B/32</li><li>PyTorch Lightning</li><li>Hugging Face</li></ul></div>
+      </div>
+      <div class="card-foot"><a class="link" href="/projects/reason-guessr/">Write-up →</a><a class="link" href="https://reason-guessr.vercel.app">Report ↗</a><a class="link" href="https://github.com/khyathi-vag/geoguessr-bot">Code ↗</a></div>
+    </div>
+  </article>
+  <article class="card showcase">
+    <div class="preview service">
+      <div><b>250</b><small>Players per live room</small></div>
+      <dl><div><dt>New question types</dt><dd>2</dd></div><div><dt>React apps</dt><dd>3</dd></div></dl>
+    </div>
+    <div class="card-copy">
+      <p class="card-kicker">Real-time backend · Fall 2026</p>
+      <h3><a href="/projects/buzzer/">Buzzer: real-time quiz platform for up to 250 players</a></h3>
+      <p class="card-summary">Two new question types and image support across a FastAPI + Socket.IO backend, MySQL, Redis and three React apps, with integration tests through a socket client.</p>
+      <p class="card-role"><b>My role</b> Designed and built the two question types and image upload end to end. Team of two, extending a provided starter app. <!-- TODO(satya): confirm scale (250 players) was your design target, not a given --></p>
+      <div class="stack">
+        <div><span class="stack-label">Engineering</span><ul class="tags tags-eng"><li>FastAPI</li><li>Socket.IO</li><li>MySQL</li><li>Redis</li><li>React</li><li>TypeScript</li><li>Docker Compose</li></ul></div>
+      </div>
+      <div class="card-foot"><a class="link" href="/projects/buzzer/">Write-up →</a><span class="tag-muted">Private code</span><span class="card-note">Team of two</span></div>
+    </div>
+  </article>
+  <article class="card showcase">
+    <div class="preview course">
+      <img src="/assets/projects/course-qa-ai-answer.png" width="680" height="640" loading="lazy" decoding="async" alt="Course forum question about slip days">
+    </div>
+    <div class="card-copy">
+      <p class="card-kicker">Full stack · Retrieval · Fall 2026</p>
+      <h3><a href="/projects/course-qa-rag/">Course Q&amp;A assistant: self-hosted RAG that cites its sources</a></h3>
+      <p class="card-summary">Retrieval pipeline added to a Piazza-style course forum (FastAPI, React, ChromaDB, Ollama) that cites the syllabus passage or posts nothing when evidence is weak.</p>
+      <p class="card-role"><b>My role</b> RAG design, ingestion, retrieval, evaluation, deploy pipeline and tests. Team of two.</p>
+      <div class="stack">
+        <div><span class="stack-label">Engineering</span><ul class="tags tags-eng"><li>FastAPI</li><li>React</li><li>Docker Compose</li></ul></div>
+        <div><span class="stack-label">ML</span><ul class="tags tags-ml"><li>Ollama</li><li>ChromaDB</li><li>Embeddings</li></ul></div>
+      </div>
+      <div class="card-foot"><a class="link" href="/projects/course-qa-rag/">Write-up →</a><span class="tag-muted">Private code</span><span class="card-note">Team of two</span></div>
     </div>
   </article>
 </div>
