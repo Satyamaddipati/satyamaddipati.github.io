@@ -196,7 +196,7 @@ body:has(#photo-viewer[open]) { overflow: hidden; }
 .stack-label { padding-top: 3px; flex: 0 0 92px; font: 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .card .stack .tags { margin-top: 0; gap: 5px; }
 .tags-ml li { background: transparent; box-shadow: inset 0 0 0 1px var(--accent); }
-.tag-muted { font: 12px/1.6 var(--mono); color: var(--muted); border: 1px dashed var(--line); border-radius: 3px; padding: 2px 8px; }
+.tag-muted { align-self: center; font: 12px/1.6 var(--mono); color: var(--muted); border: 1px dashed var(--line); border-radius: 3px; padding: 2px 8px; }
 .card .tags { margin-top: 16px; }
 .card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: auto; padding-top: 16px; }
 .card-foot .link { font-weight: 500; }
