@@ -55,7 +55,7 @@
     <dl class="facts">
       <div><dt>Role</dt><dd>Assistant Manager, Data Science (Software Engineering &amp; ML).</dd></div>
       <div><dt>Scope</dt><dd>Model development, backend services, and deployment.</dd></div>
-      <div><dt>Stack</dt><dd>Python, FastAPI, Azure OpenAI (GPT-4), LangGraph, CrewAI, QLoRA / PEFT, Docker, Kubernetes.</dd></div>
+      <div><dt>Stack</dt><dd>Python, FastAPI, Azure OpenAI (GPT-4), LangGraph, CrewAI, QLoRA / PEFT, Docker, Kubernetes.<!-- TODO(verify): "GPT-4" and Docker are not in "About me" --></dd></div>
       <div><dt>Availability</dt><dd>Proprietary. No code, data, or screenshots; architecture is generalized.</dd></div>
     </dl>
   </header>
@@ -94,7 +94,7 @@
             <li><b>Client</b><span>Support channel sends a question</span></li>
             <li><b>FastAPI service</b><span>Validation, auth, request handling</span></li>
             <li><b>Retrieval</b><span>Relevant knowledge passages</span></li>
-            <li><b>GPT-4</b><span>Azure OpenAI, grounded prompt</span></li>
+            <li><b>GPT-4</b><span>Azure OpenAI, grounded prompt</span></li><!-- TODO(verify): GPT-4 not in "About me" -->
             <li><b>Response</b><span>Answer returned to the user</span></li>
           </ol>
           <figcaption>Generalized request path of a retrieval-augmented assistant.</figcaption>
@@ -105,7 +105,7 @@
       <section id="agents" class="case-section" aria-labelledby="agents-h" tabindex="-1">
         <h2 id="agents-h">Agentic workflows for claims processing</h2>
         <ul class="stat-row">
-          <li><b>35%</b><span>reduction in manual review effort</span></li>
+          <li><b>35%</b><span>reduction in manual review effort</span></li><!-- TODO(satya): 35% vs what baseline? -->
         </ul>
         <p>Claims processing typically involves reading submitted documents, checking them against policy terms, and routing the case. I engineered LangGraph and CrewAI workflows that automate parts of that sequence and integrated them into the existing claims systems, so reviewers spend their time on the cases that need judgment.</p>
         <p>LangGraph models the process as an explicit graph of steps with state passed between them, which suits a workflow where the order of checks matters and a person must be able to see which step produced which conclusion.</p>
@@ -114,8 +114,8 @@
       <section id="finetuning" class="case-section" aria-labelledby="finetuning-h" tabindex="-1">
         <h2 id="finetuning-h">Fine-tuning pipelines for open-source LLMs</h2>
         <ul class="stat-row">
-          <li><b>5+</b><span>open-source LLMs fine-tuned, including Llama 3.2 and Qwen 2.5</span></li>
-          <li><b>+15%</b><span>classification accuracy on internal benchmarks</span></li>
+          <li><b>5+</b><span>open-source LLMs fine-tuned, including Llama 3.2 and Qwen 2.5</span></li><!-- TODO(verify): "5+" not in "About me" -->
+          <li><b>+15%</b><span>classification accuracy on internal benchmarks</span></li><!-- TODO(satya): 15% vs what baseline? -->
         </ul>
         <p>For document-classification tasks, I built reusable fine-tuning pipelines using QLoRA and PEFT: quantized base weights with low-rank adapters, which keeps training several candidate models affordable.</p>
         <p>Running more than one model through the same pipeline is what makes the comparison meaningful: the result is a choice between models under identical preprocessing and evaluation, not a single tuned number.</p>
@@ -134,8 +134,8 @@
         <figure class="diagram">
           <ol class="flow" aria-label="Deployment path">
             <li><b>Service code</b><span>FastAPI application per capability</span></li>
-            <li><b>Container</b><span>Docker image</span></li>
-            <li><b>CI/CD</b><span>Azure pipelines build and release</span></li>
+            <li><b>Container</b><span>Docker image</span></li><!-- TODO(verify): Docker not in "About me" -->
+            <li><b>CI/CD</b><span>Azure pipelines build and release</span></li><!-- TODO(verify): Azure CI/CD not in "About me" -->
             <li><b>Kubernetes</b><span>Deployed and scaled as services</span></li>
           </ol>
           <figcaption>Each model capability shipped as its own containerized service through the same release path.</figcaption>
