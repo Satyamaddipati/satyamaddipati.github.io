@@ -21,7 +21,7 @@
     <dl class="facts">
       <div><dt>My role</dt><dd>Co-author · Research framing, comparison of methods and qualitative evaluation</dd></div>
       <div><dt>Collaborator</dt><dd>Dheeraj Dhillon · Method, experimental pipeline, training and quantitative evaluation</dd></div>
-      <div><dt>Experiment</dt><dd>Qwen3-8B student, Qwen3-32B-FP8 teacher and judge, offline search</dd></div>
+      <div><dt>Experiment</dt><dd>Qwen3-8B student; Qwen3-32B-FP8 (8-bit weights) as teacher and judge, the model that grades answers; offline search</dd></div>
     </dl>
   </header>
   <div class="case">
@@ -72,10 +72,10 @@
       </section>
       <section id="evaluation" class="case-section">
         <h2 id="status">Does the student improve on its own?</h2>
-        <p>Both models answered all 830 BrowseComp-Plus questions twice using a separate 100,195-page corpus. The teacher no longer intervened. Unfinished attempts counted as failures.</p>
+        <p>Both models answered all 830 BrowseComp-Plus questions (a benchmark of hard research questions answered from a fixed document collection) twice using a separate 100,195-page corpus. The teacher no longer intervened. Unfinished attempts counted as failures.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="BrowseComp-Plus results">
           <table>
-            <caption>Avg@2 measures correctness across 1,660 attempts. Pass@2 counts questions with at least one correct attempt.</caption>
+            <caption>Each question was attempted twice. <strong>Avg@2</strong> is the share of all 1,660 attempts that were correct. <strong>Pass@2</strong> is the share of the 830 questions where at least one of the two attempts was correct.</caption>
             <thead><tr><th scope="col">Measure</th><th scope="col" class="num">Qwen3-8B</th><th scope="col" class="num">After SFT</th></tr></thead>
             <tbody>
               <tr><th scope="row">Avg@2</th><td class="num">11.69%</td><td class="num">13.07%</td></tr>
