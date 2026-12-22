@@ -172,7 +172,7 @@ const check = (ok, message) => { if (!ok) failures.push(message); };
     check(overflow <= 0, `no-JS: horizontal overflow ${overflow}px`);
     const fork = 'https://github.com/Satyamaddipati/deepserachagents';
     check(await noJs.locator(`#github a[href="${fork}"]`).count() === 1, 'no-JS: GitHub fork missing');
-    check(await noJs.locator('#github a[href="https://github.com/djdhillxn/alphasteer"]').count() === 1,
+    check(await noJs.locator('#github a[href="https://github.com/djdhillxn"]').count() === 1,
       'no-JS: upstream credit missing');
     await noJs.goto(base + '/research/');
     check(await noJs.locator(`main a[href="${fork}"]`).isVisible(), 'no-JS: research code missing');
