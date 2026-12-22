@@ -70,7 +70,7 @@
     {
       "title": "Teacher Steering for Deep Search Agents",
       "dates": "Fall 2026",
-      "tech": "CS 769 Advanced NLP · Qwen3, PyTorch, vLLM · two authors",
+      "tech": "CS 769 Advanced NLP · Qwen3, PyTorch, vLLM · team of 2",
       "bullets": [
         "Compared teacher-intervention and distillation methods and wrote the introduction and related work.",
         "Reviewed search traces and flagged possible grading errors by the language model judge.",
@@ -82,7 +82,7 @@
     {
       "title": "RAG Auto-Responder for a Course Q&A Platform",
       "dates": "Fall 2026",
-      "tech": "FastAPI, MySQL, Redis, React, ChromaDB, Ollama",
+      "tech": "FastAPI, MySQL, Redis, React, ChromaDB, Ollama · team of 2",
       "bullets": [
         "Extended a Piazza-style course Q&A platform (FastAPI, MySQL, Redis, React) with a RAG auto-responder for student questions.",
         "Built ingestion and retrieval with Ollama, Infinity embeddings, and ChromaDB; compared retrieval configurations; wrote integration tests."
