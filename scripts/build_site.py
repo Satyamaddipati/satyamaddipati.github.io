@@ -37,13 +37,13 @@ PERSON = {
     '@context': 'https://schema.org', '@type': 'Person', 'name': NAME,
     'alternateName': 'Satya Maddipati', 'url': BASE + '/', 'email': 'mailto:' + EMAIL,
     'image': BASE + '/assets/images/satya-maddipati-480.jpg',
-    'jobTitle': 'Machine Learning Engineer',
-    'description': 'Machine learning engineer and M.S. Computer Sciences student at UW–Madison. '
+    'jobTitle': 'Backend & AI Systems Engineer',
+    'description': 'Backend software engineer who builds production AI systems; M.S. Computer Sciences student at UW–Madison. '
                    'Previously shipped production LLM, RAG and agentic systems at Tata AIA Life Insurance.',
     'affiliation': {'@type': 'CollegeOrUniversity', 'name': 'University of Wisconsin–Madison'},
     'alumniOf': [{'@type': 'CollegeOrUniversity', 'name': 'Indian Institute of Technology Bombay'}],
-    'knowsAbout': ['Machine learning', 'Large language models', 'Retrieval-augmented generation',
-                   'Model evaluation', 'Knowledge distillation', 'Backend engineering', 'PyTorch', 'Python'],
+    'knowsAbout': ['Backend engineering', 'FastAPI', 'Kubernetes', 'Machine learning', 'Large language models', 'Retrieval-augmented generation',
+                   'Model evaluation', 'Knowledge distillation', 'PyTorch', 'Python'],
     'sameAs': [GITHUB, LINKEDIN],
 }
 
@@ -77,10 +77,11 @@ FOOTER = f'''  <footer id="contact" class="site-footer" tabindex="-1">
     <div class="wrap">
       <section class="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Get in touch</h2>
-        <p>I’m interested in ML engineering, applied AI and backend roles. Email me to discuss an opening, a research question or a project on this site.</p>
+        <p>I’m seeking full-time software engineering (backend / AI systems), applied AI and ML engineering roles from mid-2027. Email me to discuss an opening or a project on this site.</p>
         <div class="contact-actions">
           <a class="button button-solid" href="mailto:{EMAIL}">{EMAIL}</a>
-          <a class="button" href="{RESUME_PDF}">Résumé (PDF)</a>
+          <a class="button" href="/resume/resume-swe.pdf">Résumé (SWE)</a>
+          <a class="button" href="{RESUME_PDF}">Résumé (ML/AI)</a>
         </div>
         <ul class="contact-links">
           <li>{external(GITHUB, 'GitHub')}</li>

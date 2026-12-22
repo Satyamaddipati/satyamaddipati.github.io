@@ -1,15 +1,16 @@
 <!--meta {
   "path": "/",
   "body_class": "home",
-  "title": "Satya Maddipati — Machine Learning Engineer | LLM Systems, Retrieval, Evaluation",
-  "description": "Satya Bhargav Maddipati, ML engineer and UW–Madison computer sciences graduate student. Production retrieval systems at Tata AIA, NLP evaluation and computer vision."
+  "title": "Satya Maddipati — Backend & AI Systems Engineer | Production LLM Services",
+  "description": "Satya Bhargav Maddipati, backend and AI systems engineer and UW–Madison M.S. student. Built production LLM services at Tata AIA. Seeking full-time SWE and AI engineering roles from mid-2027."
 } -->
 <main id="content" class="wrap" tabindex="-1">
 <section class="hero" aria-labelledby="intro-title">
   <div class="bio">
-    <p class="eyebrow">Machine learning engineer</p>
+    <p class="eyebrow">Backend &amp; AI systems engineer</p>
     <h1 id="intro-title">Satya Bhargav Maddipati</h1>
-    <p class="hero-experience">4 years across industry and research</p>
+    <p class="hero-tagline">Backend &amp; AI systems engineer: I build production LLM services.</p>
+    <p class="hero-available">Seeking full-time SWE / AI engineering roles from mid-2027</p>
     <p class="hero-intro">I built the FastAPI backend for Tata AIA’s support assistant, used by 50,000+ people. At UW–Madison, I studied whether <a href="/research/">correcting one wrong turn</a> can teach a search agent to recover.</p>
     <dl class="hero-education" aria-label="Education">
       <div>
@@ -22,11 +23,11 @@
       </div>
     </dl>
     <div class="hero-links">
-      <a href="#work">View projects <span aria-hidden="true">→</span></a>
-      <a href="/resume/resume.pdf" download="Satya-Maddipati-Resume-ML.pdf">Download résumé <span aria-hidden="true">↓</span></a>
-      <a href="https://github.com/Satyamaddipati">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/">LinkedIn ↗</a>
-      <a href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a>
+      <a class="button button-solid" href="/resume/resume-swe.pdf" download="Satya-Maddipati-Resume-SWE.pdf">Résumé (SWE) <span aria-hidden="true">↓</span></a>
+      <a class="button button-solid" href="/resume/resume.pdf" download="Satya-Maddipati-Resume-ML.pdf">Résumé (ML/AI) <span aria-hidden="true">↓</span></a>
+      <a class="button" href="https://github.com/Satyamaddipati">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="button" href="https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="button" href="mailto:sbmaddipati@wisc.edu">Email</a>
     </div>
   </div>
   <figure class="portrait">
@@ -109,7 +110,7 @@
     <h2 id="experience-title">Experience</h2>
   </header>
   <article class="role">
-    <p class="role-when"><span>2026</span><span>Madison, WI</span></p>
+    <p class="role-when"><span>Fall 2026</span><span>Madison, WI</span></p>
     <div>
       <h3>Graduate course research</h3>
       <p class="role-org"><strong class="uw-madison">UW–Madison</strong> · Advanced NLP &amp; Computer Vision</p>
@@ -122,11 +123,11 @@
       <h3>Assistant Manager, Data Science</h3>
       <p class="role-org">Tata AIA Life Insurance · Software Engineering &amp; ML</p>
       <ul>
-        <li>Built a retrieval-augmented support assistant (GPT-4 on Azure OpenAI, FastAPI) serving 50K+ users at 0.8 s p95 latency and 99.5% uptime.</li>
-        <li>Engineered LangGraph / CrewAI agent workflows that automate parts of insurance claims processing, cutting manual review by 35%.</li>
-        <li>Fine-tuned 5+ open-source LLMs (Llama 3.2, Qwen 2.5) with QLoRA / PEFT, raising classification accuracy by 15%.</li>
-        <li>Developed an embedding-based collaborative-filtering recommender over 2M+ customer records, served through REST APIs.</li>
-        <li>Containerized model services with Docker and deployed them on Kubernetes through Azure CI/CD pipelines.</li>
+        <li>Built a retrieval-augmented support assistant (GPT-4 on Azure OpenAI, FastAPI) serving 50K+ users at 0.8 s p95 latency and 99.5% uptime.<!-- TODO(verify): "GPT-4" is not in "About me" (only "Azure OpenAI") --></li>
+        <li>Engineered LangGraph / CrewAI agent workflows that automate parts of insurance claims processing, cutting manual review by 35%.<!-- TODO(satya): 35% compared with what baseline? --></li>
+        <li>Fine-tuned 5+ open-source LLMs (Llama 3.2, Qwen 2.5) with QLoRA / PEFT, raising classification accuracy by 15%.<!-- TODO(verify): "5+" models is not in "About me". TODO(satya): 15% over what baseline? --></li>
+        <li>Developed an embedding-based collaborative-filtering recommender over 2M+ customer records, served through REST APIs.<!-- TODO(verify): "embedding-based collaborative filtering" and "REST APIs" are not in "About me" --></li>
+        <li>Containerized model services with Docker and deployed them on Kubernetes through Azure CI/CD pipelines.<!-- TODO(verify): Docker, Azure CI/CD and "Kubernetes" for model services beyond the RAG assistant are not in "About me" --></li>
       </ul>
       <p><a class="link" href="/projects/production-ai/">Production architecture and measurements →</a></p>
     </div>
