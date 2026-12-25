@@ -15,12 +15,13 @@
     <div class="page-actions">
       <a class="button button-solid" href="#evaluation">View results ↓</a>
       <a class="button" href="{{search_repo}}">My GitHub fork ↗</a>
-      <a class="link" href="https://github.com/djdhillxn/alphasteer">Original AlphaSteer repository ↗</a>
+      <span class="tag-muted">Original repository not public</span>
     </div>
+    <div class="callout summary"><strong>In plain English</strong>A search agent is a language model that looks things up before answering. When ours went wrong, a larger “teacher” model fixed one step in its search. We then fine-tuned the smaller model on 96 successful fixes (supervised fine-tuning, or SFT: training it to copy the teacher’s step). It solved slightly more questions, but it also more often ran out of room before giving any answer, and the gains are small enough that they could be chance.</div>
     <dl class="facts">
       <div><dt>My role</dt><dd>Co-author · Research framing, comparison of methods and qualitative evaluation</dd></div>
       <div><dt>Collaborator</dt><dd>Dheeraj Dhillon · Method, experimental pipeline, training and quantitative evaluation</dd></div>
-      <div><dt>Experiment</dt><dd>Qwen3-8B student, Qwen3-32B-FP8 teacher and judge, offline search</dd></div>
+      <div><dt>Experiment</dt><dd>Qwen3-8B student; Qwen3-32B-FP8 (8-bit weights) as teacher and judge, the model that grades answers; offline search</dd></div>
     </dl>
   </header>
   <div class="case">
@@ -59,7 +60,7 @@
           <figcaption>22.12% of valid interventions led to a rescue. Replacing a premature answer with a tool call succeeded in 29 of 67 cases.</figcaption>
         </figure>
         <h3 id="drift-onset">How the pipeline chooses a turn</h3>
-        <p>The <a href="{{search_repo}}/blob/main/src/selection.py">drift-onset rule</a> looks for a jump in disagreement between the student and teacher. It estimates reverse KL divergence over the student’s 20 most likely tokens and a bucket for the remaining probability. It scores uncertain positions in reasoning and actions separately, then discounts jumps that follow earlier disagreement.</p>
+        <p><strong>Drift onset</strong> is the point where the student’s reasoning starts to diverge from what the teacher would do. The <a href="{{search_repo}}/blob/main/src/selection.py">drift-onset rule</a> looks for a jump in disagreement between the student and teacher. It estimates reverse KL divergence (a measure of how far the student’s token probabilities stray from the teacher’s, penalizing the student for favoring tokens the teacher would not) over the student’s 20 most likely tokens and a bucket for the remaining probability. It scores uncertain positions in reasoning and actions separately, then discounts jumps that follow earlier disagreement.</p>
         <p>A high score is a candidate for intervention. The <a href="{{search_repo}}/blob/main/src/steering.py">continuation check</a> determines whether the example enters training.</p>
       </section>
       <section id="training" class="case-section">
@@ -71,10 +72,10 @@
       </section>
       <section id="evaluation" class="case-section">
         <h2 id="status">Does the student improve on its own?</h2>
-        <p>Both models answered all 830 BrowseComp-Plus questions twice using a separate 100,195-page corpus. The teacher no longer intervened. Unfinished attempts counted as failures.</p>
+        <p>Both models answered all 830 BrowseComp-Plus questions (a benchmark of hard research questions answered from a fixed document collection) twice using a separate 100,195-page corpus. The teacher no longer intervened. Unfinished attempts counted as failures.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="BrowseComp-Plus results">
           <table>
-            <caption>Avg@2 measures correctness across 1,660 attempts. Pass@2 counts questions with at least one correct attempt.</caption>
+            <caption>Each question was attempted twice. <strong>Avg@2</strong> is the share of all 1,660 attempts that were correct. <strong>Pass@2</strong> is the share of the 830 questions where at least one of the two attempts was correct.</caption>
             <thead><tr><th scope="col">Measure</th><th scope="col" class="num">Qwen3-8B</th><th scope="col" class="num">After SFT</th></tr></thead>
             <tbody>
               <tr><th scope="row">Avg@2</th><td class="num">11.69%</td><td class="num">13.07%</td></tr>

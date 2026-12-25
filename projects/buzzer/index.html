@@ -8,6 +8,7 @@
   <meta name="author" content="Satya Bhargav Maddipati">
   <meta name="theme-color" content="#FAF8F3">
   <script>
+    document.documentElement.classList.add('js');
     try {
       const theme = localStorage.getItem('portfolio-theme');
       if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches))
@@ -23,7 +24,7 @@
   <meta property="og:image" content="https://satyamaddipati.github.io/assets/images/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Satya Bhargav Maddipati — machine learning engineer; M.S. Computer Sciences, UW–Madison">
+  <meta property="og:image:alt" content="Satya Bhargav Maddipati — backend and AI systems engineer; M.S. Computer Sciences, UW–Madison">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/site.css">
@@ -147,10 +148,11 @@
     <div class="wrap">
       <section class="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Get in touch</h2>
-        <p>I’m interested in ML engineering, applied AI and backend roles. Email me to discuss an opening, a research question or a project on this site.</p>
+        <p>I’m seeking full-time software engineering (backend / AI systems), applied AI and ML engineering roles from mid-2027. Email me to discuss an opening or a project on this site.</p>
         <div class="contact-actions">
           <a class="button button-solid" href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a>
-          <a class="button" href="/resume/resume.pdf">Résumé (PDF)</a>
+          <a class="button" href="/resume/resume-swe.pdf">Résumé (SWE)</a>
+          <a class="button" href="/resume/resume.pdf">Résumé (ML/AI)</a>
         </div>
         <ul class="contact-links">
           <li><a href="https://github.com/Satyamaddipati" rel="noopener">GitHub</a></li>

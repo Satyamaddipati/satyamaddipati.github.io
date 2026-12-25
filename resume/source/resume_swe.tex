@@ -58,7 +58,7 @@
 
 %---------- SUMMARY ----------
 \section{Summary}
-{\small Software engineer with four years of combined industry and research experience. Built FastAPI services for a support assistant serving 50K+ users at Tata AIA. Research spans forecasting at IIT Bombay and search agent evaluation at UW--Madison.}
+{\small Backend software engineer who builds production AI systems. Built the FastAPI backend for a Tata AIA support assistant serving 50K+ users at 0.8s p95. M.S. CS, UW--Madison (May 2027); seeking backend / AI systems roles from mid-2027.}
 
 %---------- EDUCATION ----------
 \section{Education}
@@ -70,7 +70,7 @@
 \section{Technical Skills}
 {\small
 \textbf{Languages:} Python, Java, C++, SQL, JavaScript, TypeScript\par
-\textbf{Backend \& APIs:} FastAPI, Flask, REST APIs, Microservices, LangGraph\par
+\textbf{Backend \& APIs:} FastAPI, Flask, REST APIs, Microservices, Socket.IO, LangGraph\par
 \textbf{Databases \& Storage:} PostgreSQL, MySQL, MongoDB, Redis, ChromaDB, Pinecone, Weaviate\par
 \textbf{Cloud \& DevOps:} Docker, Kubernetes, CI/CD, Git, AWS (EC2, S3, Batch, SageMaker), Azure (Container Apps, OpenAI)\par
 \textbf{ML \& Tools:} PyTorch, scikit-learn, Hugging Face, vLLM, Streamlit, p5.js\par}
@@ -79,11 +79,13 @@
 \section{Experience}
 \entry{Tata AIA Life Insurance}{Mumbai, India}{Assistant Manager, Data Science -- Software Engineering \& ML}{2023--2025}
 \begin{itemize}
-  \bul{Built \textbf{FastAPI microservices} behind a GPT-4 support assistant serving \textbf{50K+ users} at \textbf{0.8s p95} latency and \textbf{99.5\%} uptime.}
+  % TODO(verify): GPT-4, "5+" models, Docker, Azure CI/CD, REST APIs, "embedding-based", "document-classification" are not in "About me".
+  % TODO(satya): baselines for 35% and 15%; stack that served the claims workflows; recommender outcome; team size and ownership.
+  \bul{Built the \textbf{FastAPI} backend on \textbf{Kubernetes} for a GPT-4 RAG assistant: \textbf{50K+ users}, \textbf{0.8s p95} latency, \textbf{99.5\%} uptime.}
   \bul{Containerized services with \textbf{Docker} and deployed them on \textbf{Kubernetes} through Azure \textbf{CI/CD} pipelines.}
-  \bul{Developed \textbf{REST APIs} that serve an embedding-based recommender over \textbf{2M+ customer records} to internal teams.}
-  \bul{Automated insurance claims processing with \textbf{LangGraph/CrewAI} agent workflows, cutting manual review effort by \textbf{35\%}.}
-  \bul{Built LLM fine-tuning pipelines (QLoRA/PEFT) for 5+ open-source models, raising document-classification accuracy \textbf{15\%}.}
+  \bul{Built \textbf{REST APIs} that serve an embedding-based recommendation engine over \textbf{2M+ customer records} to internal teams.}
+  \bul{Built insurance claims-processing workflows from \textbf{LangGraph/CrewAI} agents, cutting manual review effort by \textbf{35\%}.}
+  \bul{Built QLoRA/PEFT fine-tuning pipelines for 5+ open-source LLMs, raising document-classification accuracy \textbf{15\%}.}
 \end{itemize}\gap
 
 \entryshort{Eureka Infotech Inc}{Data Analyst Intern}{May 2021 -- Jun 2021}
@@ -104,7 +106,7 @@
 
 %---------- PROJECTS ----------
 \section{Projects}
-\project{RAG Auto-Responder for a Course Q\&A Platform}{FastAPI, MySQL, Redis, React, ChromaDB, Ollama}{Fall 2026}
+\project{RAG Auto-Responder for a Course Q\&A Platform}{FastAPI, Redis, ChromaDB, Ollama; team of 2}{Fall 2026}
 \begin{itemize}
   \bul{Extended a Piazza-style course Q\&A platform (FastAPI, MySQL, Redis, React) with a RAG auto-responder for student questions.}
   \bul{Built ingestion and retrieval with Ollama, Infinity embeddings, and ChromaDB; compared retrieval configs; wrote integration tests.}
@@ -127,6 +129,11 @@
   \bul{Co-built a CLIP ViT-B/32 geolocation model for Croatia (\textbf{88.9 km} median error, 32K images; team of 3) with a published report.}
 \end{itemize}\gap
 
+% OPTION(satya): swap this Buzzer block in for the 2D game below if it still fits on one page.
+% \project{Buzzer: Real-Time Classroom Quiz Platform}{FastAPI, Socket.IO, MySQL, Redis, React; team of 2}{Fall 2026}
+% \begin{itemize}
+%   \bul{Added two question types and image upload end to end to a real-time quiz platform for up to \textbf{250 players}; integration-tested via a socket client.}
+% \end{itemize}\gap
 \project{2D Side-Scrolling Game}{TypeScript, p5.js, CI/CD}{Fall 2026}
 \begin{itemize}
   \bul{Restored a failing CI pipeline by fixing a parallax rendering bug, then shipped game features through reviewed merge requests.}

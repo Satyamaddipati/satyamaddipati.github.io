@@ -117,7 +117,7 @@ const check = (ok, message) => { if (!ok) failures.push(message); };
       }));
     }
     check(seen.every(s => s.outline), 'keyboard: an element lacks a visible focus outline: ' + JSON.stringify(seen.filter(s => !s.outline)));
-    for (const label of ['Projects', 'Résumé', 'Contact', 'View projects', 'Download résumé', 'GitHub', 'LinkedIn']) {
+    for (const label of ['Projects', 'Résumé', 'Contact', 'Résumé (SWE)', 'Résumé (ML/AI)', 'GitHub', 'LinkedIn']) {
       check(seen.some(s => s.text.startsWith(label)), `keyboard: "${label}" not reachable in the first tab stops`);
     }
     await page.keyboard.press('Shift+Tab');
@@ -167,12 +167,12 @@ const check = (ok, message) => { if (!ok) failures.push(message); };
     check(!(await noJs.locator('.menu-toggle').isVisible()), 'no-JS: inert menu button visible');
     check(!(await noJs.locator('#theme-toggle').isVisible()), 'no-JS: inert theme button visible');
     check(await noJs.locator('.prints a[href$=".jpg"]').count() === 3, 'no-JS: missing original photos');
-    check(await noJs.locator('#work .card').count() === 4, 'no-JS: project cards missing');
+    check(await noJs.locator('#work .card').count() === 5, 'no-JS: project cards missing');
     const overflow = await noJs.locator('html').evaluate(d => d.scrollWidth - d.clientWidth);
     check(overflow <= 0, `no-JS: horizontal overflow ${overflow}px`);
     const fork = 'https://github.com/Satyamaddipati/deepserachagents';
     check(await noJs.locator(`#github a[href="${fork}"]`).count() === 1, 'no-JS: GitHub fork missing');
-    check(await noJs.locator('#github a[href="https://github.com/djdhillxn/alphasteer"]').count() === 1,
+    check(await noJs.locator('#github a[href="https://github.com/djdhillxn"]').count() === 1,
       'no-JS: upstream credit missing');
     await noJs.goto(base + '/research/');
     check(await noJs.locator(`main a[href="${fork}"]`).isVisible(), 'no-JS: research code missing');

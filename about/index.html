@@ -8,6 +8,7 @@
   <meta name="author" content="Satya Bhargav Maddipati">
   <meta name="theme-color" content="#FAF8F3">
   <script>
+    document.documentElement.classList.add('js');
     try {
       const theme = localStorage.getItem('portfolio-theme');
       if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches))
@@ -23,7 +24,7 @@
   <meta property="og:image" content="https://satyamaddipati.github.io/assets/images/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Satya Bhargav Maddipati — machine learning engineer; M.S. Computer Sciences, UW–Madison">
+  <meta property="og:image:alt" content="Satya Bhargav Maddipati — backend and AI systems engineer; M.S. Computer Sciences, UW–Madison">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/site.css">
@@ -53,7 +54,7 @@
   <div class="about-layout">
     <figure class="about-photo"><img src="/assets/images/satya-maddipati-480.jpg" width="320" height="480" alt="Portrait of Satya Maddipati"><figcaption>Satya Bhargav Maddipati</figcaption></figure>
     <div class="about-prose">
-      <p>I’m Satya, a machine learning engineer studying computer sciences at UW–Madison. I’m interested in what happens between a model prediction and the decision someone makes with it.</p>
+      <p>I’m Satya, a backend software engineer who builds production AI systems, studying computer sciences at UW–Madison. I’m interested in what happens between a model prediction and the decision someone makes with it.</p>
       <section aria-labelledby="path-title">
         <h2 id="path-title">The path here</h2>
         <p><strong><span class="iit-bombay">IIT Bombay</span>, 2018–2023.</strong> During my B.Tech–M.Tech dual degree with Honors, I studied air pollution in Mumbai. I separated long-term trends from weather effects and compared SARIMA forecasts with tuned random forests. SHAP helped me examine how humidity, wind and rain affected the forecasts.</p>
@@ -79,7 +80,7 @@
 
       <section aria-labelledby="looking-title">
         <h2 id="looking-title">What I’m looking for</h2>
-        <p>Machine learning engineering, applied AI, and backend or AI-infrastructure roles where evaluation and reliability are part of the job, and research engineering roles on language models. I expect to finish my M.S. in May 2027.</p>
+        <p>Full-time software engineering (backend / AI systems), applied AI engineering and ML engineering roles, starting mid-2027, where evaluation and reliability are part of the job. I expect to finish my M.S. in May 2027.</p>
         <p><a class="link" href="/projects/">See the projects →</a> <a class="link" href="/resume/">Résumé →</a></p>
       </section>
 
@@ -94,10 +95,11 @@
     <div class="wrap">
       <section class="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Get in touch</h2>
-        <p>I’m interested in ML engineering, applied AI and backend roles. Email me to discuss an opening, a research question or a project on this site.</p>
+        <p>I’m seeking full-time software engineering (backend / AI systems), applied AI and ML engineering roles from mid-2027. Email me to discuss an opening or a project on this site.</p>
         <div class="contact-actions">
           <a class="button button-solid" href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a>
-          <a class="button" href="/resume/resume.pdf">Résumé (PDF)</a>
+          <a class="button" href="/resume/resume-swe.pdf">Résumé (SWE)</a>
+          <a class="button" href="/resume/resume.pdf">Résumé (ML/AI)</a>
         </div>
         <ul class="contact-links">
           <li><a href="https://github.com/Satyamaddipati" rel="noopener">GitHub</a></li>
