@@ -170,7 +170,7 @@ const check = (ok, message) => { if (!ok) failures.push(message); };
     check(await noJs.locator('#work .card').count() === 5, 'no-JS: project cards missing');
     const overflow = await noJs.locator('html').evaluate(d => d.scrollWidth - d.clientWidth);
     check(overflow <= 0, `no-JS: horizontal overflow ${overflow}px`);
-    const fork = 'https://github.com/Satyamaddipati/deepserachagents';
+    const fork = 'https://github.com/Satyamaddipati/deep-search-agents';
     check(await noJs.locator(`#github a[href="${fork}"]`).count() === 1, 'no-JS: GitHub fork missing');
     check(await noJs.locator('#github a[href="https://github.com/djdhillxn"]').count() === 1,
       'no-JS: upstream credit missing');

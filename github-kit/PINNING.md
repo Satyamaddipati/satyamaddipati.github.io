@@ -2,7 +2,7 @@
 
 Audit of github.com/Satyamaddipati (public repos, checked 2026-12-25):
 
-- **Own, with code:** `deepserachagents`, `silentcommand`, `codepath-applied-ai-project`.
+- **Own, with code:** `deep-search-agents` (renamed from `deepserachagents`), `silentcommand`, `codepath-applied-ai-project`.
 - **Own, but listed as a fork:** `satyamaddipati.github.io` is a fork of `mmistakes/minimal-mistakes`. The fork note, the description "Jekyll theme for building a personal site," and the theme's homepage link all show on the repo. The site is now entirely your own code.
 - **Empty:** `Spendly` has no commits. Don't pin it. Delete it or push the code.
 - **Forks not worth pinning:**
@@ -36,7 +36,7 @@ The four renames are optional except the first. GitHub redirects old URLs, but t
 
 Paste the description into **About → ⚙︎ → Description** and the topics into **Topics**. Set **Website** where one is given.
 
-### 1. `deepserachagents` → rename to `deep-search-agents`
+### 1. `deep-search-agents` (renamed)
 - **Description:** Training a Qwen3-8B search agent on one-turn corrections from a Qwen3-32B teacher; evaluated offline on BrowseComp-Plus. CS 769 team project.
 - **Website:** `https://satyamaddipati.github.io/research/`
 - **Topics:** `llm-agents` `search-agents` `distillation` `supervised-fine-tuning` `vllm` `qwen3` `pytorch` `browsecomp-plus` `nlp-research`

@@ -54,7 +54,7 @@
     <p class="lede">What if a teacher could change one decision in a failed search? We trained a smaller model on 96 such corrections. It solved 17 more questions on BrowseComp-Plus, but it also ran out of room to answer much more often.</p>
     <div class="page-actions">
       <a class="button button-solid" href="#evaluation">View results ↓</a>
-      <a class="button" href="https://github.com/Satyamaddipati/deepserachagents">My GitHub fork ↗</a>
+      <a class="button" href="https://github.com/Satyamaddipati/deep-search-agents">My GitHub fork ↗</a>
       <span class="tag-muted">Original repository not public</span>
     </div>
     <div class="callout summary"><strong>In plain English</strong>A search agent is a language model that looks things up before answering. When ours went wrong, a larger “teacher” model fixed one step in its search. We then fine-tuned the smaller model on 96 successful fixes (supervised fine-tuning, or SFT: training it to copy the teacher’s step). It solved slightly more questions, but it also more often ran out of room before giving any answer, and the gains are small enough that they could be chance.</div>
@@ -100,14 +100,14 @@
           <figcaption>22.12% of valid interventions led to a rescue. Replacing a premature answer with a tool call succeeded in 29 of 67 cases.</figcaption>
         </figure>
         <h3 id="drift-onset">How the pipeline chooses a turn</h3>
-        <p><strong>Drift onset</strong> is the point where the student’s reasoning starts to diverge from what the teacher would do. The <a href="https://github.com/Satyamaddipati/deepserachagents/blob/main/src/selection.py">drift-onset rule</a> looks for a jump in disagreement between the student and teacher. It estimates reverse KL divergence (a measure of how far the student’s token probabilities stray from the teacher’s, penalizing the student for favoring tokens the teacher would not) over the student’s 20 most likely tokens and a bucket for the remaining probability. It scores uncertain positions in reasoning and actions separately, then discounts jumps that follow earlier disagreement.</p>
-        <p>A high score is a candidate for intervention. The <a href="https://github.com/Satyamaddipati/deepserachagents/blob/main/src/steering.py">continuation check</a> determines whether the example enters training.</p>
+        <p><strong>Drift onset</strong> is the point where the student’s reasoning starts to diverge from what the teacher would do. The <a href="https://github.com/Satyamaddipati/deep-search-agents/blob/main/src/selection.py">drift-onset rule</a> looks for a jump in disagreement between the student and teacher. It estimates reverse KL divergence (a measure of how far the student’s token probabilities stray from the teacher’s, penalizing the student for favoring tokens the teacher would not) over the student’s 20 most likely tokens and a bucket for the remaining probability. It scores uncertain positions in reasoning and actions separately, then discounts jumps that follow earlier disagreement.</p>
+        <p>A high score is a candidate for intervention. The <a href="https://github.com/Satyamaddipati/deep-search-agents/blob/main/src/steering.py">continuation check</a> determines whether the example enters training.</p>
       </section>
       <section id="training" class="case-section">
         <h2>What the student learned from</h2>
         <p>Supervised fine-tuning (SFT) updated all parameters for one epoch, or 12 optimizer steps. The loss covered only the teacher’s 57,187 generated tokens, with equal weight per turn. Earlier dialogue and retrieved passages supplied context. On 64 held-out teacher turns, mean negative log-likelihood fell from 0.808 to 0.591.</p>
         <h3>Running the experiment offline</h3>
-        <p>The <a href="https://github.com/Satyamaddipati/deepserachagents/blob/main/src/pipeline.py">Python pipeline</a> alternates vLLM servers on one A100. A dense index returns up to ten documents per query. Browsing ranks excerpts from local SQLite pages. Separate fixed corpora keep the evidence consistent across runs.</p>
+        <p>The <a href="https://github.com/Satyamaddipati/deep-search-agents/blob/main/src/pipeline.py">Python pipeline</a> alternates vLLM servers on one A100. A dense index returns up to ten documents per query. Browsing ranks excerpts from local SQLite pages. Separate fixed corpora keep the evidence consistent across runs.</p>
         <p>The repository also implements mixed-policy reinforcement learning with leave-one-out rewards (RLOO) in verl. Its effect was not evaluated in this study.</p>
       </section>
       <section id="evaluation" class="case-section">
@@ -143,7 +143,7 @@
       <section id="judge" class="case-section">
         <h2>When does extra searching hurt?</h2>
         <p>Accuracy among completed answers rose from 11.86% to 15.10%. But 195 of the 223 unfinished attempts hit context or response-length limits. Neither model answered correctly on attempts with ten or more tool calls.</p>
-        <p>That distinction matters when reviewing traces. A missing answer, an incorrect answer and a possible grading mistake require different fixes. The <a href="https://github.com/Satyamaddipati/deepserachagents/blob/main/src/explorer.py">local trajectory explorer</a> makes the agent’s observations and the judge’s verdict available for inspection.</p>
+        <p>That distinction matters when reviewing traces. A missing answer, an incorrect answer and a possible grading mistake require different fixes. The <a href="https://github.com/Satyamaddipati/deep-search-agents/blob/main/src/explorer.py">local trajectory explorer</a> makes the agent’s observations and the judge’s verdict available for inspection.</p>
       </section>
       <section id="open" class="case-section">
         <h2>Limitations and next experiments</h2>
