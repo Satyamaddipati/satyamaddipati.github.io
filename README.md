@@ -74,9 +74,8 @@ The GitHub section uses direct links to profiles, code and history. No API reque
 
 ## Dormant and leftover files
 
-- `assets/js/live/`, `assets/data/`, `assets/css/lately.css`, `scripts/check_lately.cjs`,
-  `docs/DATA_INTEGRATIONS.md`: the “life, lately” feature. Not rendered. The markup
-  is saved in `docs/snippets/life-lately.html` if you want it back.
+- The “life, lately” feature (live workouts, music and weather) was deleted on 2026-12-27.
+  It is in git history before that date if you want it back.
 - `profile.jpg`, `assets/projects/*.svg` and several images in
   `assets/images/` are no longer referenced. They are still published because Pages
   serves the whole tree; delete them when you are sure.

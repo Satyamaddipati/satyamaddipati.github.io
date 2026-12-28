@@ -39,14 +39,6 @@
   }
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
-  // Dormant: /about/ no longer renders #life-lately (see docs/snippets/life-lately.html).
-  // The module loads only if that section is restored.
-  const lately = document.getElementById('life-lately');
-  if (lately) {
-    import('/assets/js/live/life-lately.js')
-      .then(({ initLifeLately }) => initLifeLately(lately))
-      .catch(() => {});
-  }
 })();
 
 // Keep the color preference local. The head restores it before the first paint.
