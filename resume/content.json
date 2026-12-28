@@ -90,10 +90,11 @@
     {
       "title": "Teacher Steering for Deep Search Agents",
       "dates": "Fall 2026",
-      "tech": "Qwen3, vLLM, SFT",
+      "tech": "Qwen3, PyTorch, vLLM",
       "bullets": [
-        "Teacher-steering study for LLM search agents: a Qwen3-32B teacher corrects a Qwen3-8B student across 1,000 searches over a 500K-page corpus.",
-        "Student fine-tuned on verified corrections; distillation methods compared and evaluated on the 830-question BrowseComp-Plus benchmark."
+        "Co-developed a teacher-steering method for LLM search agents: rewriting one turn with a Qwen3-32B teacher rescued 22% of 434 failed-search interventions, and 43% when it replaced a premature answer.",
+        "Fine-tuned Qwen3-8B on just 96 verified teacher turns on one A100, cutting held-out loss 27%.",
+        "Compared distillation methods; audited agent traces and LLM-judge verdicts on 830 BrowseComp-Plus questions."
       ],
       "url": "/research/",
       "url_label": "Research results and source code →"

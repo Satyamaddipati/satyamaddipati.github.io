@@ -114,10 +114,11 @@
   \bul{Live quiz platform where a host runs questions on a shared screen and players answer from their phones; MySQL stores results, Redis holds live room state.}
 \end{itemize}\gap
 
-\project{Teacher Steering for Deep Search Agents}{Qwen3, vLLM, SFT}{\href{https://github.com/Satyamaddipati/deep-search-agents}{\underline{GitHub}} ~ Fall 2026}
+\project{Teacher Steering for Deep Search Agents}{Qwen3, PyTorch, vLLM}{\href{https://github.com/Satyamaddipati/deep-search-agents}{\underline{GitHub}} ~ Fall 2026}
 \begin{itemize}
-  \bul{Teacher-steering study for LLM search agents: a Qwen3-32B teacher corrects a Qwen3-8B student across \textbf{1,000} searches over a \textbf{500K-page} corpus.}
-  \bul{Student fine-tuned on verified corrections; distillation methods compared and evaluated on the \textbf{830-question} BrowseComp-Plus benchmark.}
+  \bul{Co-developed a teacher-steering method for LLM search agents: rewriting one turn with a Qwen3-32B teacher rescued \textbf{22\%} of 434 failed-search interventions, and \textbf{43\%} when it replaced a premature answer.}
+  \bul{Fine-tuned Qwen3-8B on just \textbf{96} verified teacher turns on one A100, cutting held-out loss \textbf{27\%}.}
+  \bul{Compared distillation methods; audited agent traces and LLM-judge verdicts on \textbf{830} BrowseComp-Plus questions.}
 \end{itemize}\gap
 
 \project{Reason-Guessr: Interpretable Image Geolocation}{PyTorch, CLIP}{\href{https://reason-guessr.vercel.app}{\underline{Report}}}
