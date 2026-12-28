@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Production LLM Services at Tata AIA | Satya Maddipati</title>
-  <meta name="description" content="Generalized case study of production ML work at Tata AIA Life Insurance: a GPT-4 RAG support assistant serving 50K+ users, agentic claims workflows, QLoRA fine-tuning pipelines and a recommender, deployed with FastAPI, Docker and Kubernetes on Azure.">
+  <meta name="description" content="Generalized case study of production ML work at Tata AIA Life Insurance: a RAG support assistant serving 50K+ users, agentic claims workflows, QLoRA fine-tuning pipelines and a recommender, deployed with FastAPI, Docker and Kubernetes on Azure.">
   <meta name="author" content="Satya Bhargav Maddipati">
   <meta name="theme-color" content="#FAF8F3">
   <script>
@@ -19,7 +19,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Satya Maddipati">
   <meta property="og:title" content="Production LLM Services at Tata AIA | Satya Maddipati">
-  <meta property="og:description" content="Generalized case study of production ML work at Tata AIA Life Insurance: a GPT-4 RAG support assistant serving 50K+ users, agentic claims workflows, QLoRA fine-tuning pipelines and a recommender, deployed with FastAPI, Docker and Kubernetes on Azure.">
+  <meta property="og:description" content="Generalized case study of production ML work at Tata AIA Life Insurance: a RAG support assistant serving 50K+ users, agentic claims workflows, QLoRA fine-tuning pipelines and a recommender, deployed with FastAPI, Docker and Kubernetes on Azure.">
   <meta property="og:url" content="https://satyamaddipati.github.io/projects/production-ai/">
   <meta property="og:image" content="https://satyamaddipati.github.io/assets/images/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -50,13 +50,13 @@
 <main id="content" class="wrap subpage" tabindex="-1">
   <p class="breadcrumb"><a href="/projects/">Projects</a> / Professional work</p>
   <header class="page-intro">
-    <p class="eyebrow">Case study · professional work · 2023–2025</p>
+    <p class="eyebrow">Case study · professional work · Jul 2023 – Aug 2025</p>
     <h1>Production LLM services for insurance operations</h1>
     <p class="lede">At Tata AIA Life Insurance, I built and deployed services for customer support, claims processing, document classification and recommendations.</p>
     <dl class="facts">
-      <div><dt>Role</dt><dd>Assistant Manager, Data Science (Software Engineering &amp; ML).</dd></div>
+      <div><dt>Role</dt><dd>Assistant Manager, Data Science.</dd></div>
       <div><dt>Scope</dt><dd>Model development, backend services, and deployment.</dd></div>
-      <div><dt>Stack</dt><dd>Python, FastAPI, Azure OpenAI (GPT-4), LangGraph, CrewAI, QLoRA / PEFT, Docker, Kubernetes.<!-- TODO(verify): "GPT-4" and Docker are not in "About me" --></dd></div>
+      <div><dt>Stack</dt><dd>Python, FastAPI, Azure OpenAI, LangGraph, CrewAI, QLoRA / PEFT, Docker, Kubernetes, Azure CI/CD.</dd></div>
       <div><dt>Availability</dt><dd>Proprietary. No code, data, or screenshots; architecture is generalized.</dd></div>
     </dl>
   </header>
@@ -89,13 +89,13 @@
           <li><b>0.8 s</b><span>p95 latency</span></li>
           <li><b>99.5%</b><span>uptime</span></li>
         </ul>
-        <p>A customer-support assistant that answers questions from company knowledge using GPT-4 on Azure OpenAI. I built the FastAPI microservices behind it: the request path that retrieves relevant material, assembles the prompt, calls the model, and returns the answer.</p>
+        <p>A customer-support assistant that answers questions from company knowledge using an LLM on Azure OpenAI. I built the FastAPI microservices behind it: the request path that retrieves relevant material, assembles the prompt, calls the model, and returns the answer.</p>
         <figure class="diagram">
           <ol class="flow" aria-label="Request path of the support assistant">
             <li><b>Client</b><span>Support channel sends a question</span></li>
             <li><b>FastAPI service</b><span>Validation, auth, request handling</span></li>
             <li><b>Retrieval</b><span>Relevant knowledge passages</span></li>
-            <li><b>GPT-4</b><span>Azure OpenAI, grounded prompt</span></li><!-- TODO(verify): GPT-4 not in "About me" -->
+            <li><b>LLM</b><span>Azure OpenAI, grounded prompt</span></li>
             <li><b>Response</b><span>Answer returned to the user</span></li>
           </ol>
           <figcaption>Generalized request path of a retrieval-augmented assistant.</figcaption>
