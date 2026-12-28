@@ -68,10 +68,10 @@
     {
       "title": "RAG Auto-Responder for a Course Q&A Platform",
       "dates": "Fall 2026",
-      "tech": "FastAPI, ChromaDB, Ollama, Redis, Docker · team of 2",
+      "tech": "FastAPI, ChromaDB, Ollama, Redis, Docker",
       "bullets": [
-        "Built an idempotent, fault-tolerant RAG pipeline (atomic claim, bounded queue, graceful degradation) across 7 services, backed by 93 new integration tests.",
-        "Reached 92% expected-source recall in calibration tests by tuning the retrieval threshold."
+        "Self-hosted RAG assistant for a Piazza-style course Q&A platform that answers student questions from course material, cites its sources, and stays silent when evidence is weak.",
+        "Idempotent, fault-tolerant pipeline (atomic claim, bounded queue, graceful degradation) across 7 services, with 114 integration tests and 92% expected-source recall."
       ],
       "url": "/projects/course-qa-rag/",
       "url_label": "Case study →"
@@ -79,9 +79,9 @@
     {
       "title": "Buzzer: Real-Time Classroom Quiz Platform",
       "dates": "Fall 2026",
-      "tech": "FastAPI, Socket.IO, MySQL, Redis, React · team of 2",
+      "tech": "FastAPI, Socket.IO, MySQL, Redis, React",
       "bullets": [
-        "Built two question types and image upload end to end (schema, scoring, live events, 3 React apps); tested over Socket.IO."
+        "Live quiz platform where a host runs questions on a shared screen and players answer from their phones; MySQL stores results, Redis holds live room state."
       ],
       "url": "/projects/buzzer/",
       "url_label": "Case study →"
@@ -89,19 +89,19 @@
     {
       "title": "Teacher Steering for Deep Search Agents",
       "dates": "Fall 2026",
-      "tech": "Qwen3, vLLM, SFT · team of 2",
+      "tech": "Qwen3, vLLM, SFT",
       "bullets": [
-        "Co-developed a teacher-steering study for LLM search agents: a Qwen3-32B teacher corrects a Qwen3-8B student across 1,000 searches over a 500K-page corpus.",
-        "Compared distillation methods and audited agent traces and LLM-judge verdicts on the 830-question BrowseComp-Plus benchmark."
+        "Teacher-steering study for LLM search agents: a Qwen3-32B teacher corrects a Qwen3-8B student across 1,000 searches over a 500K-page corpus.",
+        "Student fine-tuned on verified corrections; distillation methods compared and evaluated on the 830-question BrowseComp-Plus benchmark."
       ],
       "url": "/research/",
       "url_label": "Research results and source code →"
     },
     {
       "title": "Reason-Guessr: Interpretable Image Geolocation",
-      "tech": "PyTorch, CLIP · team of 3",
+      "tech": "PyTorch, CLIP",
       "bullets": [
-        "Co-built an interpretable CLIP geolocation model with 88.9 km median error, using a team-built dataset of 32K images across 8,000 locations."
+        "Interpretable CLIP geolocation model with 88.9 km median error, trained on a 32K-image dataset across 8,000 locations."
       ],
       "url": "/projects/reason-guessr/",
       "url_label": "Case study →"
@@ -109,7 +109,7 @@
     {
       "title": "Consumer-centered IoT Privacy Labels",
       "tech": "Qualtrics, paired t-tests, qualitative coding",
-      "description": "Co-authored a four-person study comparing two smart speaker labels. In a survey of 36 participants, readers rated the redesign higher for clarity about data access, use and collection.",
+      "description": "Study comparing two smart speaker privacy labels. In a survey of 36 participants, readers rated the redesign higher for clarity about data access, use and collection.",
       "url": "/projects/privacy-labels/",
       "url_label": "Study results →"
     }
