@@ -14,7 +14,7 @@ from the root of `master`. No framework, webfonts, analytics or third-party requ
 | `assets/css/site.css` | The only stylesheet loaded by the site. |
 | `assets/js/site.js` | Mobile menu, theme preference, copyright year, city clocks and photo viewer. Navigation and photo links work without JS. |
 | `resume/content.json` | Data for the web résumé at `/resume/`. |
-| `resume/source/resume_swe.tex` | Source for `resume/resume.pdf`, the one published résumé. `resume_ml.tex` is an unpublished ML-focused variant. |
+| `resume/tailored/resume_swe.tex` | Source for `resume/resume.pdf`, the one published résumé. `resume/tailored/resume_ml.tex` is the unpublished ML variant; `resume/source/` holds the earlier versions. |
 | `assets/images/og-card.png` | Social card, regenerated with `scripts/make_og_image.py` (needs Pillow). |
 
 The homepage uses a compact version of the shared project cards. The gallery loads
@@ -41,7 +41,7 @@ production once referenced `/assets/js/site.js` while the repository only tracke
 To rebuild the résumé PDFs after editing a source:
 
 ```sh
-pdflatex -output-directory=/tmp resume/source/resume_swe.tex && cp /tmp/resume_swe.pdf resume/resume.pdf
+pdflatex -output-directory=/tmp resume/tailored/resume_swe.tex && cp /tmp/resume_swe.pdf resume/resume.pdf
 ```
 
 Keep `resume/content.json` in step with the PDF.

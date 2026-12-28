@@ -54,7 +54,7 @@
   </header>
   <div class="resume-sheet">
 <h2 class="resume-name">Satya Bhargav Maddipati</h2>
-<p class="resume-summary">Backend software engineer who builds production AI systems. At Tata AIA, built the FastAPI backend for a RAG support assistant serving 50K+ users at 0.8 s p95 latency and 99.5% uptime. M.S. Computer Sciences at UW–Madison (GPA 4.0, May 2027). Seeking full-time software engineering (backend / AI systems), applied AI and ML engineering roles from mid-2027.</p>
+<p class="resume-summary">Backend engineer who builds production AI systems: two years at Tata AIA shipping a RAG assistant for 50K+ users at 0.8 s p95 and agent workflows that cut claims review 35%. M.S. Computer Sciences at UW–Madison (GPA 4.0, May 2027).</p>
 <ul class="resume-contact">
 <li>Santa Clara, CA</li>
 <li><a href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a></li>
@@ -73,17 +73,17 @@
 <h4 class="iit-bombay">Indian Institute of Technology Bombay</h4>
 <span>Aug 2018 – Jun 2023</span>
 </div>
-<p><strong>B.Tech–M.Tech Dual Degree with Honors · GPA 8.9/10 · Mumbai, India</strong></p>
+<p><strong>B.Tech–M.Tech Dual Degree with Honors, Environmental Science &amp; Engineering · GPA 8.9/10 · Mumbai, India</strong></p>
 <p>Coursework: Introduction to Machine Learning, Data Science &amp; ML, Probability Theory, Statistical Inference.</p>
 </article>
 </section>
 <section class="resume-section"><h3>Experience</h3>
 <article class="resume-item"><div class="resume-item-heading">
 <h4>Tata AIA Life Insurance</h4>
-<span>2023–2025</span>
+<span>Jul 2023 – Aug 2025</span>
 </div>
-<p><strong>Assistant Manager, Data Science – Software Engineering &amp; ML · Mumbai, India</strong></p>
-<ul><li>Built the FastAPI backend for a RAG support assistant on Kubernetes, using Azure OpenAI (GPT-4) with LangGraph, serving 50K+ users at 0.8 s p95 latency and 99.5% uptime.</li><li>Built insurance claims-processing workflows from LangGraph / CrewAI agents, cutting manual review by 35%.</li><li>Fine-tuned 5+ open-source LLMs (Llama 3.2, Qwen 2.5) with QLoRA / PEFT, raising classification accuracy by 15%.</li><li>Built REST APIs that serve an embedding-based recommendation engine over 2M+ customer records.</li><li>Containerized model services with Docker and deployed them on Kubernetes through Azure CI/CD pipelines.</li></ul>
+<p><strong>Assistant Manager, Data Science · Mumbai, India</strong></p>
+<ul><li>Served 50K+ users at 0.8 s p95 latency with a production RAG assistant whose backend I built and shipped (Azure OpenAI, LangGraph, FastAPI, Docker, Kubernetes, Azure CI/CD).</li><li>Cut manual claims-review effort 35% by automating insurance-claims review with multi-agent LangGraph / CrewAI workflows.</li><li>Delivered recommendations across 2M+ customer records with an engine served to internal teams through REST APIs.</li><li>Raised document-classification accuracy 15% by fine-tuning Llama 3.2 and Qwen 2.5 with QLoRA / PEFT.</li></ul>
 <p><a href="/projects/production-ai/">Case study: production LLM services →</a></p>
 </article>
 <article class="resume-item"><div class="resume-item-heading">
@@ -105,24 +105,16 @@
 <span>May 2021 – Jun 2021</span>
 </div>
 <p><strong>Data Analyst Intern</strong></p>
-<ul><li>Re-engineered a forecasting pipeline on AWS Batch (2.5 days to 2.4 hours, about 25× faster).</li><li>Designed and Dockerized an AutoML framework that integrates multiple ML models and optimization pipelines.</li></ul>
+<ul><li>Cut forecasting runtime from 2.5 days to 2.4 hours (about 25× faster) by re-engineering the pipeline onto AWS Batch.</li></ul>
 </article>
 </section>
 <section class="resume-section"><h3>Research and projects</h3>
 <article class="resume-item"><div class="resume-item-heading">
-<h4>Teacher Steering for Deep Search Agents</h4>
-<span>Fall 2026</span>
-</div>
-<p class="resume-tech">CS 769 Advanced NLP · Qwen3, PyTorch, vLLM · team of 2</p>
-<ul><li>Compared teacher-intervention and distillation methods and wrote the introduction and related work.</li><li>Reviewed search traces and flagged possible grading errors by the language model judge.</li><li>After training on 96 teacher turns, the student solved 17 more of 830 questions. Unfinished attempts rose from 24 to 223. Both accuracy gains had 95% confidence intervals including zero.</li></ul>
-<p><a href="/research/">Research results and source code →</a></p>
-</article>
-<article class="resume-item"><div class="resume-item-heading">
 <h4>RAG Auto-Responder for a Course Q&amp;A Platform</h4>
 <span>Fall 2026</span>
 </div>
-<p class="resume-tech">FastAPI, MySQL, Redis, React, ChromaDB, Ollama · team of 2</p>
-<ul><li>Extended a Piazza-style course Q&amp;A platform (FastAPI, MySQL, Redis, React) with a RAG auto-responder for student questions.</li><li>Built ingestion and retrieval with Ollama, Infinity embeddings, and ChromaDB; compared retrieval configurations; wrote integration tests.</li></ul>
+<p class="resume-tech">FastAPI, ChromaDB, Ollama, Redis, Docker · team of 2</p>
+<ul><li>Built an idempotent, fault-tolerant RAG pipeline (atomic claim, bounded queue, graceful degradation) across 7 services, backed by 93 new integration tests.</li><li>Reached 92% expected-source recall in calibration tests by tuning the retrieval threshold.</li></ul>
 <p><a href="/projects/course-qa-rag/">Case study →</a></p>
 </article>
 <article class="resume-item"><div class="resume-item-heading">
@@ -130,14 +122,22 @@
 <span>Fall 2026</span>
 </div>
 <p class="resume-tech">FastAPI, Socket.IO, MySQL, Redis, React · team of 2</p>
-<ul><li>Added two question types and image upload end to end to a real-time quiz platform for up to 250 players: FastAPI + Socket.IO backend, MySQL, Redis and three React apps.</li><li>Wrote integration tests for both features that run against the real backend through a socket client.</li></ul>
+<ul><li>Built two question types and image upload end to end (schema, scoring, live events, 3 React apps); tested over Socket.IO.</li></ul>
 <p><a href="/projects/buzzer/">Case study →</a></p>
+</article>
+<article class="resume-item"><div class="resume-item-heading">
+<h4>Teacher Steering for Deep Search Agents</h4>
+<span>Fall 2026</span>
+</div>
+<p class="resume-tech">Qwen3, vLLM, SFT · team of 2</p>
+<ul><li>Co-developed a teacher-steering study for LLM search agents: a Qwen3-32B teacher corrects a Qwen3-8B student across 1,000 searches over a 500K-page corpus.</li><li>Compared distillation methods and audited agent traces and LLM-judge verdicts on the 830-question BrowseComp-Plus benchmark.</li></ul>
+<p><a href="/research/">Research results and source code →</a></p>
 </article>
 <article class="resume-item"><div class="resume-item-heading">
 <h4>Reason-Guessr: Interpretable Image Geolocation</h4>
 </div>
-<p class="resume-tech">CLIP ViT-B/32, PyTorch</p>
-<ul><li>Fused CLIP ViT-B/32 embeddings with zero-shot cues (climate, plates, vegetation, architecture) for explainable GPS regression.</li><li>Reached 88.9 km median haversine error on a team-built 32K-image, 8,000-location Croatia dataset (team of 3).</li></ul>
+<p class="resume-tech">PyTorch, CLIP · team of 3</p>
+<ul><li>Co-built an interpretable CLIP geolocation model with 88.9 km median error, using a team-built dataset of 32K images across 8,000 locations.</li></ul>
 <p><a href="/projects/reason-guessr/">Case study →</a></p>
 </article>
 <article class="resume-item"><div class="resume-item-heading">
@@ -147,32 +147,13 @@
 <p>Co-authored a four-person study comparing two smart speaker labels. In a survey of 36 participants, readers rated the redesign higher for clarity about data access, use and collection.</p>
 <p><a href="/projects/privacy-labels/">Study results →</a></p>
 </article>
-<article class="resume-item"><div class="resume-item-heading">
-<h4>Multi-Agent LLM Evaluation Platform</h4>
-</div>
-<p class="resume-tech">LangGraph, OpenAI API, Docker, Streamlit</p>
-<ul><li>Benchmarked GPT-4, Claude, and Gemini on 1,000+ prompts with LLM-as-judge evaluators checked against human ratings.</li></ul>
-</article>
-<article class="resume-item"><div class="resume-item-heading">
-<h4>Grounded Vision-Language Agents for Instruction Following</h4>
-</div>
-<p class="resume-tech">LLaVA-1.6 (7B), LoRA/PEFT, Hugging Face</p>
-<ul><li>Built an Observe–Reason–Act agent on LLaVA-1.6; tested on VisualWebBench and ScienceQA vs. a Mistral-7B ReAct baseline.</li></ul>
-</article>
-<article class="resume-item"><div class="resume-item-heading">
-<h4>2D Side-Scrolling Game</h4>
-<span>Fall 2026</span>
-</div>
-<p class="resume-tech">TypeScript, p5.js, CI/CD</p>
-<ul><li>Restored a failing CI pipeline by fixing a parallax rendering bug, then shipped game features through reviewed merge requests.</li></ul>
-</article>
 </section>
 <section class="resume-section resume-skills"><h3>Technical skills</h3>
-<p><strong>Languages:</strong> Python, SQL, C++, Java, JavaScript, TypeScript, R</p>
-<p><strong>Backend &amp; Data:</strong> FastAPI, Flask, REST APIs, PostgreSQL, MySQL, MongoDB, Redis, ChromaDB, Pinecone, Weaviate</p>
-<p><strong>Cloud &amp; Infrastructure:</strong> Docker, Kubernetes, CI/CD, Azure (OpenAI, ML Studio, Container Apps), AWS (EC2, S3, SageMaker, Batch)</p>
-<p><strong>LLMs &amp; Agents:</strong> Fine-tuning (LoRA, QLoRA/PEFT), RAG, LangGraph, LangChain, CrewAI, vLLM, distillation, qualitative model evaluation</p>
-<p><strong>ML &amp; Deep Learning:</strong> PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers, XGBoost, OpenCV, pandas, NumPy, SHAP</p>
+<p><strong>Languages:</strong> Python, SQL, JavaScript, TypeScript</p>
+<p><strong>Backend &amp; APIs:</strong> FastAPI, REST APIs, Microservices, Socket.IO</p>
+<p><strong>Databases &amp; Storage:</strong> MySQL, Redis, ChromaDB</p>
+<p><strong>Cloud &amp; DevOps:</strong> Docker, Kubernetes, CI/CD, Git, AWS (EC2, S3, Batch), Azure (Container Apps, OpenAI)</p>
+<p><strong>ML &amp; LLMs:</strong> PyTorch, scikit-learn, Hugging Face, vLLM, LangGraph, QLoRA/PEFT, Streamlit</p>
 </section>
 <section class="resume-section"><h3>Leadership and honors</h3><article class="resume-item"><ul>
 <li>Teaching Assistant, IIT Bombay (Programming for Data Science; AI &amp; Data Science); Project Mentor, Seasons of Code.</li>
