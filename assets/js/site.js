@@ -39,14 +39,6 @@
   }
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
-  // Dormant: /about/ no longer renders #life-lately (see docs/snippets/life-lately.html).
-  // The module loads only if that section is restored.
-  const lately = document.getElementById('life-lately');
-  if (lately) {
-    import('/assets/js/live/life-lately.js')
-      .then(({ initLifeLately }) => initLifeLately(lately))
-      .catch(() => {});
-  }
 })();
 
 // Keep the color preference local. The head restores it before the first paint.
@@ -75,22 +67,6 @@
 (() => {
   const viewer = document.getElementById('photo-viewer');
   if (!viewer) return;
-  const clocks = Array.from(document.querySelectorAll('time[data-zone]'), element => ({
-    element,
-    format: new Intl.DateTimeFormat('en-US', {
-      timeZone: element.dataset.zone, hour: 'numeric', minute: '2-digit'
-    })
-  }));
-  function tick() {
-    const now = new Date();
-    for (const { element, format } of clocks) {
-      element.dateTime = now.toISOString();
-      element.textContent = format.format(now);
-    }
-    setTimeout(tick, 60000 - Date.now() % 60000);
-  }
-  tick();
-
   // Without dialog support the links open the original photographs.
   if (!viewer.showModal) return;
   const photos = [...document.querySelectorAll('.prints a')];

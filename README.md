@@ -14,7 +14,7 @@ from the root of `master`. No framework, webfonts, analytics or third-party requ
 | `assets/css/site.css` | The only stylesheet loaded by the site. |
 | `assets/js/site.js` | Mobile menu, theme preference, copyright year, city clocks and photo viewer. Navigation and photo links work without JS. |
 | `resume/content.json` | Data for the web résumé at `/resume/`. |
-| `resume/source/*.tex` | Sources for `resume/resume.pdf` (ML/AI, the default) and `resume/resume-swe.pdf`. |
+| `resume/source/resume_swe.tex` | Source for `resume/resume.pdf`, the one published résumé. `resume_ml.tex` is an unpublished ML-focused variant. |
 | `assets/images/og-card.png` | Social card, regenerated with `scripts/make_og_image.py` (needs Pillow). |
 
 The homepage uses a compact version of the shared project cards. The gallery loads
@@ -41,11 +41,10 @@ production once referenced `/assets/js/site.js` while the repository only tracke
 To rebuild the résumé PDFs after editing a source:
 
 ```sh
-pdflatex -output-directory=/tmp resume/source/resume_ml.tex  && cp /tmp/resume_ml.pdf  resume/resume.pdf
-pdflatex -output-directory=/tmp resume/source/resume_swe.tex && cp /tmp/resume_swe.pdf resume/resume-swe.pdf
+pdflatex -output-directory=/tmp resume/source/resume_swe.tex && cp /tmp/resume_swe.pdf resume/resume.pdf
 ```
 
-Keep `resume/content.json` in step with the PDFs.
+Keep `resume/content.json` in step with the PDF.
 
 ## Content rules
 
@@ -74,9 +73,8 @@ The GitHub section uses direct links to profiles, code and history. No API reque
 
 ## Dormant and leftover files
 
-- `assets/js/live/`, `assets/data/`, `assets/css/lately.css`, `scripts/check_lately.cjs`,
-  `docs/DATA_INTEGRATIONS.md`: the “life, lately” feature. Not rendered. The markup
-  is saved in `docs/snippets/life-lately.html` if you want it back.
+- The “life, lately” feature (live workouts, music and weather) was deleted on 2026-12-27.
+  It is in git history before that date if you want it back.
 - `profile.jpg`, `assets/projects/*.svg` and several images in
   `assets/images/` are no longer referenced. They are still published because Pages
   serves the whole tree; delete them when you are sure.

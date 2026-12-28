@@ -88,8 +88,8 @@ const check = (ok, message) => { if (!ok) failures.push(message); };
     check(!(await nav.isVisible()), 'mobile: nav stayed open after in-page link');
     check(await page.evaluate(() => document.activeElement.id === 'contact'), 'mobile: focus did not move to #contact');
     await toggle.click();
-    await nav.getByRole('link', { name: 'GitHub' }).click();
-    check(await page.evaluate(() => document.activeElement.id === 'github'), 'mobile: GitHub section did not receive focus');
+    await nav.getByRole('link', { name: 'Experience' }).click();
+    check(await page.evaluate(() => document.activeElement.id === 'experience'), 'mobile: Experience section did not receive focus');
     await toggle.click();
     await nav.getByRole('link', { name: 'Research' }).click();
     await page.waitForURL('**/research/');
@@ -117,22 +117,26 @@ const check = (ok, message) => { if (!ok) failures.push(message); };
       }));
     }
     check(seen.every(s => s.outline), 'keyboard: an element lacks a visible focus outline: ' + JSON.stringify(seen.filter(s => !s.outline)));
-    for (const label of ['Projects', 'Résumé', 'Contact', 'Résumé (SWE)', 'Résumé (ML/AI)', 'GitHub', 'LinkedIn']) {
+    for (const label of ['Projects', 'Research', 'Experience', 'About', 'Resume', 'Contact', 'GitHub', 'LinkedIn']) {
       check(seen.some(s => s.text.startsWith(label)), `keyboard: "${label}" not reachable in the first tab stops`);
     }
     await page.keyboard.press('Shift+Tab');
     await context.close();
   }
 
-  // 4. Résumé PDFs are served as PDFs, and every internal link on the site resolves.
+  // 4. The one résumé PDF is served as a PDF from every page's nav, and every internal link resolves.
   {
     const context = await browser.newContext();
-    for (const file of ['/resume/resume.pdf', '/resume/resume-swe.pdf']) {
-      const res = await context.request.get(base + file);
-      const body = await res.body();
-      check(res.status() === 200 && body.subarray(0, 5).toString() === '%PDF-', `${file}: not a PDF`);
-    }
+    const res = await context.request.get(base + '/resume/resume.pdf');
+    check(res.status() === 200 && (await res.body()).subarray(0, 5).toString() === '%PDF-', '/resume/resume.pdf: not a PDF');
     const page = await context.newPage();
+    const pdfLinks = new Set();
+    for (const route of routes) {
+      await page.goto(base + route);
+      check(await page.locator('#main-nav a[href="/resume/resume.pdf"][download]').count() === 1, `${route}: nav Resume link missing`);
+      (await page.locator('a[href$=".pdf"]').evaluateAll(as => as.map(a => a.pathname))).forEach(p => pdfLinks.add(p));
+    }
+    check(pdfLinks.size === 1, 'more than one résumé PDF linked: ' + [...pdfLinks].join(', '));
     const internal = new Set();
     for (const route of routes) {
       await page.goto(base + route);
@@ -167,31 +171,27 @@ const check = (ok, message) => { if (!ok) failures.push(message); };
     check(!(await noJs.locator('.menu-toggle').isVisible()), 'no-JS: inert menu button visible');
     check(!(await noJs.locator('#theme-toggle').isVisible()), 'no-JS: inert theme button visible');
     check(await noJs.locator('.prints a[href$=".jpg"]').count() === 3, 'no-JS: missing original photos');
-    check(await noJs.locator('#work .card').count() === 5, 'no-JS: project cards missing');
+    check(await noJs.locator('#work .card').count() === 4, 'no-JS: homepage should show 4 project cards');
     const overflow = await noJs.locator('html').evaluate(d => d.scrollWidth - d.clientWidth);
     check(overflow <= 0, `no-JS: horizontal overflow ${overflow}px`);
-    const fork = 'https://github.com/Satyamaddipati/deepserachagents';
-    check(await noJs.locator(`#github a[href="${fork}"]`).count() === 1, 'no-JS: GitHub fork missing');
-    check(await noJs.locator('#github a[href="https://github.com/djdhillxn"]').count() === 1,
-      'no-JS: upstream credit missing');
+    const fork = 'https://github.com/Satyamaddipati/deep-search-agents';
+    check(await noJs.locator(`#research a[href="${fork}"]`).count() === 1, 'no-JS: research code link missing');
+    check((await noJs.locator('#research').textContent()).includes('Dheeraj Dhillon'), 'no-JS: co-author credit missing');
     await noJs.goto(base + '/research/');
     check(await noJs.locator(`main a[href="${fork}"]`).isVisible(), 'no-JS: research code missing');
     await plain.close();
   }
 
-  // 6. Local preferences, campus clocks and the keyboard-accessible gallery.
+  // 6. Local theme preference persists, and the photo gallery works from the keyboard.
   {
     const context = await browser.newContext({ colorScheme: 'dark', viewport: { width: 375, height: 810 } });
     const page = await context.newPage();
-    await page.clock.setFixedTime(new Date('2026-01-15T18:00:00Z'));
     await page.goto(base + '/');
     const theme = () => page.locator('html').getAttribute('data-theme');
     check(await theme() === 'dark', 'theme: did not follow system');
     await page.getByRole('button', { name: 'Switch to light mode' }).click();
     await page.reload();
     check(await theme() === 'light', 'theme: choice lost after reload');
-    const clocks = await page.locator('time[data-zone]').allTextContents();
-    check(clocks.join(' ').replace(/\s/g, ' ') === '11:30 PM 12:00 PM', 'city clocks: ' + clocks);
     const photos = page.locator('.prints a');
     const viewer = page.locator('#photo-viewer');
     const currentPhoto = async index => {
@@ -224,7 +224,7 @@ const check = (ok, message) => { if (!ok) failures.push(message); };
     console.error('FAIL\n' + failures.join('\n'));
     process.exit(1);
   }
-  console.log(`PASS: ${routes.length} routes × ${widths.length} widths; menu, keyboard, links, PDFs, reduced motion, no-JS, theme, clocks, gallery.`);
+  console.log(`PASS: ${routes.length} routes × ${widths.length} widths; menu, keyboard, links, PDFs, reduced motion, no-JS, theme, gallery.`);
 })().catch(error => { console.error(error); process.exit(1); });
 
 function location_origin(url) { return new URL(url).origin; }

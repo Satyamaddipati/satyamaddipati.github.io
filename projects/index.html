@@ -37,7 +37,7 @@
     <div class="header-inner">
       <a class="wordmark" href="/" aria-label="Satya Maddipati home">SM<span>.</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
-      <nav id="main-nav" class="site-nav" aria-label="Main"><a href="/projects/" aria-current="page">Projects</a><a href="/research/">Research</a><a href="/#github">GitHub</a><a href="/about/">About</a><a href="/resume/">Résumé</a><a class="nav-cta" href="#contact">Contact</a></nav>
+      <nav id="main-nav" class="site-nav" aria-label="Main"><a href="/projects/" aria-current="page">Projects</a><a href="/research/">Research</a><a href="/#experience">Experience</a><a href="/about/">About</a><a href="/resume/resume.pdf" download="Satya-Maddipati-Resume.pdf">Resume <span aria-hidden="true">↓</span></a><a class="nav-cta" href="#contact">Contact</a></nav>
       <button type="button" id="theme-toggle" hidden aria-label="Switch to dark mode">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>
@@ -54,6 +54,7 @@
       <a class="button" href="#featured">Featured</a>
       <a class="button" href="#academic">HCI research</a>
       <a class="button" href="#other">Other work</a>
+      <a class="button" href="#code">Code</a>
     </nav>
   </header>
   <section class="case-section" id="featured" aria-labelledby="cs-title">
@@ -94,7 +95,7 @@
     </div>
   </article>
   -->
-  <article class="card showcase">
+  <article class="card showcase" data-home="no">
     <div class="preview rescue">
       <div><b>96 <span>/ 434</span></b><small>Failed searches rescued<br>after one teacher turn</small></div>
       <svg viewBox="0 0 210 120" aria-hidden="true" fill="none" stroke-width="2">
@@ -114,7 +115,7 @@
         <div><span class="stack-label">Engineering</span><ul class="tags tags-eng"><li>Python</li><li>SQLite</li></ul></div>
         <div><span class="stack-label">ML</span><ul class="tags tags-ml"><li>Qwen3</li><li>PyTorch</li><li>vLLM</li><li>SFT</li></ul></div>
       </div>
-      <div class="card-foot"><a class="link" href="/research/">Write-up →</a><a class="link" href="https://github.com/Satyamaddipati/deepserachagents">Code ↗</a></div>
+      <div class="card-foot"><a class="link" href="/research/">Write-up →</a><a class="link" href="https://github.com/Satyamaddipati/deep-search-agents">Code ↗</a></div>
     </div>
   </article>
   <article class="card showcase">
@@ -196,21 +197,28 @@
       <article><h3><a href="/projects/ai-life-logger/">AI Life Logger</a></h3><p>Personal pipeline from wearable audio to an hourly digest: Whisper, Claude, SQLite, Telegram.</p><p class="row-meta">Personal · code not public</p></article>
     </div>
   </section>
+
+  <section class="case-section" id="code" aria-labelledby="code-title">
+    <h2 id="code-title">Code on GitHub</h2>
+    <div class="row-list">
+      <article><h3><a href="https://github.com/Satyamaddipati/silentcommand">SilentCommand ↗</a></h3><p>Can AirPods motion distinguish a silently mouthed phrase from a head movement? My macOS prototype compares two classifiers on fresh recordings of six phrases, ordinary head movements and periods of stillness.</p><p class="row-meta">Swift · Core Motion</p></article>
+      <article><h3><a href="https://github.com/Satyamaddipati/codepath-applied-ai-project">Bug Hunter Agent ↗</a></h3><p>For CodePath AI110, I turned a debugging exercise into an agent that investigates Python bugs. It tests each hypothesis with tools and passes the evidence to a critic before writing the report.</p><p class="row-meta">Python · Gemini · pytest</p></article>
+      <article><h3><a href="https://github.com/Satyamaddipati/satyamaddipati.github.io">Portfolio source ↗</a></h3><p>A Python generator builds this site for GitHub Pages. Playwright checks navigation, keyboard access and layouts across screen sizes. <a href="https://github.com/Satyamaddipati/satyamaddipati.github.io/commits/master/">View commit history</a></p><p class="row-meta">HTML · CSS · JavaScript</p></article>
+    </div>
+  </section>
 </main>
   <footer id="contact" class="site-footer" tabindex="-1">
     <div class="wrap">
       <section class="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Get in touch</h2>
-        <p>I’m seeking full-time software engineering (backend / AI systems), applied AI and ML engineering roles from mid-2027. Email me to discuss an opening or a project on this site.</p>
+        <h2 id="contact-title">Contact</h2>
         <div class="contact-actions">
           <a class="button button-solid" href="mailto:sbmaddipati@wisc.edu">sbmaddipati@wisc.edu</a>
-          <a class="button" href="/resume/resume-swe.pdf">Résumé (SWE)</a>
-          <a class="button" href="/resume/resume.pdf">Résumé (ML/AI)</a>
         </div>
         <ul class="contact-links">
           <li><a href="https://github.com/Satyamaddipati" rel="noopener">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/" rel="noopener">LinkedIn</a></li>
-          <li><a href="/resume/">Web résumé</a></li>
+          <li><a href="/resume/">Web resume</a></li>
+          <li><a href="/blog/">Notes</a></li>
         </ul>
       </section>
       <details class="credits"><summary>Image credits</summary>
