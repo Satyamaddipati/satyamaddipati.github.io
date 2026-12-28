@@ -29,7 +29,7 @@ d.rectangle([0, 0, 1200, 10], fill=ACCENT)
 d.text((72, 78), 'BACKEND & AI SYSTEMS ENGINEER  ·  M.S. COMPUTER SCIENCES, UW–MADISON', font=mono(22), fill=ACCENT)
 d.text((70, 128), 'Satya Bhargav Maddipati', font=serif(78), fill=INK)
 d.text((72, 246), 'Backend software engineer who builds', font=serif(40), fill=INK)
-d.text((72, 298), 'production AI systems. Seeking roles from mid-2027.', font=serif(40), fill=INK)
+d.text((72, 298), 'production AI systems.', font=serif(40), fill=INK)
 d.line([72, 392, 1128, 392], fill=LINE, width=2)
 stats = [('50K+', 'users served by a', 'production RAG assistant'), ('0.8 s', 'p95 latency at', '99.5% uptime'),
          ('35%', 'less manual review,', 'agentic claims workflows'), ('2M+', 'customer records behind', 'a recommendation engine')]

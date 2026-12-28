@@ -10,7 +10,7 @@ Each file in src/pages starts with a JSON front-matter comment:
 
     <!--meta {"path": "/about/", "title": "...", "description": "..."} -->
 
-Optional keys: nav (projects|research|about|resume), noindex, og_type, css
+Optional keys: nav (projects|research|about), noindex, og_type, css
 (extra stylesheets), body_class, jsonld (extra schema.org object).
 The résumé page uses {{resume}}, rendered from resume/content.json.
 """
@@ -31,7 +31,8 @@ LINKEDIN = 'https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/'
 RESUME_PDF = '/resume/resume.pdf'
 OG_IMAGE = '/assets/images/og-card.png'
 NAV = [('projects', '/projects/', 'Projects'), ('research', '/research/', 'Research'),
-       ('github', '/#github', 'GitHub'), ('about', '/about/', 'About'), ('resume', '/resume/', 'Résumé')]
+       ('experience', '/#experience', 'Experience'), ('about', '/about/', 'About')]
+RESUME_LINK = f'<a href="{RESUME_PDF}" download="Satya-Maddipati-Resume.pdf">Resume <span aria-hidden="true">↓</span></a>'
 
 PERSON = {
     '@context': 'https://schema.org', '@type': 'Person', 'name': NAME,
@@ -56,7 +57,7 @@ def header(nav):
     current = ' aria-current="page"'
     links = ''.join(
         f'<a href="{href}"{current if key == nav else ""}>{label}</a>'
-        for key, href, label in NAV)
+        for key, href, label in NAV) + RESUME_LINK
     return f'''  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
@@ -76,17 +77,15 @@ def header(nav):
 FOOTER = f'''  <footer id="contact" class="site-footer" tabindex="-1">
     <div class="wrap">
       <section class="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Get in touch</h2>
-        <p>I’m seeking full-time software engineering (backend / AI systems), applied AI and ML engineering roles from mid-2027. Email me to discuss an opening or a project on this site.</p>
+        <h2 id="contact-title">Contact</h2>
         <div class="contact-actions">
           <a class="button button-solid" href="mailto:{EMAIL}">{EMAIL}</a>
-          <a class="button" href="/resume/resume-swe.pdf">Résumé (SWE)</a>
-          <a class="button" href="{RESUME_PDF}">Résumé (ML/AI)</a>
         </div>
         <ul class="contact-links">
           <li>{external(GITHUB, 'GitHub')}</li>
           <li>{external(LINKEDIN, 'LinkedIn')}</li>
-          <li><a href="/resume/">Web résumé</a></li>
+          <li><a href="/resume/">Web resume</a></li>
+          <li><a href="/blog/">Notes</a></li>
         </ul>
       </section>
       <details class="credits"><summary>Image credits</summary>
@@ -185,8 +184,12 @@ def render(meta, body):
     jsonld = ''.join(
         '\n  <script type="application/ld+json">' + json.dumps(s, ensure_ascii=False, separators=(',', ':')) + '</script>'
         for s in schemas)
-    if '{{featured}}' in body:
-        body = body.replace('{{featured}}', (SRC.parent / 'featured.html').read_text().strip())
+    if '{{featured' in body:
+        featured = (SRC.parent / 'featured.html').read_text().strip()
+        body = body.replace('{{featured}}', featured)
+        # The homepage keeps its project list short; research cards appear in its Research section.
+        body = body.replace('{{featured_home}}', re.sub(
+            r'\n  <article class="card showcase" data-home="no">.*?</article>', '', featured, flags=re.S))
     body = body.replace('{{search_repo}}', SEARCH_REPO)
     if '{{resume}}' in body:
         body = body.replace('{{resume}}', render_resume())
