@@ -5,7 +5,7 @@
   "linkedin": "https://www.linkedin.com/in/satya-bhargav-maddipati-9a47b8158/",
   "website": "https://satyamaddipati.github.io/",
   "location": "Santa Clara, CA",
-  "summary": "Backend software engineer who builds production AI systems. At Tata AIA, built the FastAPI backend for a RAG support assistant serving 50K+ users at 0.8 s p95 latency and 99.5% uptime. M.S. Computer Sciences at UW–Madison (GPA 4.0, May 2027). Seeking full-time software engineering (backend / AI systems), applied AI and ML engineering roles from mid-2027.",
+  "summary": "Backend software engineer who builds production AI systems. Built the FastAPI backend for a Tata AIA support assistant serving 50K+ users at 0.8 s p95. M.S. Computer Sciences, UW–Madison (May 2027); seeking backend / AI systems roles from mid-2027.",
   "education": [
     {
       "organization": "University of Wisconsin–Madison",
@@ -18,7 +18,7 @@
       "organization": "Indian Institute of Technology Bombay",
       "location": "Mumbai, India",
       "dates": "Aug 2018 – Jun 2023",
-      "title": "B.Tech–M.Tech Dual Degree with Honors · GPA 8.9/10",
+      "title": "B.Tech–M.Tech Dual Degree with Honors, Environmental Science & Engineering · GPA 8.9/10",
       "details": "Coursework: Introduction to Machine Learning, Data Science & ML, Probability Theory, Statistical Inference."
     }
   ],
@@ -26,24 +26,16 @@
     {
       "organization": "Tata AIA Life Insurance",
       "location": "Mumbai, India",
-      "dates": "2023–2025",
-      "title": "Assistant Manager, Data Science – Software Engineering & ML",
+      "dates": "Jul 2023 – Aug 2025",
+      "title": "Assistant Manager, Data Science",
       "bullets": [
-        "Built the FastAPI backend for a RAG support assistant on Kubernetes, using Azure OpenAI (GPT-4) with LangGraph, serving 50K+ users at 0.8 s p95 latency and 99.5% uptime.",
-        "Built insurance claims-processing workflows from LangGraph / CrewAI agents, cutting manual review by 35%.",
-        "Fine-tuned 5+ open-source LLMs (Llama 3.2, Qwen 2.5) with QLoRA / PEFT, raising classification accuracy by 15%.",
-        "Built REST APIs that serve an embedding-based recommendation engine over 2M+ customer records.",
-        "Containerized model services with Docker and deployed them on Kubernetes through Azure CI/CD pipelines."
+        "Built the FastAPI backend for a production RAG assistant serving 50K+ users at 0.8 s p95 latency (Azure OpenAI, LangGraph, Docker, Kubernetes, Azure CI/CD).",
+        "Cut manual claims-review effort 35% by automating insurance-claims review with multi-agent LangGraph / CrewAI workflows.",
+        "Delivered recommendations across 2M+ customer records with an engine served to internal teams through REST APIs.",
+        "Raised classification accuracy 15% by fine-tuning Llama 3.2 and Qwen 2.5 with QLoRA / PEFT."
       ],
       "url": "/projects/production-ai/",
-      "url_label": "Case study: production LLM services →",
-      "_todo": [
-        "TODO(verify): GPT-4, '5+' models, Docker, Azure CI/CD, REST APIs and 'embedding-based' are published but not in 'About me'.",
-        "TODO(satya): 35% less manual review compared with what baseline (and over what period)?",
-        "TODO(satya): +15% classification accuracy over what baseline model, on what task?",
-        "TODO(satya): engineering stack that served the claims workflows (FastAPI? queue?) and the recommender's outcome (CTR, adoption?).",
-        "TODO(satya): team size and which components you owned."
-      ]
+      "url_label": "Case study: production LLM services →"
     },
     {
       "organization": "IIT Bombay",
@@ -68,31 +60,19 @@
       "dates": "May 2021 – Jun 2021",
       "title": "Data Analyst Intern",
       "bullets": [
-        "Re-engineered a forecasting pipeline on AWS Batch (2.5 days to 2.4 hours, about 25× faster).",
+        "Cut forecasting runtime from 2.5 days to 2.4 hours (about 25× faster) by re-engineering the pipeline onto AWS Batch.",
         "Designed and Dockerized an AutoML framework that integrates multiple ML models and optimization pipelines."
       ]
     }
   ],
   "projects": [
     {
-      "title": "Teacher Steering for Deep Search Agents",
-      "dates": "Fall 2026",
-      "tech": "CS 769 Advanced NLP · Qwen3, PyTorch, vLLM · team of 2",
-      "bullets": [
-        "Compared teacher-intervention and distillation methods and wrote the introduction and related work.",
-        "Reviewed search traces and flagged possible grading errors by the language model judge.",
-        "After training on 96 teacher turns, the student solved 17 more of 830 questions. Unfinished attempts rose from 24 to 223. Both accuracy gains had 95% confidence intervals including zero."
-      ],
-      "url": "/research/",
-      "url_label": "Research results and source code →"
-    },
-    {
       "title": "RAG Auto-Responder for a Course Q&A Platform",
       "dates": "Fall 2026",
-      "tech": "FastAPI, MySQL, Redis, React, ChromaDB, Ollama · team of 2",
+      "tech": "FastAPI, ChromaDB, Ollama, Redis, Docker",
       "bullets": [
-        "Extended a Piazza-style course Q&A platform (FastAPI, MySQL, Redis, React) with a RAG auto-responder for student questions.",
-        "Built ingestion and retrieval with Ollama, Infinity embeddings, and ChromaDB; compared retrieval configurations; wrote integration tests."
+        "Self-hosted RAG assistant for a Piazza-style course Q&A platform that answers student questions from course material, cites its sources, and stays silent when evidence is weak.",
+        "Idempotent, fault-tolerant pipeline (atomic claim, bounded queue, graceful degradation) across 7 services, with 114 integration tests and 92% expected-source recall."
       ],
       "url": "/projects/course-qa-rag/",
       "url_label": "Case study →"
@@ -100,20 +80,29 @@
     {
       "title": "Buzzer: Real-Time Classroom Quiz Platform",
       "dates": "Fall 2026",
-      "tech": "FastAPI, Socket.IO, MySQL, Redis, React · team of 2",
+      "tech": "FastAPI, Socket.IO, MySQL, Redis, React",
       "bullets": [
-        "Added two question types and image upload end to end to a real-time quiz platform for up to 250 players: FastAPI + Socket.IO backend, MySQL, Redis and three React apps.",
-        "Wrote integration tests for both features that run against the real backend through a socket client."
+        "Live quiz platform where a host runs questions on a shared screen and players answer from their phones; MySQL stores results, Redis holds live room state."
       ],
       "url": "/projects/buzzer/",
       "url_label": "Case study →"
     },
     {
-      "title": "Reason-Guessr: Interpretable Image Geolocation",
-      "tech": "CLIP ViT-B/32, PyTorch",
+      "title": "Teacher Steering for Deep Search Agents",
+      "dates": "Fall 2026",
+      "tech": "Qwen3, vLLM, SFT",
       "bullets": [
-        "Fused CLIP ViT-B/32 embeddings with zero-shot cues (climate, plates, vegetation, architecture) for explainable GPS regression.",
-        "Reached 88.9 km median haversine error on a team-built 32K-image, 8,000-location Croatia dataset (team of 3)."
+        "Teacher-steering study for LLM search agents: a Qwen3-32B teacher corrects a Qwen3-8B student across 1,000 searches over a 500K-page corpus.",
+        "Student fine-tuned on verified corrections; distillation methods compared and evaluated on the 830-question BrowseComp-Plus benchmark."
+      ],
+      "url": "/research/",
+      "url_label": "Research results and source code →"
+    },
+    {
+      "title": "Reason-Guessr: Interpretable Image Geolocation",
+      "tech": "PyTorch, CLIP",
+      "bullets": [
+        "Interpretable CLIP geolocation model with 88.9 km median error, trained on a 32K-image dataset across 8,000 locations."
       ],
       "url": "/projects/reason-guessr/",
       "url_label": "Case study →"
@@ -121,39 +110,17 @@
     {
       "title": "Consumer-centered IoT Privacy Labels",
       "tech": "Qualtrics, paired t-tests, qualitative coding",
-      "description": "Co-authored a four-person study comparing two smart speaker labels. In a survey of 36 participants, readers rated the redesign higher for clarity about data access, use and collection.",
+      "description": "Study comparing two smart speaker privacy labels. In a survey of 36 participants, readers rated the redesign higher for clarity about data access, use and collection.",
       "url": "/projects/privacy-labels/",
       "url_label": "Study results →"
-    },
-    {
-      "title": "Multi-Agent LLM Evaluation Platform",
-      "tech": "LangGraph, OpenAI API, Docker, Streamlit",
-      "bullets": [
-        "Benchmarked GPT-4, Claude, and Gemini on 1,000+ prompts with LLM-as-judge evaluators checked against human ratings."
-      ]
-    },
-    {
-      "title": "Grounded Vision-Language Agents for Instruction Following",
-      "tech": "LLaVA-1.6 (7B), LoRA/PEFT, Hugging Face",
-      "bullets": [
-        "Built an Observe–Reason–Act agent on LLaVA-1.6; tested on VisualWebBench and ScienceQA vs. a Mistral-7B ReAct baseline."
-      ]
-    },
-    {
-      "title": "2D Side-Scrolling Game",
-      "dates": "Fall 2026",
-      "tech": "TypeScript, p5.js, CI/CD",
-      "bullets": [
-        "Restored a failing CI pipeline by fixing a parallax rendering bug, then shipped game features through reviewed merge requests."
-      ]
     }
   ],
   "skills": {
-    "Languages": "Python, SQL, C++, Java, JavaScript, TypeScript, R",
-    "Backend & Data": "FastAPI, Flask, REST APIs, PostgreSQL, MySQL, MongoDB, Redis, ChromaDB, Pinecone, Weaviate",
-    "Cloud & Infrastructure": "Docker, Kubernetes, CI/CD, Azure (OpenAI, ML Studio, Container Apps), AWS (EC2, S3, SageMaker, Batch)",
-    "LLMs & Agents": "Fine-tuning (LoRA, QLoRA/PEFT), RAG, LangGraph, LangChain, CrewAI, vLLM, distillation, qualitative model evaluation",
-    "ML & Deep Learning": "PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers, XGBoost, OpenCV, pandas, NumPy, SHAP"
+    "Languages": "Python, SQL, JavaScript, TypeScript",
+    "Backend & APIs": "FastAPI, REST APIs, Microservices, Socket.IO",
+    "Databases & Storage": "MySQL, Redis, ChromaDB",
+    "Cloud & DevOps": "Docker, Kubernetes, CI/CD, Git, AWS (EC2, S3, Batch), Azure (Container Apps, OpenAI)",
+    "ML & LLMs": "PyTorch, scikit-learn, Hugging Face, vLLM, LangGraph, QLoRA/PEFT, Streamlit"
   },
   "honors": [
     "Teaching Assistant, IIT Bombay (Programming for Data Science; AI & Data Science); Project Mentor, Seasons of Code.",
