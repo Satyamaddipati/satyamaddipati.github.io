@@ -313,14 +313,17 @@ tr.highlight > * { background: var(--tint); }
 /* 10. About */
 .about-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); margin-top: 44px; }
 .about-photo img { width: 100%; border-radius: var(--radius); }
-.about-photo figcaption, .photo-pair figcaption { margin-top: 8px; font: 12px/1.5 var(--sans); color: var(--muted); }
+.about-photo figcaption, .photo-pair figcaption, .photo-single figcaption { margin-top: 8px; font: 12px/1.5 var(--sans); color: var(--muted); }
 .about-prose { max-width: var(--prose); }
 .about-prose > p:first-child { font-size: 20px; line-height: 1.5; color: var(--heading); }
 .about-prose section { margin-top: 40px; }
 .about-prose h2 { font-size: 26px; margin-bottom: 12px; }
-.about-prose section p + p { margin-top: 14px; }
+.about-prose section :is(p, ul) + :is(p, ul) { margin-top: 14px; }
+.about-prose ul { padding-left: 1.2em; }
+.about-prose li + li { margin-top: 4px; }
 .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
-.photo-pair img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+.photo-pair img, .photo-single img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+.photo-single { margin-top: 22px; }
 
 /* 11. Footer / contact */
 .site-footer { border-top: 1px solid var(--line); padding-block: clamp(44px, 6vw, 64px) 26px; }
